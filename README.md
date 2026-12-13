@@ -1,2 +1,2 @@
-# The-Chronicles-of-The-Whisper-light-Talon
-A top down RPG written only in Zoomy. 
+# The Chronicles of The Whisper-light Talon
+## The Sundered Sky
