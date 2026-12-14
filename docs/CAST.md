@@ -3,7 +3,7 @@
 *(Odren, Greyvin, the Blind Abbot and the Hollow King are the author's. Everyone else is proposed by Claude, for approval. Voice samples show register: dry, plain, tired.)*
 
 ## The protagonist
-**The Talon.** The sixty-first reincarnation of the first Blade-Bearer's soul. The player names the hero; the default is **Colet Pask** ("Col"). Raised in **Nether Shilling** by Odren, who is their only family as far as they know. Statues of past Talons in every town wear this face. NPCs greet them as if they had met: *"Back so soon? No. No, I'm sorry. Of course not."*
+**The Talon.** The sixty-first rebirth of the **severed godhead** of the first Blade-Bearer (Greyvin's divine half, bound to the blade it was made into; the mortal Greyvin still lives, pinned below). The hero is **not on the Roll** (Odren forbade it); Alys has noticed. The player names the hero; the default is **Colet Pask** ("Col"). Raised in **Nether Shilling** by Odren, who is their only family as far as they know. Statues of past Talons in every town wear this face. **Statue number one** wears Greyvin's face as it was before the ruin, which is why the faces match. NPCs greet them as if they had met: *"Back so soon? No. No, I'm sorry. Of course not."*
 
 ## Odren Wace, the mentor (author's character; details proposed)
 A weathered **Wardmaster of the Blade**, the Order's keeper of every Talon for the last **nine** cycles. The golden age has stretched his life; he looks sixty and is nearer **two hundred and fifty**. He has watched nine Talons give up the person they loved, and each time told the same lie.
@@ -15,7 +15,8 @@ A weathered **Wardmaster of the Blade**, the Order's keeper of every Talon for t
 
 ## Greyvin, The Great (author's character; details proposed)
 The first Blade-Bearer, god-gifted champion of Elder Noon, now the **Hollow King's commander**.
-- **Then:** trusted people. Volunteered to be the first **Pin** on the founders' word that it would be "for a season". His **godhead was cut out alive** and forged into the **Talon**, the blade the hero carries. He kept his own claymore, **Longwinter**.
+- **Then:** trusted people. Volunteered to be the first **Pin** on the founders' word that it would be "for a season". His **godhead was cut out alive**, died on being severed, and was forged into the **Talon**, the blade the hero carries. (That severed divine half is what reincarnates as each hero.) He kept his own claymore, **Longwinter**, which **can cut the Hollow King**; the Talon cannot.
+- **Why he did not kill the Hollow King then:** killing it would have unmade everything built on Elder Noon's body. He refused to end humanity and chose the Spillway "for a season". Seventeen centuries of betrayal later, he wants the Hollow King to finish the job.
 - **Under the world:** for centuries he screamed silently to the surface. The **whisper-lights** are that scream, and the Church's prophecies of his "malice" are him begging each new hero to stop.
 - **Now:** the Hollow King **brainwashed** him over seventeen centuries. He believes humanity is a contract written to be broken, and that the Hollow King's end is the only honest one. He is **mortal now but overwhelming**: the Hollow King fills the space where his godhead was.
 - **The mechanic (fight *and* convince):** he is fought in **three encounters** over the late game. The player cannot out-damage him. What works is **the whispers**: seven fragments of his old warnings, collected through the game (inscriptions on the relics, shrine lights, letters), each readable only *backward*. In the fights, each correctly spoken whisper **staggers** him and opens a "Say" option. His **trust meter** also rises or falls with how the player has treated sentient Climbing (**Pickett** especially), whether the player has spared people, and whether the hero ever **refused to harm someone loved**. Win the third encounter with enough trust and he **joins** the hero for the Break ending; fail and he stays an enemy and the Break ending is **closed**.
@@ -32,19 +33,20 @@ A disgraced **under-auditor of the Ninefold Exchequer**, forties, ink-stained, a
 **If pinned:** the Arrears figure she calculated is still on the page when she goes, and the game quietly corrects its own accounting.
 
 ### Gib Tarrant (Blade line, cousin)
-Twenty-two, a farrier's son from Nether Shilling and the hero's **cousin through the Blade line**: the Order's **spare Talon**, kept in case the first one died. He does not know. Loud, funny, cooks badly with confidence, sings to horses. He has never been further than Hinton Marrick.
+Twenty-two, a farrier's son from Nether Shilling and the hero's **cousin through the Blade line**: the Order's **spare hand**, a Blade-line relative kept alive to **drive the Pin** if the Talon will not or cannot. He does not know. Loud, funny, cooks badly with confidence, sings to horses. He has never been further than Hinton Marrick.
 *"I'm not scared. I'm just standing very close to the door."*
 **Secret:** the Order's Bursar in Shepsey tells him what he is. He keeps it for three Acts and tells no one.
-**If pinned:** he is the Pin the Order **always meant** as a spare: the cruelty is that it doesn't matter which Tarrant, only that the line is paid.
+**If pinned:** the Order kept Gib alive to swing the hammer if the hero fell. Instead the hero has to watch the hammer fall on **him**: the spare hand becomes the sixty-first Pin.
 
 ### Alys Dunnock (Hearth line)
 Sixty-one, **Hearthwife** of Nether Shilling, who keeps the **Roll** for the village and baked the hero's first birthday loaf. She joins in Act 2 because "somebody's got to stop you eating nothing but pies". She is warm, practical, and she **knows more than she says**: every child she has ever enrolled she has also **plumbed in**.
 *"Sit. Eat. We'll shout later."*
-**Secret:** she has known about the Roll since her own enrolment as a girl and chose to keep the **hearth-houses** warm anyway.
+**Secret:** she has known about the Roll since her own enrolment as a girl and chose to keep the **hearth-houses** warm anyway. She has also known since day one that **the hero is not on it**, because Odren told her not to write the name.
+**Her reckoning (Act 6):** in the Abbey, when the Abbot speaks of the Roll, she admits calmly: *"I knew. I kept the ovens lit anyway, so your winters wouldn't freeze."* A quiet contrast with Ysabel's horror in Cheapward.
 **If pinned:** the rest of the party has to decide whether to forgive the Roll.
 
 ### Pickett (not enrolled, not human)
-A **Mawkin**, a straw-and-rag creature of the Climbing that woke up gentle. Found in Act 1 in a bean-field, standing very still because it believed it was a scarecrow and had been told to. Speaks in short, polite phrases it has collected from passers-by. It loves **being told stories** and the sound of a fire.
+A **Mawkin**, a straw-and-rag creature that woke up gentle after a **sky-drop** (a stray drop of unmaking from the Scar) fell on a scarecrow in a bean-field. In **Break** it dies with the Climbing when the Drip ends. Found in Act 1 in a bean-field, standing very still because it believed it was a scarecrow and had been told to. Speaks in short, polite phrases it has collected from passers-by. It loves **being told stories** and the sound of a fire.
 *"Thank you for the loaf. I am keeping the crumb."*
 **Secret:** none, which is the point. It is the only companion with **nothing to hide**, and the player's affection for it is the one they will least expect to be tested.
 **If pinned:** it is **the Climbing's marrow** that the Pin requires, and the Order's Gaolers have to be told what it is. Pickett's last line is a quotation of something the hero once said.

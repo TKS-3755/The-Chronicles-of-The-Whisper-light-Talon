@@ -50,6 +50,9 @@ Odren has inner turmoil of his own, in three beats:
 - The betrayal broke him. The Hollow King **brainwashed** him, and he became **cynical and lost all trust**, joining the Hollow King's army as its main commander.
 - **The player must both fight this overpowered character and convince him to join their side.**
 
+### Two blades, kept separate
+The **hero's blade (the Talon)** was forged from Greyvin's divine corpse. The **claymore that cuts through invincibility is Greyvin's own**, a different weapon. The two must never be confused: the hero cannot beat the Hollow King alone, which is the reason the Break ending needs Greyvin.
+
 ### The monsters are real
 It is like the Big Bang happening again, with Greyvin and the player the only survivors.
 
@@ -64,6 +67,8 @@ The **Break** ending leads to a sequel in which the player and Greyvin try to **
 - On replay, Odren's prologue death should read as a mercy killing of hope. That is the test for whether the layering worked.
 
 ## Proposed answers to the open questions
+
+**Revision after review (proposed):** (1) the hero is the **severed godhead of Greyvin reborn**, not a "soul" of the living man; (2) the hero is **not on the Roll** (Odren forbade it); (3) the **base hunger** (1,700 years) is separate from the **Arrears** (300 years); (4) Greyvin did not kill the Hollow King because that would unmake humanity; (5) the Talon and **Longwinter** are separate; (6) Gib is the **spare hand**, not a spare Talon; (7) Alys gets a reckoning in Act 6; (8) the Great Tally's **foil** is in Slagmouth and its **stock** in Cheapward; (9) Odren names Shutwell as the third relic's home; (10) Break shows a **quiet hour**, and Pickett dies in it.
 
 Claude has drafted full answers in separate documents. **All of them are proposals pending the author's approval.**
 

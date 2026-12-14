@@ -18,7 +18,7 @@
 ## Prologue: three nights (Layer 1, planted)
 1. **First night.** Odren refuses every question at supper. The hero asks about the statue in the square that wears their face; he laughs it off. *Resolute.*
 2. **Second night.** He tries to tell them about **the Spillway** and cannot. He burns a letter in the stove; the page the hero reads later is its only surviving fragment. *Softening.*
-3. **Third night.** A Bursar has read his unsent letter. **Reckoner Dorcas Pyle** and eight masked men come. The back door is open; the horse is saddled. He walks out the front and **hands himself over**. They kill him in the yard. His dying words are the lie: *"Find the three relics. Reforge the seal."*
+3. **Third night.** A Bursar has read his unsent letter. **Reckoner Dorcas Pyle** and eight masked men come. The back door is open; the horse is saddled. He walks out the front and **hands himself over**. They kill him in the yard. His dying words are the lie: *"Find the three relics: the Loaf, the Tally, and the Pin that waits at Shutwell. Reforge the seal."* (So the hero knows from the start that the third relic is at **Shutwell Abbey**.)
 
 ## Act 1: the Hundred of Pannage (earn the warm feeling)
 - **Nether Shilling harvest festival.** Pickett the Mawkin is found in a bean-field, standing very still. Gib decides to come. **Alys Dunnock** opens the **hearth-house** and gives the hero the **Assize Loaf** with a stamp on the crust that nobody reads aloud.
@@ -40,21 +40,23 @@
 
 ## Act 4: the Liberty of Slagmouth
 - **Warmth-duty.** Hearths are throttled by order, so the kilns and the army can keep the pipe full. The **Ninepenny Foot** guards a garrison in an unheated barracks; **Sergeant Wat Hobday** deserts and asks the hero not to report it.
-- **The Great Tally** is kept in the garrison armoury. Its notches record every Pinning in order: sixty-one. The hero finds that the **first notch is Greyvin's**, and that every notch has **a name written beside it**. The player gets to see which ones had **the hero's face**.
+- **The Great Tally (the foil).** The Tally is a split tally-stick: the **stock** stays in Cheapward, the **foil** goes to the debtor. The **army is the Crown's largest debtor**, so the foil is held in the Slagmouth paymaster's strong-room, in the garrison armoury. Its notches record the Pinnings, sixty-one of them, and the **first notch is Greyvin's**, with **a name beside every notch**. The player sees which ones had the hero's face.
 - **Greyvin appears.** A night assault on the garrison by the **Climbing**, led by an armoured figure with an enormous claymore. **The first encounter cannot be won**: the player is meant to run, and Greyvin lets them, because he **recognises** the hero.
 
 ## Act 5: Cheapward (Layer 2)
 - **The golden age.** Clean streets, warm houses, **clerks who live for two hundred years**. Nobody on the street asks where the warmth comes from.
+- **The stock.** The Exchequer holds the matching half. **Ysabel matches stock to foil**: the notches for Pinnings agree, but the notches for **what was actually paid** do not. The difference is the Arrears.
 - **Ysabel's reckoning.** In the Exchequer's reading-room she shows the hero the **Arrears**: three centuries of figures that "balance" only because they carry the debt forward. She cries at column four.
 - **The Sovereign Auditor Mahaut Gifford** receives the hero in her office and offers **a posting**: a chair at the Exchequer, a house in Cheapward and an end to being hunted, if the hero will simply **renew the seal as expected**.
 - **The statues.** Cheapward has **a hall of past Talons**: sixty-one faces, one face.
-- **Gib's confession.** He tells the party.
+- **Gib's confession.** He tells the party that he is the **spare hand**.
 
 ## Act 6: Quiet Holm (the Order, and Layer 3 begins)
 - **Shutwell Abbey** is silent by rule; the hero is escorted in blindfolded.
 - **Abbot Osbern Malet** receives them and tells them **the truth**, without malice: the Covenant is a feeding-tube; the Arrears are real; the Break would kill millions *today*; the Pin is the only humane thing the Order has found. He asks the hero, as a favour, to **renew it** and "let an old man die thinking he did right".
 - **The Knell-Pin** is kept at the **Tailgate**. **Gaoler Silas Brack** is the one person the hero can hate cleanly.
 - **The Talon.** The Abbot shows the hero **what the blade is made of**: a case with a small card, in the Order's neat hand, *Property of G.*
+- **Alys's reckoning.** When the Abbot speaks of the Roll, Alys admits she has known since girlhood, and that she kept the hearths warm anyway. She also says what she noticed on the day Odren brought the baby.
 - **The test of the Abbot:** the hero may leave **with the Pin** and with the Abbot's help, or **without**, and with the Order at their back. Either way the next step is the Undercroft.
 
 ## Act 7: the Undercroft (Layer 3, and the choice)
@@ -65,7 +67,7 @@
 
 ## The three endings in play
 - **Renew.** The game names who it takes (see below). The Pin is driven. The Arrears reset. The screen shows **sixty-two statues**, the new one with the hero's face. The title screen changes on the **next launch**: *"You have been here before."*
-- **Break.** Only with Greyvin. The Hollow King falls to **Longwinter**. The Scar closes. **Everyone on the Roll dies**, region by region, as the map greys out. The hero and Greyvin walk out. **Sequel hook:** the two of them rebuilding, and "the others" waiting.
+- **Break.** Only with Greyvin. The Hollow King falls to **Longwinter** (the Talon cannot cut it). The Scar closes and the Drip stops; **Pickett dies with the Climbing**. First, **one quiet hour**: the party sits at a fire in the Undercroft; each says something small; the hero knows what is coming. Then **everyone on the Roll dies**, region by region, as the map greys out. The hero and Greyvin walk out. **Sequel hook:** the two of them rebuilding, and "the others" waiting.
 - **Refuse.** No Pin, no Break. A short epilogue, a **year at a time**: the regions grey; Pickett fades if still alive; the Abbot's marbles stop; the hero is still walking. Nothing is resolved and nobody is spent today.
 
 ## The tracking system (who the game takes)

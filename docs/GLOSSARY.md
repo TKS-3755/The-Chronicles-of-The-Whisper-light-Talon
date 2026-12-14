@@ -18,12 +18,13 @@
 - **Foot, the Ninepenny** The Crown's infantry. Paid ninepence a day.
 - **Gaoler** An officer of the Shut Hand: prisoner-keeper and keeper of the **Tailgate**.
 - **Gill** The unit of marrow: a quarter-pint, in the old measure.
-- **Great Tally** The **Crown's** relic: a hazel tally-stick, notched and split, the stock held by the Crown and the foil by the debtor. Its notches, read as accounts, record every Pin ever driven.
+- **Base hunger** The Hollow King's natural agony, which outpaces the world's yearly income of marrow. Why a Pin has been needed about every twenty-eight years for seventeen centuries, independent of the Arrears.
+- **Great Tally** The **Crown's** relic: a hazel tally-stick, notched and split. The **stock** stays in Cheapward; the **foil** is held by the debtor (here, the army paymaster at Slagmouth). Its notches record every Pin; the matching notches for what was actually paid reveal the Arrears.
 - **Hand** One of the three functions of the Spillway: the **Draw**, the **Roll**, the **Pin**.
 - **Hearth** The bloodline and religion that keeps the **Roll**, through the village **hearth-houses**.
 - **Hollow King** The will of Elder Noon: sealed beneath the world, starving and in pain. Fed by the Spillway.
 - **Knell-Pin** The **Blade's** relic: a long iron pin driven in each Pinning. Cast with the words *ONE PIN, ONE LIFE, EVERY TIME*.
-- **Longwinter** **Greyvin's** claymore. Forged from Elder Noon's own light. The only weapon that can cut the Hollow King.
+- **Longwinter** **Greyvin's** claymore, which he kept. Forged from Elder Noon's own light. The **only** weapon that can cut the Hollow King. Not to be confused with the **Talon**.
 - **Marrow** The life-force of the world; what the **tithe** collects. Has **income** (regrown each year) and **principal** (the base stock).
 - **Marrow-tithe** The tax: one **gill** per head per **Quarter Day**.
 - **Mawkin** A **Climbing** creature made of straw and rag; folk name for a scarecrow. **Pickett** is one.
@@ -41,7 +42,9 @@
 - **Spillway, the** The apparatus that pipes marrow from the world to the Hollow King. The "seal".
 - **Sums, the** The Order's true ledger, read by each Abbot after he is blinded.
 - **Tailgate, the** The chamber beneath Shutwell Abbey where the **Pin** is driven.
-- **Talon, the** The hero's title and the blade: forged from **Greyvin's godhead**.
+- **Sky-drop** A single drop of the Drip falling from the Scar onto the surface, waking whatever it lands on. How **Pickett** came to be.
+- **Spare hand** A Blade-line relative (here, **Gib**) kept alive to drive the **Pin** if the Talon will not or cannot.
+- **Talon, the** The hero's title and the blade: forged from the **divine corpse** of **Greyvin's godhead** (cut out alive; it died on being severed). The blade **cannot cut the Hollow King**. The hero is that severed godhead **reborn**, sixty-one times.
 - **Tally-stick** A notched wooden stick used for accounts. The Exchequer's records.
 - **Tide-tally** The Soke of Salterns' form of the tithe: the tide's "short measure".
 - **Tithe-house** A district office where the marrow-tithe is registered and receipted.
