@@ -1,0 +1,50 @@
+# Glossary
+
+*(Proposed by Claude for approval. Everything a reader or a player might need defined, in alphabetical order.)*
+
+- **Abbot** The head of the Shut Hand. Always blind. Current: **Osbern Malet**.
+- **Arrears** The debt the Crown has run up by spending marrow **principal** to fund the golden age. Compounds. The Pin clears about twenty-eight years of it.
+- **Assize Loaf** The **Hearth's** relic: a loaf of bread that never goes stale. Its crust is stamped: *WHAT FEEDS YOU IS FED UPON*.
+- **Blade** The bloodline of the **Talon**; also one of the three **hands** of the Spillway (the **Pin**).
+- **Bursar** An administrator of the Shut Hand.
+- **Climbing, the** The monsters: living remnants of the **Drip**, working their way up through the **Undercroft**. Individual families: **Mawkin** (scarecrow-thing), **Hobnail** (many-legged, small), **Pale Sexton** (gravedigger-thing), **Candlemaw** (a mouth with a wick), **Welter** (heap of flesh), **Stilt-widow** (long-legged, hollow), **Gutterling** (drain-dweller), **Lamplorn** (moth-thing drawn to light), **Cinderwife** (kiln-born), **Drossman** (slag-man), **Hushhound** (quiet hunter).
+- **Covenant of Three** The agreement between the **Crown**, **Blade** and **Hearth** to keep the **Spillway** running. Publicly: "the seal".
+- **Crown** The bloodline and bureaucracy (the **Ninefold Exchequer**) that holds the **Draw**.
+- **Draw** One of the three hands: how much marrow is taken from the living world. Held by the Crown.
+- **Drip, the** What leaks from the **Scar**. Where it lands underground it makes the **Climbing**.
+- **Elder Noon** The god of the high sun, killed by other gods. The world is its body.
+- **Entering, the** The Hearth's birth rite: a child is put on the **Roll**, which plumbs their marrow into the Spillway.
+- **Exchequer, Ninefold** The Crown's treasury and bureaucracy, in Cheapward. Run on **tally-sticks** and forms.
+- **Foot, the Ninepenny** The Crown's infantry. Paid ninepence a day.
+- **Gaoler** An officer of the Shut Hand: prisoner-keeper and keeper of the **Tailgate**.
+- **Gill** The unit of marrow: a quarter-pint, in the old measure.
+- **Great Tally** The **Crown's** relic: a hazel tally-stick, notched and split, the stock held by the Crown and the foil by the debtor. Its notches, read as accounts, record every Pin ever driven.
+- **Hand** One of the three functions of the Spillway: the **Draw**, the **Roll**, the **Pin**.
+- **Hearth** The bloodline and religion that keeps the **Roll**, through the village **hearth-houses**.
+- **Hollow King** The will of Elder Noon: sealed beneath the world, starving and in pain. Fed by the Spillway.
+- **Knell-Pin** The **Blade's** relic: a long iron pin driven in each Pinning. Cast with the words *ONE PIN, ONE LIFE, EVERY TIME*.
+- **Longwinter** **Greyvin's** claymore. Forged from Elder Noon's own light. The only weapon that can cut the Hollow King.
+- **Marrow** The life-force of the world; what the **tithe** collects. Has **income** (regrown each year) and **principal** (the base stock).
+- **Marrow-tithe** The tax: one **gill** per head per **Quarter Day**.
+- **Mawkin** A **Climbing** creature made of straw and rag; folk name for a scarecrow. **Pickett** is one.
+- **Order, the** (the **Shut Hand**) The caretakers of the Spillway. Holders of the **Sums**.
+- **Pin, the** One of the three hands: the sacrifice of the person the Blade-Bearer loves most. Also the act (a **Pinning**). This is the **sixty-first**.
+- **Principal** The base stock of marrow. The Crown has been spending it.
+- **Quarter Days** The four days of the year when the tithe is due: **Lantern Day, Sowing Day, Sheaf Day, Hallows**.
+- **Reckoner** A field officer of the Shut Hand.
+- **Reckoning, the** What happens when the Arrears are called in: the **Break** ending, in which everyone on the Roll dies.
+- **Renew / Break / Refuse** The three endings.
+- **Roll, the** The census of households. Holding it is the **Hearth's** hand. Enrolment plumbs a person into the Spillway.
+- **Scar, the** The wound in the sky left by Elder Noon's death; folk name **the Seam**. Cannot be closed by the Covenant, only fed around.
+- **Shut Hand, the** The Order. The name comes from the closed fist on its seal.
+- **Soke, Hundred, Liberty, Wapentake** Old-style districts of the realm.
+- **Spillway, the** The apparatus that pipes marrow from the world to the Hollow King. The "seal".
+- **Sums, the** The Order's true ledger, read by each Abbot after he is blinded.
+- **Tailgate, the** The chamber beneath Shutwell Abbey where the **Pin** is driven.
+- **Talon, the** The hero's title and the blade: forged from **Greyvin's godhead**.
+- **Tally-stick** A notched wooden stick used for accounts. The Exchequer's records.
+- **Tide-tally** The Soke of Salterns' form of the tithe: the tide's "short measure".
+- **Tithe-house** A district office where the marrow-tithe is registered and receipted.
+- **Undercroft, the** The world beneath the world: the Climbing's country, the pipes, and Greyvin's court.
+- **Warmth-duty** The Liberty of Slagmouth's form of the tithe: hearths are throttled.
+- **Whisper-light** The faint pale lights that gather near the Spillway: **Greyvin's silent scream**. The Church calls them "the lures of the Hollow King".
