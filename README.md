@@ -1,26 +1,41 @@
 # The Chronicles of The Whisper-light Talon
 ## The Sundered Sky
 
-A big, story-driven role-playing game for the terminal, written in [Zoomy](https://github.com/TKS-3755/zoomy), with detailed ASCII art in the style of Stone Story RPG and Undertale-style dialogue boxes.
+A big, story-driven role-playing game for the terminal, written in [Zoomy](https://github.com/TKS-3755/zoomy), with detailed ASCII art in the style of Stone Story RPG and Undertale-style dialogue boxes. Planned length: about eight hours.
 
-**Status: engine done, story in design.** The game in `game/` is the engine running a short placeholder demo. Start with [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md) (the author's premise and decisions); the world, cast, outline, glossary and naming rules are in `docs/`, and everything marked *proposed* awaits the author's approval.
+**Status: the engine and the Prologue ("Three Nights") are playable.** Acts One to Seven are still to be written. The design is in [docs/STORY_BIBLE.md](docs/STORY_BIBLE.md) (the author's premise and decisions) and the other docs; anything marked *proposed* awaits the author's approval.
 
 ## Run it
 
-You need the Zoomy compiler (version 8.5 or later):
+You need the Zoomy compiler (version 8.5 or later). The game builds on Zoomy's **Python backend**, because it keeps its save in a file:
 
 ```
 git clone https://github.com/TKS-3755/zoomy
-python3 zoomy/zoomy.py game/ascii_rpg_engine.zmy --run
+python3 zoomy/zoomy.py game/whisper_light_talon.zmy --python --run
 ```
 
-Press `c` on the title screen for colour. Controls: the map takes a place's number (`i` for your sheet, `q` to quit), dialogue takes any key, battles take `a` swing, `e` toll, `h` cordial, `r` run.
+Controls: type a key and press Enter. Enter alone turns a dialogue page. A choice takes its number. In a fight: `a` swing, `e` toll, `h` cordial, `r` run. `i` shows your sheet when a choice is on screen. `q` quits.
+
+## One save per device
+
+The game saves itself **before every step** of the story and every round of a fight, in one file in your home folder (`.whisper_light_talon_save`, with a small `.whisper_light_talon_ledger` beside it). There are no manual saves and no second slot, so a choice cannot be taken back, and quitting in a fight does not change the next blow (the random numbers are saved too).
+
+To see another ending you must wipe the save from the title screen, by typing the word `WIPE`.
+
+The save is checked: a hand-edited save, a save copied from another machine, or an older copy put back over a newer one is refused (only a wipe clears it). This stops casual save-scumming. It cannot stop someone who keeps copies of both files and restores both together; the game is single-player and this is a design choice, not copy protection.
 
 ## How it is made
 
-`game/ascii_rpg_engine.zmy` is **generated**: edit `engine/ascii_rpg_art.py` (pictures), `engine/ascii_rpg_engine.template.zmy` (engine and story) and `engine/build.py` (numbering, word-wrapping), then run `python3 engine/build.py`. See [docs/ENGINE.md](docs/ENGINE.md).
+`game/whisper_light_talon.zmy` is **generated**. Edit the pieces and run `python3 engine/build.py`:
 
-Check everything: `python3 tests/smoke.py` (set `ZOOMY=/path/to/zoomy.py` if Zoomy is not in `../zoomy`).
+- `engine/talon.template.zmy`: the engine (picture canvas, dialogue box, fights, save, story player)
+- `engine/ascii_rpg_art.py`: the pictures
+- `story/*.story`: the story as scripts ([docs/STORY_SCRIPT.md](docs/STORY_SCRIPT.md))
+- `engine/build.py`: numbers everything, word-wraps dialogue, checks the scripts
+
+How the engine works: [docs/ENGINE.md](docs/ENGINE.md).
+
+Check everything: `python3 tests/smoke.py` (random playthroughs) and `python3 tests/test_save.py` (the save rules). Set `ZOOMY=/path/to/zoomy.py` if Zoomy is not in `../zoomy`.
 
 ## Layout
 
@@ -31,10 +46,12 @@ docs/CAST.md          characters and arcs
 docs/PLOT_OUTLINE.md  prologue and seven acts, the endings, the tracking system
 docs/GLOSSARY.md      every term
 docs/NAMING.md        naming rules and the avoid-list
-docs/ENGINE.md        how the picture engine works
-engine/               art, engine template, build script
+docs/ENGINE.md        how the engine works
+docs/STORY_SCRIPT.md  the story script format
+engine/               engine template, art, build script
+story/                the story scripts
 game/                 the generated game
-tests/smoke.py        build and random-key test
+tests/                smoke and save tests
 ```
 
 Licensed under the LGPL 2.1 (see `LICENSE`). All art and text here are original. The engine is inspired by the look of Stone Story RPG and Undertale and uses nothing from either.

@@ -91,3 +91,11 @@ Scores are weighted so no one action decides it. At the **Pin**, a **ledger** sc
 
 ## Replay
 On a second playthrough, the prologue's third night reads as a mercy: Odren knowingly choosing to **tell the same lie one last time**. The test of the layering is that the player **replays that scene** and cries.
+
+## The Prologue as implemented (playable)
+
+`story/01_prologue.story`, about 30 to 40 minutes. Night one (supper; the statue, his age, the early tallymen), the second day (the loaf at the hearth-house with Alys, the hook at the forge with Gib, turnips and a grain-rat in the cellar, the statue in the square), night two (Odren tries to tell and cannot, the oath; the hero may listen at the hatch), the third day (he gives the Talon, a sparring fight, a last supper and the promise), night three (Dorcas Pyle, Odren walks out of the front door, his dying words), and the morning (burial, the fragment in the stove, the coat).
+
+What later acts read (flags saved with the game): `odren_bond` (0 to 8, from kind answers and winning the sparring match), `asked_statue`, `asked_age`, `asked_quarter_day`, `pressed_alys`, `helped_gib`, `listened` (heard the letter), `told_odren_know`, `door_choice` (1 promised to stay, 2 refused), `buried_him` (1 pear tree, 2 well), `kept_the_fragment` (1 kept, 2 burned), `took_the_coat`. The cellar fight and the sparring fight teach the controls.
+
+Adjustments from the draft docs, for the author to confirm: the hero meets the Talon on the third day (Odren gives it); the Order spies on Odren through the nine posted letters, and his purchase of a courier and ink is read as intent (the tenth letter, burned, is what he could not send); the fragment is the hero's only text from Odren and appears on a card.

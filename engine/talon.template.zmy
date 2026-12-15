@@ -1,0 +1,1089 @@
+(THE CHRONICLES OF THE WHISPER-LIGHT TALON: THE SUNDERED SKY. A story-driven ASCII role-playing game written in Zoomy. The screen is a 76 by 24 canvas: the top 16 rows hold a scene of multi-line ASCII pictures (in the spirit of Stone Story RPG's art), the bottom 8 rows hold a dialogue box (in the spirit of Undertale).)
+(FOR EDUCATIONAL PURPOSES: the look of those two games is an inspiration only. This game uses none of their code, art, text, characters or names. All the art and story here are original.)
+(This file is generated. engine/build.py joins this template, the art in engine/ascii_rpg_art.py and the story scripts in story/*.story into game/whisper_light_talon.zmy. Edit those, then run the script. Run the game with:  python3 zoomy.py game/whisper_light_talon.zmy --python --run  (the Python backend is needed because the game keeps its save in a file).)
+(Controls: one key per turn, then Enter. Dialogue: Enter turns the page. Choices: the number. Battle: a swing, e toll, h cordial, r run. q quits (the game has already saved: it saves before every step).)
+(THE SAVE RULE: there is exactly one save per device, written automatically before every step of the story. There is no manual save and no second slot, so a choice cannot be taken back. To see another ending, wipe the save from the title screen.)
+
+use python's os
+use python's uuid
+use python's time
+
+make hero_health a global number
+make hero_health_maximum a global number
+make hero_breath a global number
+make hero_breath_maximum a global number
+make hero_attack a global number
+make hero_defense a global number
+make hero_level a global number
+make hero_experience a global number
+make hero_gold a global number
+make cordial_count a global number
+make weapon_power a global number
+make coat_power a global number
+make random_state a global number
+make scenery_seed a global number
+make text_column a global number
+make text_row a global number
+make text_colour a global number
+make levelled_up_to a global number
+make reward_experience a global number
+make reward_gold a global number
+make battle_enemy_number a global number
+make battle_enemy_health a global number
+make in_battle a global number
+make log_action_kind a global number
+make log_action_value a global number
+make log_enemy_kind a global number
+make log_enemy_value a global number
+make story_counter a global number
+make stage_scene a global number
+make stage_left a global number
+make stage_right a global number
+make stage_column a global number
+make hero_name_length a global number
+make save_serial a global number
+make save_status a global number
+make playtime_before a global number
+make session_started a global number
+make device_number a global number
+make the_game_is_over a global flag
+make the_story_has_ended a global flag
+make colour_is_on a global flag
+make save_path a global text
+make ledger_path a global text
+@@GLOBALS@@
+
+Create arrays named canvas_glyph and canvas_colour, with 1824 slots
+Create arrays named sprite_first_row_list, sprite_height_list, sprite_width_list and sprite_colour_list, with @@SPRITE_COUNT@@ slots
+Create an array named glyph_override_list with @@GLYPH_COUNT@@ slots
+Create an array named ansi_code_list with 10 slots
+Create an array named glyph_list
+Create an array named art_row_list
+Create an array named piece_list
+Create arrays named story_op_list, story_a_list, story_b_list, story_c_list and story_d_list, with @@OP_COUNT@@ slots
+Create arrays named choice_label_list and choice_target_list, with @@CHOICE_COUNT@@ slots
+Create an array named story_flag_list with @@FLAG_COUNT@@ slots
+Create arrays named enemy_health_list, enemy_attack_list, enemy_experience_list, enemy_gold_list, enemy_can_flee_list and enemy_sprite_list, with @@ENEMY_COUNT@@ slots
+Create an array named hero_name_list with 8 slots
+Create an array named speaker_portrait_list with @@SPEAKER_COUNT@@ slots
+Create an array named load_value_list with @@SAVE_SLOTS@@ slots
+
+(Colours are numbers: 0 plain, 1 grey, 2 green, 3 brown, 4 blue, 5 bright white, 6 red, 7 cyan, 8 magenta, 9 bright yellow.)
+set ansi_code_list to 39, 90, 32, 33, 34, 97, 31, 36, 35, 93
+
+@@GLYPH_TABLE@@
+@@SPRITE_TABLE@@
+@@NAME_THE_THINGS@@
+@@ART_ROWS@@
+@@PIECES@@
+@@STORY_TABLES@@
+
+(------------------------------------------------------------- small tools)
+define next_random_number:
+    set random_state to (random_state * 48271) mod 2147483647
+    give back random_state
+
+define random_below with limit:
+    give back next_random_number() mod limit
+
+(Scenery uses its own random numbers, restarted from a fixed seed, so a scene looks the same every time it is drawn.)
+define next_scenery_number:
+    set scenery_seed to (scenery_seed * 48271) mod 2147483647
+    give back scenery_seed
+
+(Wait for one key press followed by Enter: the first letter of the line typed is the key (made lower case). Enter by itself gives 10, which turns a page. At the end of the input the game ends, as if q were pressed.)
+define wait_for_a_key:
+    Let a text be called typed_line
+    Let a number be called key_code
+    set typed_line to ""
+    read line into typed_line
+    if input_ok is 0:
+        set the_game_is_over to yes
+        give back 113
+    set key_code to 10
+    for each letter in typed_line:
+        if key_code is 10:
+            set key_code to character code of letter
+    if key_code is at least 65 and key_code is at most 90:
+        set key_code to key_code + 32
+    give back key_code
+
+routine pause_for_a_key:
+    Let a number be called key_code
+    set key_code to wait_for_a_key()
+
+(------------------------------------------------------------- the canvas)
+define plot_cell with column and row and glyph_number and colour_number:
+    if column is at least 0 and column is below 76 and row is at least 0 and row is below 24:
+        set item ((row * 76) + column) of canvas_glyph to glyph_number
+        set item ((row * 76) + column) of canvas_colour to colour_number
+    give back 0
+
+routine clear_the_canvas:
+    Let a number be called cell_number
+    for cell_number from 0 to 1823:
+        set item cell_number of canvas_glyph to 0
+        set item cell_number of canvas_colour to 0
+
+(Draw a picture from art_row_list. Glyph 0 is the space, glyphs 1 to 94 are the ASCII characters from ! to ~, and the rest are the block and box characters. Spaces between a row's first and last mark are drawn as solid blanks, so a figure hides whatever stands behind it; spaces outside are see-through.)
+define stamp with sprite_number and left_column and top_row:
+    Let numbers be called row_number, column_number, glyph_number, code_number, glyph_scan, colour_number, last_row, first_seen and last_seen
+    set last_row to (item sprite_number of sprite_height_list) - 1
+    for row_number from 0 to last_row:
+        set first_seen to -1
+        set last_seen to -1
+        set column_number to 0
+        for each letter in item ((item sprite_number of sprite_first_row_list) + row_number) of art_row_list:
+            if letter is not " ":
+                if first_seen is below 0:
+                    set first_seen to column_number
+                set last_seen to column_number
+            add 1 to column_number
+        set column_number to 0
+        for each letter in item ((item sprite_number of sprite_first_row_list) + row_number) of art_row_list:
+            set glyph_number to 0
+            set code_number to character code of letter
+            if code_number is above 32 and code_number is below 127:
+                set glyph_number to code_number - 32
+            else if code_number is above 126:
+                for glyph_scan from extra_glyph_first to extra_glyph_last:
+                    if letter is item glyph_scan of glyph_list:
+                        set glyph_number to glyph_scan
+            if glyph_number is above 0:
+                set colour_number to item glyph_number of glyph_override_list
+                if colour_number is 0:
+                    set colour_number to item sprite_number of sprite_colour_list
+                call plot_cell with left_column + column_number and top_row + row_number and glyph_number and colour_number
+            else if column_number is at least first_seen and column_number is at most last_seen:
+                call plot_cell with left_column + column_number and top_row + row_number and 0 and 0
+            add 1 to column_number
+    give back 0
+
+(Stand a picture on the ground line: its feet land on row 14 of the canvas.)
+define stand with sprite_number and left_column:
+    call stamp with sprite_number and left_column and 15 - (item sprite_number of sprite_height_list)
+    give back 0
+
+(Put a picture in the background, standing on row 11.)
+define stand_far_away with sprite_number and left_column:
+    call stamp with sprite_number and left_column and 12 - (item sprite_number of sprite_height_list)
+    give back 0
+
+(Write a line of text from piece_list at the text cursor, in the current text colour. A dollar sign stands for the hero's name.)
+define put_piece with piece_number:
+    Let numbers be called glyph_number, code_number, glyph_scan and name_index
+    for each letter in item piece_number of piece_list:
+        if letter is "$":
+            for name_index from 0 to hero_name_length - 1:
+                call plot_cell with text_column and text_row and (item name_index of hero_name_list) - 32 and text_colour
+                add 1 to text_column
+        else:
+            set glyph_number to 0
+            set code_number to character code of letter
+            if code_number is above 32 and code_number is below 127:
+                set glyph_number to code_number - 32
+            else if code_number is above 126:
+                for glyph_scan from extra_glyph_first to extra_glyph_last:
+                    if letter is item glyph_scan of glyph_list:
+                        set glyph_number to glyph_scan
+            call plot_cell with text_column and text_row and glyph_number and text_colour
+            add 1 to text_column
+    give back 0
+
+define put_digit with digit_value:
+    call plot_cell with text_column and text_row and 16 + digit_value and text_colour
+    add 1 to text_column
+    give back 0
+
+(Write a whole number from 0 to 9999 at the text cursor.)
+define put_number with number_value:
+    Let numbers be called remaining, thousand_part, hundred_part, ten_part and one_part
+    set remaining to number_value
+    if remaining is below 0:
+        set remaining to 0
+    set thousand_part to floor of (remaining / 1000)
+    set remaining to remaining - (thousand_part * 1000)
+    set hundred_part to floor of (remaining / 100)
+    set remaining to remaining - (hundred_part * 100)
+    set ten_part to floor of (remaining / 10)
+    set one_part to remaining - (ten_part * 10)
+    if thousand_part is above 0:
+        call put_digit with thousand_part
+    if thousand_part is above 0 or hundred_part is above 0:
+        call put_digit with hundred_part
+    if thousand_part is above 0 or hundred_part is above 0 or ten_part is above 0:
+        call put_digit with ten_part
+    call put_digit with one_part
+    give back 0
+
+(Move the text cursor.)
+define text_at with column and row and colour_number:
+    set text_column to column
+    set text_row to row
+    set text_colour to colour_number
+    give back 0
+
+(A bar of 20 cells, filled in proportion.)
+define draw_bar with left_column and bar_row and filled_value and full_value and colour_number:
+    Let numbers be called cell_number, filled_cells and shown_value
+    set shown_value to filled_value
+    if shown_value is below 0:
+        set shown_value to 0
+    set filled_cells to floor of ((shown_value * 20) / full_value)
+    if shown_value is above 0 and filled_cells is 0:
+        set filled_cells to 1
+    for cell_number from 0 to 19:
+        if cell_number is below filled_cells:
+            call plot_cell with left_column + cell_number and bar_row and glyph_full_block and colour_number
+        else:
+            call plot_cell with left_column + cell_number and bar_row and glyph_light_shade and 1
+    give back 0
+
+(Print the canvas. With colour on, a colour code is written only when the colour changes.)
+routine show_the_canvas:
+    Let numbers be called row_number, column_number, cell_number, colour_number and current_colour
+    set current_colour to 0
+    print ""
+    for row_number from 0 to 23:
+        for column_number from 0 to 75:
+            set cell_number to (row_number * 76) + column_number
+            if colour_is_on:
+                set colour_number to item cell_number of canvas_colour
+                if colour_number is not current_colour:
+                    write char 27
+                    write "["
+                    write item colour_number of ansi_code_list
+                    write "m"
+                    set current_colour to colour_number
+            write item (item cell_number of canvas_glyph) of glyph_list
+        print ""
+    if colour_is_on:
+        write char 27
+        print "[0m"
+
+(------------------------------------------------------------- the dialogue box)
+routine clear_the_box:
+    Let a number be called cell_number
+    for cell_number from 1216 to 1823:
+        set item cell_number of canvas_glyph to 0
+        set item cell_number of canvas_colour to 0
+
+routine draw_the_box_frame:
+    Let a number be called position_number
+    run clear_the_box
+    call plot_cell with 0 and 16 and glyph_box_top_left and 5
+    call plot_cell with 75 and 16 and glyph_box_top_right and 5
+    call plot_cell with 0 and 23 and glyph_box_bottom_left and 5
+    call plot_cell with 75 and 23 and glyph_box_bottom_right and 5
+    for position_number from 1 to 74:
+        call plot_cell with position_number and 16 and glyph_box_across and 5
+        call plot_cell with position_number and 23 and glyph_box_across and 5
+    for position_number from 17 to 22:
+        call plot_cell with 0 and position_number and glyph_box_down and 5
+        call plot_cell with 75 and position_number and glyph_box_down and 5
+
+(One page of dialogue: the speaker's name on the frame, their portrait, up to four lines of text, a down arrow. Any key turns the page; q quits.)
+define speak with speaker_number and first_piece and line_count:
+    Let numbers be called line_number and key_code
+    run draw_the_box_frame
+    call text_at with 3 and 16 and 9
+    call put_piece with speaker_name_piece_first + speaker_number
+    call stamp with item speaker_number of speaker_portrait_list and 3 and 18
+    call text_at with 16 and 18 and 5
+    for line_number from 0 to line_count - 1:
+        call text_at with 16 and 18 + line_number and 5
+        call put_piece with first_piece + line_number
+    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+    if key_code is 113:
+        set the_game_is_over to yes
+    give back 0
+
+routine clear_the_canvas_top:
+    Let a number be called cell_number
+    for cell_number from 0 to 1215:
+        set item cell_number of canvas_glyph to 0
+        set item cell_number of canvas_colour to 0
+
+(Sprinkle a glyph around a band of rows.)
+define scatter with glyph_number and colour_number and how_many and first_row and last_row:
+    Let numbers be called count_number, column_number and row_number
+    for count_number from 1 to how_many:
+        set column_number to next_scenery_number() mod 76
+        set row_number to first_row + (next_scenery_number() mod ((last_row - first_row) + 1))
+        call plot_cell with column_number and row_number and glyph_number and colour_number
+    give back 0
+
+define fill_rows with first_row and last_row and glyph_number and colour_number:
+    Let numbers be called row_number and column_number
+    for row_number from first_row to last_row:
+        for column_number from 0 to 75:
+            call plot_cell with column_number and row_number and glyph_number and colour_number
+    give back 0
+
+(------------------------------------------------------------- scenes)
+(Scene numbers come from the story builder: scene_fen, scene_kitchen, scene_yard_day and so on.)
+define paint_scene with scene_number:
+    Let a number be called column_number
+    set scenery_seed to 1000 + scene_number
+    run clear_the_canvas_top
+    if scene_number is scene_fen:
+        call scatter with glyph_period and 1 and 30 and 0 and 8
+        call scatter with glyph_star and 9 and 4 and 0 and 6
+        call fill_rows with 10 and 10 and glyph_tilde and 7
+        call fill_rows with 11 and 14 and glyph_light_shade and 2
+        call fill_rows with 15 and 15 and glyph_dark_shade and 3
+        call stand_far_away with sprite_tree and 34
+        call stand_far_away with sprite_reeds and 20
+        call stand_far_away with sprite_reeds and 60
+    else if scene_number is scene_kitchen:
+        call fill_rows with 0 and 14 and glyph_light_shade and 3
+        call fill_rows with 15 and 15 and glyph_dark_shade and 3
+        call fill_rows with 9 and 9 and glyph_equals and 3
+        call scatter with glyph_apostrophe and 9 and 14 and 0 and 8
+        call stamp with sprite_window and 52 and 1
+        call stand_far_away with sprite_stove and 26
+        call stand_far_away with sprite_table and 52
+    else if scene_number is scene_yard_day:
+        call scatter with glyph_period and 1 and 16 and 0 and 6
+        call fill_rows with 10 and 10 and glyph_tilde and 7
+        call fill_rows with 11 and 14 and glyph_light_shade and 2
+        call fill_rows with 15 and 15 and glyph_dark_shade and 3
+        call stand_far_away with sprite_cottage and 30
+        call stand_far_away with sprite_well and 62
+        call stamp with sprite_gull and 14 and 2
+        call stamp with sprite_gull and 40 and 4
+    else if scene_number is scene_yard_dusk:
+        call fill_rows with 0 and 9 and glyph_light_shade and 4
+        call fill_rows with 7 and 8 and glyph_light_shade and 8
+        call scatter with glyph_period and 5 and 14 and 0 and 5
+        call fill_rows with 10 and 10 and glyph_tilde and 8
+        call fill_rows with 11 and 14 and glyph_light_shade and 2
+        call fill_rows with 15 and 15 and glyph_dark_shade and 3
+        call stand_far_away with sprite_cottage and 30
+        call stand_far_away with sprite_well and 62
+    else if scene_number is scene_yard_night:
+        call scatter with glyph_period and 1 and 36 and 0 and 8
+        call scatter with glyph_star and 9 and 7 and 0 and 6
+        call stamp with sprite_moon and 60 and 1
+        call fill_rows with 10 and 10 and glyph_tilde and 4
+        call fill_rows with 11 and 14 and glyph_light_shade and 1
+        call fill_rows with 15 and 15 and glyph_dark_shade and 1
+        call stand_far_away with sprite_cottage and 30
+        call stand_far_away with sprite_well and 62
+        call stand_far_away with sprite_lantern and 14
+    else if scene_number is scene_square:
+        call scatter with glyph_period and 1 and 14 and 0 and 6
+        call fill_rows with 9 and 9 and glyph_tilde and 7
+        call fill_rows with 10 and 14 and glyph_medium_shade and 1
+        call fill_rows with 15 and 15 and glyph_dark_shade and 1
+        call stand_far_away with sprite_cottage and 2
+        call stand_far_away with sprite_cottage and 56
+        call stand with sprite_statue and 30
+    else if scene_number is scene_hearth_house:
+        call fill_rows with 0 and 14 and glyph_light_shade and 3
+        call fill_rows with 15 and 15 and glyph_dark_shade and 3
+        call scatter with glyph_apostrophe and 9 and 18 and 0 and 10
+        call stand_far_away with sprite_oven and 30
+        call stand_far_away with sprite_shelf and 4
+        call stand_far_away with sprite_shelf and 60
+    else if scene_number is scene_forge:
+        call fill_rows with 0 and 14 and glyph_medium_shade and 1
+        call fill_rows with 15 and 15 and glyph_dark_shade and 1
+        call scatter with glyph_apostrophe and 6 and 10 and 4 and 12
+        call stand_far_away with sprite_anvil and 34
+        call stand_far_away with sprite_shelf and 62
+    else if scene_number is scene_lane:
+        call scatter with glyph_period and 1 and 20 and 0 and 6
+        call fill_rows with 9 and 9 and glyph_tilde and 7
+        call fill_rows with 10 and 14 and glyph_light_shade and 2
+        call fill_rows with 15 and 15 and glyph_dark_shade and 3
+        call stand_far_away with sprite_tree and 8
+        call stand_far_away with sprite_tree_small and 28
+        call stand_far_away with sprite_tree and 58
+    else if scene_number is scene_cellar:
+        call fill_rows with 0 and 14 and glyph_medium_shade and 1
+        call fill_rows with 15 and 15 and glyph_dark_shade and 1
+        call scatter with glyph_period and 3 and 30 and 0 and 14
+        call stand_far_away with sprite_barrel and 4
+        call stand_far_away with sprite_barrel and 24
+        call stand_far_away with sprite_shelf and 64
+    else:
+        call scatter with glyph_period and 1 and 12 and 0 and 14
+        call scatter with glyph_star and 9 and 2 and 0 and 12
+    give back 0
+
+routine redraw_stage:
+    call paint_scene with stage_scene
+    if stage_left is above 0:
+        call stand with stage_left - 1 and 6
+    if stage_right is above 0:
+        call stand with stage_right - 1 and stage_column
+
+(------------------------------------------------------------- the hero's numbers)
+define attack_strength:
+    give back hero_attack + weapon_power + hero_level
+
+define defense_strength:
+    give back hero_defense + coat_power
+
+routine gain_experience:
+    set levelled_up_to to 0
+    set hero_experience to hero_experience + reward_experience
+    set hero_gold to hero_gold + reward_gold
+    while hero_experience is at least hero_level * 20:
+        set hero_experience to hero_experience - (hero_level * 20)
+        add 1 to hero_level
+        add 7 to hero_health_maximum
+        add 2 to hero_breath_maximum
+        add 1 to hero_attack
+        if hero_level mod 2 is 0:
+            add 1 to hero_defense
+        set hero_health to hero_health_maximum
+        set hero_breath to hero_breath_maximum
+        set levelled_up_to to hero_level
+
+routine heal_the_hero:
+    set hero_health to hero_health_maximum
+    set hero_breath to hero_breath_maximum
+
+(------------------------------------------------------------- the save: one slot, written before every step)
+(Where the files live. WLT_HOME may point somewhere else (the tests use it).)
+routine find_the_save_files:
+    Let a text be called home_folder
+    set home_folder to os's environ's get("WLT_HOME", os's path's expanduser("~"))
+    set save_path to home_folder + "/.whisper_light_talon_save"
+    set ledger_path to home_folder + "/.whisper_light_talon_ledger"
+
+(A number that stands for this machine, so a save copied from another computer does not check out. A machine with no real network address gives a different random one each run, so then it is 0.)
+define find_the_device_number:
+    Let a number be called raw_address
+    set raw_address to uuid's getnode()
+    if (floor of (raw_address / 1099511627776)) mod 2 is 1:
+        give back 0
+    give back raw_address mod 1000003
+
+define playtime_seconds:
+    give back playtime_before + (floor of (time's time())) - session_started
+
+routine save_the_game:
+    Let a text be called payload_text
+    Let a text be called file_text
+    Let numbers be called flag_index, name_index and check_value
+    add 1 to save_serial
+    set payload_text to "{save_serial},{story_counter},{random_state},{hero_health},{hero_health_maximum},{hero_breath},{hero_breath_maximum},{hero_attack},{hero_defense},{hero_level},{hero_experience},{hero_gold},{cordial_count},{weapon_power},{coat_power},{in_battle},{battle_enemy_health},{battle_enemy_number},{playtime_seconds()},{stage_scene},{stage_left},{stage_right},{stage_column},{hero_name_length},"
+    for name_index from 0 to 7:
+        set payload_text to payload_text + "{item name_index of hero_name_list},"
+    for flag_index from 0 to flag_total - 1:
+        set payload_text to payload_text + "{item flag_index of story_flag_list},"
+    set check_value to device_number
+    for each letter in payload_text:
+        set check_value to ((check_value * 131) + (character code of letter)) mod 1000003
+    set file_text to "{check_value},{payload_text}"
+    write file_text to file save_path
+    set file_text to "{save_serial},{((save_serial * 7919) + device_number) mod 1000003}"
+    write file_text to file ledger_path
+
+(Read the save file into load_value_list and check it. Gives back: 0 no save, 1 a good save, 2 damaged or from another machine, 3 an older copy of the save has been put back.)
+define read_the_save:
+    Let a text be called file_text
+    Let numbers be called current_value, value_count, check_value, ledger_serial, ledger_check, ledger_count and code_number
+    Let flags named seen_first_comma and all_digits
+    if not (file save_path exists):
+        give back 0
+    set file_text to ""
+    read file save_path into file_text
+    set current_value to 0
+    set value_count to 0
+    set check_value to device_number
+    set seen_first_comma to no
+    set all_digits to yes
+    for each letter in file_text:
+        set code_number to character code of letter
+        if seen_first_comma:
+            set check_value to ((check_value * 131) + code_number) mod 1000003
+        if letter is ",":
+            if value_count is below save_slot_total:
+                set item value_count of load_value_list to current_value
+            add 1 to value_count
+            set current_value to 0
+            set seen_first_comma to yes
+        else if code_number is at least 48 and code_number is at most 57:
+            set current_value to (current_value * 10) + (code_number - 48)
+        else:
+            set all_digits to no
+    if not all_digits or value_count is not save_slot_total or (item 0 of load_value_list) is not check_value:
+        give back 2
+    if file ledger_path exists:
+        set file_text to ""
+        read file ledger_path into file_text
+        set current_value to 0
+        set ledger_count to 0
+        set ledger_serial to 0
+        set ledger_check to 0
+        for each letter in file_text:
+            if letter is ",":
+                set ledger_serial to current_value
+                set current_value to 0
+                add 1 to ledger_count
+            else if (character code of letter) is at least 48 and (character code of letter) is at most 57:
+                set current_value to (current_value * 10) + ((character code of letter) - 48)
+        set ledger_check to current_value
+        if ledger_count is not 1 or ledger_check is not ((ledger_serial * 7919) + device_number) mod 1000003:
+            give back 3
+        if ledger_serial is above item 1 of load_value_list:
+            give back 3
+    give back 1
+
+routine apply_the_save:
+    Let numbers be called flag_index and name_index
+    set save_serial to item 1 of load_value_list
+    set story_counter to item 2 of load_value_list
+    set random_state to item 3 of load_value_list
+    set hero_health to item 4 of load_value_list
+    set hero_health_maximum to item 5 of load_value_list
+    set hero_breath to item 6 of load_value_list
+    set hero_breath_maximum to item 7 of load_value_list
+    set hero_attack to item 8 of load_value_list
+    set hero_defense to item 9 of load_value_list
+    set hero_level to item 10 of load_value_list
+    set hero_experience to item 11 of load_value_list
+    set hero_gold to item 12 of load_value_list
+    set cordial_count to item 13 of load_value_list
+    set weapon_power to item 14 of load_value_list
+    set coat_power to item 15 of load_value_list
+    set in_battle to item 16 of load_value_list
+    set battle_enemy_health to item 17 of load_value_list
+    set battle_enemy_number to item 18 of load_value_list
+    set playtime_before to item 19 of load_value_list
+    set stage_scene to item 20 of load_value_list
+    set stage_left to item 21 of load_value_list
+    set stage_right to item 22 of load_value_list
+    set stage_column to item 23 of load_value_list
+    set hero_name_length to item 24 of load_value_list
+    for name_index from 0 to 7:
+        set item name_index of hero_name_list to item (25 + name_index) of load_value_list
+    for flag_index from 0 to flag_total - 1:
+        set item flag_index of story_flag_list to item (33 + flag_index) of load_value_list
+
+(Wipe: delete both files. This is the only way to start over.)
+routine wipe_the_save:
+    if file save_path exists:
+        delete file save_path
+    if file ledger_path exists:
+        delete file ledger_path
+
+routine begin_a_new_game:
+    Let a text be called seed_text
+    Let numbers be called flag_index and name_index
+    set random_state to ((floor of (time's time())) mod 2147483646) + 1
+    set seed_text to os's environ's get("WLT_TEST_SEED", "")
+    if (length of seed_text) is above 0:
+        set random_state to 0
+        for each letter in seed_text:
+            set random_state to ((random_state * 10) + ((character code of letter) - 48)) mod 2147483646
+        set random_state to random_state + 1
+    set save_serial to 0
+    set story_counter to 0
+    set playtime_before to 0
+    set hero_health_maximum to 30
+    set hero_health to 30
+    set hero_breath_maximum to 8
+    set hero_breath to 8
+    set hero_attack to 5
+    set hero_defense to 1
+    set hero_level to 1
+    set hero_experience to 0
+    set hero_gold to 4
+    set cordial_count to 0
+    set weapon_power to 0
+    set coat_power to 0
+    set in_battle to 0
+    set stage_scene to scene_dark
+    set stage_left to 0
+    set stage_right to 0
+    set stage_column to 0
+    for flag_index from 0 to flag_total - 1:
+        set item flag_index of story_flag_list to 0
+
+(------------------------------------------------------------- battle)
+routine show_the_battle:
+    run show_the_battle_picture
+    call text_at with 3 and 18 and 5
+    if log_action_kind is 0:
+        call put_piece with piece_star
+        call put_piece with enemy_name_piece_first + battle_enemy_number
+        call put_piece with piece_blocks
+    else if log_action_kind is 1:
+        call put_piece with piece_swings
+        call put_number with log_action_value
+        call put_piece with piece_period
+    else if log_action_kind is 2:
+        call put_piece with piece_tolls
+        call put_number with log_action_value
+        call put_piece with piece_period
+    else if log_action_kind is 3:
+        call put_piece with piece_drinks
+        call put_number with log_action_value
+        call put_piece with piece_period
+    else if log_action_kind is 4:
+        call put_piece with piece_no_breath
+    else if log_action_kind is 5:
+        call put_piece with piece_no_cordial
+    else if log_action_kind is 6:
+        call put_piece with piece_cannot_run
+    else if log_action_kind is 7:
+        call put_piece with piece_run_failed
+    else if log_action_kind is 8:
+        call put_piece with piece_invalid
+    call text_at with 3 and 19 and 6
+    if log_enemy_kind is 1:
+        call put_piece with piece_star
+        call put_piece with enemy_name_piece_first + battle_enemy_number
+        call put_piece with piece_hits
+        call put_number with log_enemy_value
+        call put_piece with piece_period
+    else if log_enemy_kind is 2:
+        call put_piece with piece_star
+        call put_piece with enemy_name_piece_first + battle_enemy_number
+        call put_piece with piece_is_beaten
+    call text_at with 3 and 21 and 9
+    call put_piece with piece_battle_menu
+    call put_number with cordial_count
+    run show_the_canvas
+
+routine show_the_battle_picture:
+    call paint_scene with scene_fen
+    call stand with sprite_hero and 6
+    call stand with item battle_enemy_number of enemy_sprite_list and 44
+    call text_at with 2 and 1 and 5
+    call put_piece with piece_hero_name
+    call put_piece with piece_level_label
+    call put_number with hero_level
+    call text_at with 2 and 2 and 5
+    call put_piece with piece_hp_label
+    call draw_bar with 5 and 2 and hero_health and hero_health_maximum and 2
+    call text_at with 26 and 2 and 5
+    call put_number with hero_health
+    call put_piece with piece_slash
+    call put_number with hero_health_maximum
+    call text_at with 2 and 3 and 5
+    call put_piece with piece_breath_label
+    call draw_bar with 5 and 3 and hero_breath and hero_breath_maximum and 7
+    call text_at with 50 and 1 and 5
+    call put_piece with enemy_name_piece_first + battle_enemy_number
+    call text_at with 50 and 2 and 5
+    call put_piece with piece_hp_label
+    call draw_bar with 53 and 2 and battle_enemy_health and item battle_enemy_number of enemy_health_list and 6
+    run draw_the_box_frame
+
+(Fight one enemy. Gives back 1 if you win, 2 if you fall, 0 if you get away. The fight is saved before every round, including its random numbers, so quitting does not change what the next blow does.)
+define fight_with with enemy_number:
+    Let numbers be called damage, outcome and key_code
+    Let a flag be called the_hero_acted
+    if in_battle is 0:
+        set battle_enemy_health to item enemy_number of enemy_health_list
+        set in_battle to 1
+    set outcome to 0
+    set battle_enemy_number to enemy_number
+    set log_action_kind to 0
+    set log_enemy_kind to 0
+    while outcome is 0 and not the_game_is_over:
+        subtract 1 from story_counter
+        run save_the_game
+        add 1 to story_counter
+        run show_the_battle
+        set key_code to wait_for_a_key()
+        set the_hero_acted to no
+        set log_action_kind to 8
+        set log_enemy_kind to 0
+        if key_code is 113:
+            set the_game_is_over to yes
+        else if key_code is 97:
+            set damage to attack_strength() + random_below(4)
+            set battle_enemy_health to battle_enemy_health - damage
+            set log_action_kind to 1
+            set log_action_value to damage
+            set the_hero_acted to yes
+        else if key_code is 101:
+            if hero_breath is at least 4:
+                subtract 4 from hero_breath
+                set damage to 6 + (hero_level * 2) + random_below(4)
+                set battle_enemy_health to battle_enemy_health - damage
+                set log_action_kind to 2
+                set log_action_value to damage
+                set the_hero_acted to yes
+            else:
+                set log_action_kind to 4
+        else if key_code is 104:
+            if cordial_count is above 0:
+                subtract 1 from cordial_count
+                set hero_health to hero_health + 20
+                if hero_health is above hero_health_maximum:
+                    set hero_health to hero_health_maximum
+                set log_action_kind to 3
+                set log_action_value to hero_health
+                set the_hero_acted to yes
+            else:
+                set log_action_kind to 5
+        else if key_code is 114:
+            if (item enemy_number of enemy_can_flee_list) is 0:
+                set log_action_kind to 6
+            else if random_below(3) is 0:
+                set log_action_kind to 7
+                set the_hero_acted to yes
+            else:
+                set outcome to 3
+        if outcome is 0 and battle_enemy_health is at most 0:
+            set outcome to 1
+        if outcome is 0 and the_hero_acted:
+            set damage to (item enemy_number of enemy_attack_list) + random_below(3) - defense_strength()
+            if damage is below 1:
+                set damage to 1
+            set hero_health to hero_health - damage
+            set log_enemy_kind to 1
+            set log_enemy_value to damage
+            if hero_health is at most 0:
+                set outcome to 2
+    if outcome is 1:
+        set battle_enemy_health to 0
+        set log_enemy_kind to 2
+        set log_action_kind to 1
+        run show_the_battle
+        set key_code to wait_for_a_key()
+        set reward_experience to item enemy_number of enemy_experience_list
+        set reward_gold to item enemy_number of enemy_gold_list
+        run gain_experience
+        run show_the_reward_page
+    if outcome is 3:
+        set outcome to 0
+    if not the_game_is_over:
+        set in_battle to 0
+    give back outcome
+
+routine show_the_reward_page:
+    Let a number be called key_code
+    run draw_the_box_frame
+    call text_at with 3 and 18 and 9
+    call put_piece with piece_you_earn
+    call put_number with reward_experience
+    call put_piece with piece_experience_label
+    call put_number with reward_gold
+    call put_piece with piece_coin_label
+    if levelled_up_to is above 0:
+        call text_at with 3 and 19 and 9
+        call put_piece with piece_level_up
+        call put_number with levelled_up_to
+        call put_piece with piece_period
+    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+
+(------------------------------------------------------------- choices, cards and the sheet)
+routine show_the_sheet:
+    Let numbers be called key_code and seconds_played
+    set seconds_played to playtime_seconds()
+    run clear_the_canvas_top
+    run draw_the_box_frame
+    call text_at with 4 and 2 and 9
+    call put_piece with piece_sheet_title
+    call text_at with 4 and 4 and 5
+    call put_piece with piece_hero_name
+    call put_piece with piece_level_label
+    call put_number with hero_level
+    call text_at with 4 and 6 and 5
+    call put_piece with piece_health_label
+    call put_number with hero_health
+    call put_piece with piece_slash
+    call put_number with hero_health_maximum
+    call text_at with 4 and 7 and 5
+    call put_piece with piece_breath_long
+    call put_number with hero_breath
+    call put_piece with piece_slash
+    call put_number with hero_breath_maximum
+    call text_at with 4 and 8 and 5
+    call put_piece with piece_attack_label
+    call put_number with attack_strength()
+    call text_at with 4 and 9 and 5
+    call put_piece with piece_defense_label
+    call put_number with defense_strength()
+    call text_at with 4 and 10 and 5
+    call put_piece with piece_exp_label
+    call put_number with hero_experience
+    call put_piece with piece_slash
+    call put_number with hero_level * 20
+    call text_at with 4 and 11 and 5
+    call put_piece with piece_coin_long
+    call put_number with hero_gold
+    call text_at with 4 and 12 and 5
+    call put_piece with piece_cordial_x
+    call put_number with cordial_count
+    call text_at with 4 and 14 and 1
+    call put_piece with piece_time_played
+    call put_number with floor of (seconds_played / 3600)
+    call put_piece with piece_hours_label
+    call put_number with (floor of (seconds_played / 60)) mod 60
+    call put_piece with piece_minutes_label
+    call text_at with 3 and 18 and 5
+    call put_piece with piece_single_save_note_1
+    call text_at with 3 and 19 and 5
+    call put_piece with piece_single_save_note_2
+    call text_at with 3 and 21 and 1
+    call put_piece with piece_key_prompt
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+    run redraw_stage
+
+(Show a prompt and numbered options in the box and gives back the chosen option, counted from 0. The sheet is on i.)
+define ask_choice with prompt_piece and option_count and first_choice:
+    Let numbers be called option_number, key_code and picked
+    set picked to 0 - 1
+    while picked is below 0 and not the_game_is_over:
+        run draw_the_box_frame
+        call text_at with 3 and 17 and 9
+        call put_piece with prompt_piece
+        for option_number from 0 to option_count - 1:
+            call text_at with 3 and 18 + option_number and 5
+            call put_piece with piece_open_bracket
+            call put_number with option_number + 1
+            call put_piece with piece_close_bracket
+            call put_piece with item (first_choice + option_number) of choice_label_list
+        call text_at with 3 and 22 and 1
+        call put_piece with piece_choice_hint
+        run show_the_canvas
+        set key_code to wait_for_a_key()
+        if key_code is 113:
+            set the_game_is_over to yes
+        else if key_code is 105:
+            run show_the_sheet
+        else if key_code is above 48 and key_code is at most 48 + option_count:
+            set picked to key_code - 49
+    give back picked
+
+(A full-screen card of centred lines from the piece list: the title, a chapter heading, the ending.)
+define show_a_card with first_piece_number and line_count:
+    Let numbers be called line_number and key_code
+    run clear_the_canvas
+    for line_number from 0 to line_count - 1:
+        call text_at with 6 and 5 + (line_number * 2) and 5
+        if line_number is 0:
+            set text_colour to 9
+        call put_piece with first_piece_number + line_number
+    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+    if key_code is 113:
+        set the_game_is_over to yes
+    give back 0
+
+(------------------------------------------------------------- the story player)
+(The story is a table of steps (story_op_list with its operands a, b, c and d). Every step is saved before it runs, so the save is just "which step, and your numbers". Steps: stage, say, ask, goto, set, add, ifge, iflt, ifeq, fight, card, heal, ending, setg, addg.)
+routine play_the_story:
+    Let numbers be called operation, operand_a, operand_b, operand_c, operand_d, picked and fight_result
+    while not the_game_is_over and not the_story_has_ended:
+        run save_the_game
+        set operation to item story_counter of story_op_list
+        set operand_a to item story_counter of story_a_list
+        set operand_b to item story_counter of story_b_list
+        set operand_c to item story_counter of story_c_list
+        set operand_d to item story_counter of story_d_list
+        add 1 to story_counter
+        if operation is op_stage:
+            set stage_scene to operand_a
+            set stage_left to operand_b
+            set stage_right to operand_c
+            set stage_column to operand_d
+            run redraw_stage
+        else if operation is op_say:
+            call speak with operand_a and operand_b and operand_c
+        else if operation is op_ask:
+            set picked to ask_choice(operand_a, operand_b, operand_c)
+            if picked is at least 0:
+                set story_counter to item (operand_c + picked) of choice_target_list
+        else if operation is op_goto:
+            set story_counter to operand_a
+        else if operation is op_set:
+            set item operand_a of story_flag_list to operand_b
+        else if operation is op_add:
+            set item operand_a of story_flag_list to (item operand_a of story_flag_list) + operand_b
+        else if operation is op_ifge:
+            if (item operand_a of story_flag_list) is at least operand_b:
+                set story_counter to operand_c
+        else if operation is op_iflt:
+            if (item operand_a of story_flag_list) is below operand_b:
+                set story_counter to operand_c
+        else if operation is op_ifeq:
+            if (item operand_a of story_flag_list) is operand_b:
+                set story_counter to operand_c
+        else if operation is op_fight:
+            set fight_result to fight_with(operand_a)
+            if the_game_is_over:
+                set story_counter to story_counter - 1
+            else if fight_result is 1:
+                set story_counter to operand_b
+            else if fight_result is 2:
+                set story_counter to operand_c
+            else:
+                set story_counter to operand_d
+        else if operation is op_card:
+            call show_a_card with operand_a and operand_b
+            if not the_game_is_over:
+                run redraw_stage
+        else if operation is op_heal:
+            run heal_the_hero
+        else if operation is op_setg:
+            if operand_a is 0:
+                set cordial_count to operand_b
+            else if operand_a is 1:
+                set hero_gold to operand_b
+            else if operand_a is 2:
+                set weapon_power to operand_b
+            else:
+                set coat_power to operand_b
+        else if operation is op_addg:
+            if operand_a is 0:
+                set cordial_count to cordial_count + operand_b
+            else if operand_a is 1:
+                set hero_gold to hero_gold + operand_b
+            else if operand_a is 2:
+                set weapon_power to weapon_power + operand_b
+            else:
+                set coat_power to coat_power + operand_b
+        else if operation is op_ending:
+            set story_counter to operand_a
+            set the_story_has_ended to yes
+            run save_the_game
+
+(------------------------------------------------------------- the title, and starting or continuing)
+routine show_the_title_picture:
+    run clear_the_canvas
+    call paint_scene with scene_dark
+    call stand with sprite_statue and 30
+    call text_at with 6 and 1 and 9
+    call put_piece with piece_title_1
+    call text_at with 16 and 3 and 5
+    call put_piece with piece_title_2
+    run draw_the_box_frame
+
+(Reads a first name of up to 8 letters. Enter alone keeps the default.)
+routine ask_for_the_name:
+    Let a text be called entered_name
+    Let numbers be called code_number and name_index
+    for name_index from 0 to 7:
+        set item name_index of hero_name_list to 0
+    run show_the_title_picture
+    call text_at with 3 and 18 and 5
+    call put_piece with piece_name_prompt_1
+    call text_at with 3 and 19 and 1
+    call put_piece with piece_name_prompt_2
+    run show_the_canvas
+    set entered_name to ""
+    read line into entered_name
+    set name_index to 0
+    for each letter in entered_name:
+        set code_number to character code of letter
+        if name_index is below 8 and code_number is above 32 and code_number is below 127:
+            set item name_index of hero_name_list to code_number
+            add 1 to name_index
+    if name_index is 0:
+        set item 0 of hero_name_list to 67
+        set item 1 of hero_name_list to 111
+        set item 2 of hero_name_list to 108
+        set name_index to 3
+    set hero_name_length to name_index
+
+(Confirm a wipe by typing the word. Gives back 1 when the word was typed.)
+define confirm_the_wipe:
+    Let a text be called typed_word
+    run show_the_title_picture
+    call text_at with 3 and 18 and 6
+    call put_piece with piece_wipe_warning_1
+    call text_at with 3 and 19 and 5
+    call put_piece with piece_wipe_warning_2
+    call text_at with 3 and 20 and 5
+    call put_piece with piece_wipe_warning_3
+    run show_the_canvas
+    set typed_word to ""
+    read line into typed_word
+    if typed_word is "WIPE":
+        give back 1
+    give back 0
+
+define title_menu with status_number:
+    Let a number be called key_code
+    run show_the_title_picture
+    call text_at with 3 and 18 and 5
+    if status_number is 0:
+        call put_piece with piece_menu_new_story
+        call text_at with 3 and 21 and 9
+        call put_piece with piece_menu_new
+    else if status_number is 1:
+        call put_piece with piece_menu_found
+        call text_at with 3 and 19 and 1
+        call put_piece with piece_menu_found_2
+        call text_at with 3 and 21 and 9
+        call put_piece with piece_menu_continue
+    else:
+        call put_piece with piece_menu_bad_1
+        call text_at with 3 and 19 and 1
+        call put_piece with piece_menu_bad_2
+        call text_at with 3 and 21 and 9
+        call put_piece with piece_menu_bad
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+    give back key_code
+
+routine ask_for_colour:
+    Let a number be called key_code
+    run show_the_title_picture
+    call text_at with 3 and 18 and 5
+    call put_piece with piece_colour_prompt
+    call text_at with 3 and 21 and 9
+    call put_piece with piece_colour_menu
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+    if key_code is 121 or key_code is 89:
+        set colour_is_on to yes
+
+routine start_or_continue:
+    Let numbers be called key_code and status_number
+    Let a flag be called chosen
+    set chosen to no
+    while not chosen and not the_game_is_over:
+        set status_number to read_the_save()
+        set key_code to title_menu(status_number)
+        if key_code is 113:
+            set the_game_is_over to yes
+        else if status_number is 0 and key_code is 110:
+            run ask_for_the_name
+            run begin_a_new_game
+            set chosen to yes
+        else if status_number is 1 and key_code is 99:
+            run apply_the_save
+            run redraw_stage
+            set chosen to yes
+        else if status_number is above 0 and key_code is 119:
+            if confirm_the_wipe() is 1:
+                run wipe_the_save
+                set save_serial to 0
+
+(------------------------------------------------------------- start)
+run find_the_save_files
+set device_number to find_the_device_number()
+set session_started to floor of (time's time())
+set the_story_has_ended to no
+set story_counter to 0
+set in_battle to 0
+run ask_for_colour
+if not the_game_is_over:
+    run start_or_continue
+if not the_game_is_over:
+    run play_the_story
+if the_story_has_ended:
+    run show_the_title_picture
+    call text_at with 3 and 18 and 5
+    call put_piece with piece_the_end_1
+    call text_at with 3 and 19 and 1
+    call put_piece with piece_the_end_2
+    run show_the_canvas

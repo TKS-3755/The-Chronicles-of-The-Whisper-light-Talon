@@ -1,10 +1,18 @@
-# The ASCII RPG engine
+# The engine
 
-`ascii_rpg_engine.zmy` is a small role-playing engine: detailed multi-line ASCII scenes on top (the *look* of Stone Story RPG: shaded figures, layered scenery, no `#` walls or `@` heroes), and an Undertale-style dialogue box at the bottom (speaker tab, portrait, a page of text, a ▼ prompt). It is **turn-driven**, one key per turn, not side-scrolling. This file is the engine with a tiny placeholder demo on top; the real story comes later.
+`engine/talon.template.zmy` is the engine of *The Whisper-light Talon*: detailed multi-line ASCII scenes on top (the *look* of Stone Story RPG: shaded figures, layered scenery, no `#` walls or `@` heroes), and an Undertale-style dialogue box at the bottom (speaker tab, portrait, a page of text, a ▼ prompt). It is **turn-driven**, one key then Enter, not side-scrolling. The story is not in the engine: it is a script in `story/*.story` ([STORY_SCRIPT.md](STORY_SCRIPT.md)) that the engine plays step by step.
 
-Run it: `python3 zoomy.py game/ascii_rpg_engine.zmy --run`  (press `c` on the title screen for colour).
+Run it: `python3 zoomy.py game/whisper_light_talon.zmy --python --run`. The **Python backend** is required: the native compiler cannot read or write files, and the game keeps its save in one.
 
-> The `.zmy` is **generated**. Edit `engine/ascii_rpg_art.py` (pictures), `engine/ascii_rpg_engine.template.zmy` (the engine and the story ladders) and `engine/build.py` (numbering, word-wrapping), then run `python3 engine/build.py`. Why: pictures and text live in arrays, an array slot needs a number, and the script does the counting. `tests/smoke.py` fails if the generated file is stale.
+> The `.zmy` is **generated**. Edit `engine/ascii_rpg_art.py` (pictures), `engine/talon.template.zmy` (the engine), `story/*.story` (the story) and `engine/build.py`, then run `python3 engine/build.py`. Why: pictures and text live in arrays, an array slot needs a number, and the script does the counting. `tests/smoke.py` fails if the generated file is stale.
+
+## The story player and the save
+
+`story_op_list` and four operand arrays hold the story as numbered steps. `play_the_story` loops: **save, read the step, move on, run it**. So the save is "the step you were about to run, plus your numbers", and resuming runs that step fresh. Steps: stage, say, ask, goto, set, add, if, fight, card, heal, ending.
+
+**One slot.** `save_the_game` writes `~/.whisper_light_talon_save` (home folder, or `$WLT_HOME`): a checksum, then the numbers (serial, step, random state, the hero's stats, fight state, stage, name, then every story flag), comma-separated. The checksum includes a number that stands for the machine, so a copy from another computer does not check out. A second file, the ledger, holds the serial of the latest save; if a save with a lower serial turns up (an older copy put back), it is refused. `read_the_save` gives 0 none, 1 good, 2 damaged or foreign, 3 stale. The title screen then offers Continue (good), a new story (none) or only Wipe (otherwise). Wiping needs the typed word `WIPE`.
+
+**Fights** save every round with the step *not yet moved on*, the enemy's health and the random-number state, so quitting mid-fight and coming back gives the same screen and the same dice (`tests/test_save.py` checks this). `WLT_TEST_SEED` fixes the opening dice for tests.
 
 ## The one idea: everything draws into a canvas
 
@@ -23,29 +31,23 @@ A picture is a few rows of text in `art_row_list`. A table says where each one s
 Every line of words is a **piece** in `piece_list`. `put_piece n` writes piece *n* at the text cursor (`text_at column, row, colour`); `put_number v` writes a number digit by digit. A battle line like "Hound hits you for 7." is four calls: the enemy's name piece, the "hits you for" piece, the number, the full stop. Boxes never need padding, since the frame is just cells around the text.
 
 ### Dialogue
-`speak speaker, first_piece, line_count` draws the box, the speaker's name on the top edge, their portrait, up to 4 lines, and waits for a key. In the template you write dialogue as
-
-```
-@@SAY villager | Placeholder. The Beacon in the north has gone dark.@@
-```
-
-and the script word-wraps it to the box and turns it into `call speak with ...` lines (with the text left in a comment). Long speeches become several pages.
+`speak speaker, first_piece, line_count` draws the box, the speaker's name on the top edge, their portrait, up to 4 lines, and waits for a key. In a story script you just write `say odren: text`; the builder word-wraps it to the box and splits long speeches into pages. A `$` in text prints the hero's name.
 
 ### Scenes
-`paint_scene n` builds a background from `fill_rows`, `scatter` (stars, dust, using a fixed scenery seed so a scene never changes between turns) and sprites; then you `stand` the characters in it. Adding a place means adding a branch there and a routine that paints the scene, stands the people, and calls `ask_menu` for the options.
+`paint_scene n` builds a background from `fill_rows`, `scatter` (stars, dust, using a fixed scenery seed so a scene never changes between turns) and sprites. `stage scene left right` in a script paints it and stands the two figures. To add a scene: a name in `SCENES` in `engine/build.py` and a branch in `paint_scene`.
 
-### Battles, map, shop, sheet
-* `fight_with enemy` is one function with enemy stats in parallel arrays, a log of "what just happened" that the box shows after each key, and bars from `draw_bar`.
-* The **map** is an illustrated picture with places on a graph (`road_from_list`, `road_to_list`, `road_length_list`); a journey rolls a one-in-four chance of a fight per unit of road length.
-* The **shop** and **sheet** show item art (hook, coat, bottles) with labels and numbers on the canvas.
+### Fights, choices, cards, the sheet
+* `fight_with enemy` is one function with enemy stats in parallel arrays (declared in the story), a log of "what just happened" and bars from `draw_bar`. It is saved every round.
+* `ask_choice` shows a prompt and up to four numbered options; `i` opens the sheet.
+* `show_a_card` is a full-screen card for titles, chapters and endings.
 
 ## Adding your own
 1. Draw a sprite in `engine/ascii_rpg_art.py` (`sprite("name", colour, r'''...''')`). Name it `portrait_...` to use it as a speaker's face. Everyone except the hero faces left.
-2. Use it in the template as `sprite_name`.
+2. Use it in a script (`stage kitchen col odren`), or as a speaker's portrait in the declarations.
 3. Run `python3 engine/build.py`.
 
 ## Limits and honest notes
 * Output is plain text: no animation, so "frames" are redrawn screens.
-* Colour uses ANSI codes written only when the colour changes; plain mode (no `c` at the title) prints none.
-* Native Zoomy can't pass text to a function, so text goes through the piece list and numbers through `put_number`.
+* Colour uses ANSI codes written only when the colour changes; plain mode (answer N to the colour question) prints none.
+* Text goes through the piece list and numbers through `put_number`, so the same code would also build natively if the save were removed.
 * The pictures are a first pass; the engine is built so you can redraw them without touching any code.
