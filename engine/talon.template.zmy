@@ -721,6 +721,7 @@ routine begin_a_new_game:
     set stage_left to 0
     set stage_right to 0
     set stage_column to 0
+    run give_the_default_name
     for flag_index from 0 to flag_total - 1:
         set item flag_index of story_flag_list to 0
 
@@ -1050,6 +1051,8 @@ routine play_the_story:
                 run redraw_stage
         else if operation is op_heal:
             run heal_the_hero
+        else if operation is op_name:
+            call take_the_name with operand_a
         else if operation is op_setg:
             if operand_a is 0:
                 set cordial_count to operand_b
@@ -1121,20 +1124,20 @@ routine show_the_title_picture:
         call stand with sprite_statue_small and floor of ((canvas_width - ((item sprite_statue_small of sprite_width_list) * view_scale)) / 2)
     run draw_the_box_frame
 
-(Reads a first name of up to 8 letters. Enter alone keeps the default.)
-routine ask_for_the_name:
+(The story asks for the hero's name over the current scene. Up to 8 letters; Enter alone keeps Colet.)
+define take_the_name with prompt_piece:
     Let a text be called entered_name
     Let numbers be called code_number and name_index
-    for name_index from 0 to 7:
-        set item name_index of hero_name_list to 0
-    run show_the_title_picture
-    call text_at with 3 and scene_rows + 2 and 5
-    call put_piece with piece_name_prompt_1
+    run draw_the_box_frame
+    call text_at with 3 and scene_rows + 1 and 9
+    call put_piece with prompt_piece
     call text_at with 3 and scene_rows + 3 and 1
-    call put_piece with piece_name_prompt_2
+    call put_piece with piece_name_hint
     run show_the_canvas
     set entered_name to ""
     read line into entered_name
+    for name_index from 0 to 7:
+        set item name_index of hero_name_list to 0
     set name_index to 0
     for each letter in entered_name:
         set code_number to character code of letter
@@ -1142,11 +1145,20 @@ routine ask_for_the_name:
             set item name_index of hero_name_list to code_number
             add 1 to name_index
     if name_index is 0:
-        set item 0 of hero_name_list to 67
-        set item 1 of hero_name_list to 111
-        set item 2 of hero_name_list to 108
-        set name_index to 3
-    set hero_name_length to name_index
+        run give_the_default_name
+    else:
+        set hero_name_length to name_index
+    if (length of entered_name) is 0 and input_ok is 0:
+        set the_game_is_over to yes
+    give back 0
+
+routine give_the_default_name:
+    set item 0 of hero_name_list to 67
+    set item 1 of hero_name_list to 111
+    set item 2 of hero_name_list to 108
+    set item 3 of hero_name_list to 101
+    set item 4 of hero_name_list to 116
+    set hero_name_length to 5
 
 (Confirm a wipe by typing the word. Gives back 1 when the word was typed.)
 define confirm_the_wipe:
@@ -1211,7 +1223,6 @@ routine start_or_continue:
         if key_code is 113:
             set the_game_is_over to yes
         else if status_number is 0 and key_code is 110:
-            run ask_for_the_name
             run begin_a_new_game
             set chosen to yes
         else if status_number is 1 and key_code is 99:

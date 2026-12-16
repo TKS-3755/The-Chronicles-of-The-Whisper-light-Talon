@@ -20,7 +20,11 @@ label night_one
 stage kitchen col odren
 say narrator: Supper at Odren's table is the same every night: barley, the heel of a loaf, and a silence the old man calls digestion.
 say narrator: He is a long, grey man with a stoop he apologises for by never sitting down properly. He has raised you since before you could talk. In nineteen years he has not once raised his voice.
-say odren: Eat. The barley is not improved by being looked at.
+say odren: Before the tallymen come, you and I will settle one small thing. A name for the house. A hearth-name, spoken and never written.
+say odren: They keep a Roll in this village, and you are not on it. I mean to keep it so. When a stranger asks what to call you, I would like to have an answer ready.
+name "What will you have Odren call you?"
+say odren: $. Good. A name you picked sits better than one handed down. Pask after it, if anyone wants a second half. There is a Pask in every hundred.
+say odren: Now. Eat. The barley is not improved by being looked at.
 say col: It's grey.
 say odren: It is barley. Barley is grey, and honest, and cheap. Of the three you may pick two.
 say narrator: Under the spoon-scrape and the stove-tick there is another sound: the scratch of a pen on the dresser, where a letter lies half written under an upturned bowl. He has covered it every night this week.

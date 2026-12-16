@@ -4,7 +4,7 @@
 
 - **Abbot** The head of the Shut Hand. Always blind. Current: **Osbern Malet**.
 - **Arrears** The debt the Crown has run up by spending marrow **principal** to fund the golden age. Compounds. The Pin clears about twenty-eight years of it.
-- **Assize Loaf** The **Hearth's** relic: a loaf of bread that never goes stale. Its crust is stamped: *WHAT FEEDS YOU IS FED UPON*.
+- **Assize Loaf** The **Hearth's** relic: a loaf of bread that never goes stale, with a petrified fragment of the god baked in its heart (see RELICS.md). Its crust is stamped: *WHAT FEEDS YOU IS FED UPON*.
 - **Blade** The bloodline of the **Talon**; also one of the three **hands** of the Spillway (the **Pin**).
 - **Bursar** An administrator of the Shut Hand.
 - **Climbing, the** The monsters: living remnants of the **Drip**, working their way up through the **Undercroft**. Individual families: **Mawkin** (scarecrow-thing), **Hobnail** (many-legged, small), **Pale Sexton** (gravedigger-thing), **Candlemaw** (a mouth with a wick), **Welter** (heap of flesh), **Stilt-widow** (long-legged, hollow), **Gutterling** (drain-dweller), **Lamplorn** (moth-thing drawn to light), **Cinderwife** (kiln-born), **Drossman** (slag-man), **Hushhound** (quiet hunter).
@@ -51,3 +51,6 @@
 - **Undercroft, the** The world beneath the world: the Climbing's country, the pipes, and Greyvin's court.
 - **Warmth-duty** The Liberty of Slagmouth's form of the tithe: hearths are throttled.
 - **Whisper-light** The faint pale lights that gather near the Spillway: **Greyvin's silent scream**. The Church calls them "the lures of the Hollow King".
+
+- **Relic stone** A piece of the dead god, petrified. Each has one divine power. See [RELICS.md](RELICS.md).
+- **Longwinter** Greyvin's claymore. Its pommel carries the Pin's red-and-black stone, which is why it can cut the Hollow King.

@@ -12,6 +12,17 @@ T.check("a save file appears", os.path.exists(os.path.join(home, SAVE)))
 T.check("a ledger file appears", os.path.exists(os.path.join(home, LEDGER)))
 last_story = [f for f in frames if "╔══[" in f][-1] if any("╔══[" in f for f in frames) else frames[-2]
 
+# ---- the hero is named in the story: a typed name sticks (and survives a resume), blank keeps Colet
+def said_by_odren(raw, name): return ("%s. Good." % name) in raw
+named_keys = START + "\n" * 6 + "Wren\n" + "\n" + "q\n"
+h = fresh_home()
+fr, raw, rc = run(h, named_keys)
+T.check("a typed name is used by Odren", said_by_odren(raw, "Wren"))
+fr, raw, rc = run(h, "n\nc\n\n\n\n\nq\n")
+T.check("the typed name survives a resume", "Wren" in raw and "Colet" not in raw)
+fr, raw, rc = run(fresh_home(), START + "\n" * 6 + "\n" * 4 + "q\n")
+T.check("a blank name keeps Colet", said_by_odren(raw, "Colet"))
+
 # ---- continuing lands on the same page
 frames2, raw2, rc2 = run(home, "n\nc\nq\n")
 shown = [f for f in frames2 if "[C] Continue" in f]

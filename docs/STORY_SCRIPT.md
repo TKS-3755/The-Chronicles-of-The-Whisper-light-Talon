@@ -18,6 +18,7 @@ flag odren_bond asked_statue                numbers the story remembers (whole n
 |---|---|
 | `label name` | a place to jump to |
 | `stage SCENE [left [right]]` | draw a scene; `left` and `right` are sprite names (`col` is the hero, `-` for nobody) |
+| `name "prompt"` | asks the player to type the hero's name (8 letters; Enter keeps Colet) |
 | `say speaker: text` | a dialogue page. Long text is word-wrapped at run time to the player's screen and split into pages |
 | `ask "prompt"` ... `option "text" -> label` ... `end` | a choice of one to four options |
 | `goto label` | jump |

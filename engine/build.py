@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 from ascii_rpg_art import SPRITES
 
 OUT = os.path.join(ROOT, "game", "whisper_light_talon.zmy")
-OPS = ["stage", "say", "ask", "goto", "set", "add", "ifge", "iflt", "ifeq", "fight", "card", "heal", "ending", "setg", "addg"]
+OPS = ["stage", "say", "ask", "goto", "set", "add", "ifge", "iflt", "ifeq", "fight", "card", "heal", "ending", "setg", "addg", "name"]
 SCENES = ["fen", "kitchen", "yard_day", "yard_dusk", "yard_night", "square", "hearth_house", "forge", "lane", "cellar", "dark"]
 GLOBAL_NAMES = {"cordials": 0, "coin": 1, "weapon": 2, "coat": 3}
 SAVE_FIXED = 33          # numbers in the save before the story flags (see save_the_game in the template)
@@ -101,7 +101,7 @@ FIXED = {
  "choice_hint": "(Type the number, then Enter.   I: sheet.   Q: quit, the game is saved.)",
  "title_1": "T H E   C H R O N I C L E S   O F", "title_2": "T H E   S U N D E R E D   S K Y",
  "colour_prompt": "Does your terminal show colour?  Y for colour, N for plain.", "colour_menu": "[Y] Colour    [N] Plain",
- "name_prompt_1": "What is the traveller called?  Up to eight letters, then Enter.", "name_prompt_2": "(Enter alone: Col.)",
+ "name_hint": "(Up to eight letters, then Enter.   Enter alone: Colet.)",
  "menu_new_story": "There is no saved game on this device.", "menu_new": "[N] Begin a new story    [Q] Quit",
  "menu_found": "A saved story is on this device. It saves itself before every step.",
  "menu_found_2": "There is one slot only. To see another ending you must wipe it.", "menu_continue": "[C] Continue    [W] Wipe the save and begin again    [Q] Quit",
@@ -192,6 +192,8 @@ while cursor < len(all_lines):
         emit("card", first, count)
     elif word == "heal":
         emit("heal")
+    elif word == "name":
+        emit("name", piece(line.split(None, 1)[1].strip().strip('"')))
     elif word == "ending":
         emit("ending", 0, fix_a=line.split()[1])
     else:

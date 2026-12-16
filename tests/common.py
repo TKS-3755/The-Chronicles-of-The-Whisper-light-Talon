@@ -29,7 +29,7 @@ def run(home, keys, timeout=120, size=None):
 def fresh_home():
     return tempfile.mkdtemp(prefix="wlt_home_")
 
-START = "n\nn\n\n"          # no colour, new story, default name
+START = "n\nn\n"            # no colour, new story (the name is asked in the story; Enter keeps Colet)
 def box_text(frame):
     return "\n".join(l for l in frame.split("\n") if l.startswith("║"))
 
