@@ -438,3 +438,30 @@ sprite("portrait_reckoner", 8, r'''
 | ▓ __ ▓ |
  \ ▓▓▓▓ /
 ''')
+
+# ================================================================ title lettering
+# A tiny two-row block font (half-block characters). Built from a table so the title can be reworded.
+_FONT = {
+ "A": ("▄▀█", "█▀█"), "E": ("█▀▀", "██▄"), "G": ("█▀▀", "█▄█"), "H": ("█ █", "█▀█"),
+ "I": ("▀█▀", " █ "), "L": ("█  ", "█▄▄"), "N": ("█▄ █", "█ ▀█"), "O": ("█▀█", "█▄█"),
+ "P": ("█▀█", "█▀▀"), "R": ("█▀█", "█▀▄"), "S": ("█▀▀", "▄▄█"), "T": ("▀█▀", " █ "),
+ "W": ("█ █ █", "▀▄▀▄▀"), "-": ("   ", "▀▀▀"), " ": ("  ", "  "), "D": ("█▀▄", "█▄▀"),
+ "C": ("█▀▀", "█▄▄"), "K": ("█▄▀", "█ █"), "Y": ("█ █", " █ "), "U": ("█ █", "█▄█"),
+ "B": ("█▀▄", "█▄█"), "F": ("█▀▀", "█▀ "), "M": ("█▄█▄█", "█ ▀ █"),
+}
+def _lettering(text, gap=1):
+    top = bottom = ""
+    for ch in text:
+        a, b = _FONT[ch]; top += a + " " * gap; bottom += b + " " * gap
+    return [top.rstrip(), bottom.rstrip()]
+def sprite_rows(name, colour, rows):
+    SPRITES[name] = (colour, rows)
+sprite_rows("title_whisper", 5, _lettering("WHISPER-LIGHT"))
+sprite_rows("title_talon", 9, _lettering("TALON", gap=2))
+sprite("statue_small", 5, r'''
+   _.-._
+  /▒ o o▒\
+  |▒ .. ▒|
+ _|▒▒▒▒▒▒|_
+|__TALON__|
+''')

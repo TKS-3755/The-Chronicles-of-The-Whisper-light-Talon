@@ -16,7 +16,7 @@ Run it: `python3 zoomy.py game/whisper_light_talon.zmy --python --run`. The **Py
 
 ## The one idea: everything draws into a canvas
 
-The screen is a **76 by 24 canvas**: two arrays, `canvas_glyph` and `canvas_colour`, 1824 cells each. Rows 0 to 15 are the scene, rows 16 to 23 are the dialogue box. Every routine only *plots cells*; one routine, `show_the_canvas`, prints the whole thing at the end of each turn. Because everything (pictures, words, numbers, bars) is plotted the same way, layering, clipping and colour are solved once.
+The screen **fits the terminal**. `choose_the_layout` reads the terminal size (or `WLT_COLUMNS` / `WLT_ROWS`, which force one) and picks a canvas from 76x24 up to 160x50 (larger terminals centre a 160x50 canvas). Two arrays, `canvas_glyph` and `canvas_colour`, hold up to 8000 cells each. The bottom `box_rows` rows are the dialogue box (8 on a small screen, up to 12, and 14 on a very large one); the rest is the scene, painted relative to `scene_rows` and `canvas_width` so pictures keep their proportions. At 150x46 or more `view_scale` becomes 2 and every sprite is drawn twice as big. Taller screens also show more lines per dialogue page (`text_lines`, up to 6) and wider ones longer lines (`text_width`, up to 80). Every routine only *plots cells*; one routine, `show_the_canvas`, prints the whole thing at the end of each turn. Because everything (pictures, words, numbers, bars) is plotted the same way, layering, clipping and colour are solved once.
 
 ### Glyphs are numbers
 Zoomy's native compiler can't change a character inside a string, so a cell holds a **glyph number**, an index into `glyph_list`: 0 is the space, 1 to 94 are the ASCII characters `!` to `~`, and 95 onwards are the block and box characters (`░ ▒ ▓ █ ╔ ═ ║ …`). The build script collects every non-ASCII character used in the art, so adding a character to a picture just works.
@@ -31,7 +31,7 @@ A picture is a few rows of text in `art_row_list`. A table says where each one s
 Every line of words is a **piece** in `piece_list`. `put_piece n` writes piece *n* at the text cursor (`text_at column, row, colour`); `put_number v` writes a number digit by digit. A battle line like "Hound hits you for 7." is four calls: the enemy's name piece, the "hits you for" piece, the number, the full stop. Boxes never need padding, since the frame is just cells around the text.
 
 ### Dialogue
-`speak speaker, first_piece, line_count` draws the box, the speaker's name on the top edge, their portrait, up to 4 lines, and waits for a key. In a story script you just write `say odren: text`; the builder word-wraps it to the box and splits long speeches into pages. A `$` in text prints the hero's name.
+`speak speaker, first_piece, line_count` draws the box, the speaker's name on the top edge, their portrait, as many lines as the box holds, and waits for a key. In a story script you just write `say odren: text`; `wrap_the_text` word-wraps it at run time to the current box width and splits long speeches into pages. A `$` in text prints the hero's name.
 
 ### Scenes
 `paint_scene n` builds a background from `fill_rows`, `scatter` (stars, dust, using a fixed scenery seed so a scene never changes between turns) and sprites. `stage scene left right` in a script paints it and stands the two figures. To add a scene: a name in `SCENES` in `engine/build.py` and a branch in `paint_scene`.

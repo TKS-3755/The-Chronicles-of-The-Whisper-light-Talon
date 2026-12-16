@@ -15,13 +15,15 @@ def build():
     if r.returncode: sys.exit("build failed:\n" + r.stdout + r.stderr)
     return _exe
 
-def run(home, keys, timeout=120):
+def run(home, keys, timeout=120, size=None):
     """Run the game with `keys` on stdin (one string). Returns (list of 25-line frames, raw text, return code)."""
-    env = dict(os.environ, WLT_HOME=home, WLT_TEST_SEED="12345")
+    size = size or (76, 25)
+    env = dict(os.environ, WLT_HOME=home, WLT_TEST_SEED="12345", WLT_COLUMNS=str(size[0]), WLT_ROWS=str(size[1]))
     p = subprocess.run([sys.executable, build()], input=keys, capture_output=True, text=True, env=env, timeout=timeout)
     raw = ANSI.sub("", p.stdout)
     lines = raw.split("\n")
-    frames = ["\n".join(lines[i:i + 25]) for i in range(0, len(lines), 25)]
+    step = size[1] if size else 25
+    frames = ["\n".join(lines[i:i + step]) for i in range(0, len(lines), step)]
     return frames, raw + p.stderr, p.returncode
 
 def fresh_home():

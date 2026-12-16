@@ -31,7 +31,7 @@ The save is checked: a hand-edited save, a save copied from another machine, or 
 - `engine/talon.template.zmy`: the engine (picture canvas, dialogue box, fights, save, story player)
 - `engine/ascii_rpg_art.py`: the pictures
 - `story/*.story`: the story as scripts ([docs/STORY_SCRIPT.md](docs/STORY_SCRIPT.md))
-- `engine/build.py`: numbers everything, word-wraps dialogue, checks the scripts
+- `engine/build.py`: numbers everything, numbers the story pieces, checks the scripts
 
 How the engine works: [docs/ENGINE.md](docs/ENGINE.md).
 
@@ -55,3 +55,7 @@ tests/                smoke and save tests
 ```
 
 Licensed under the LGPL 2.1 (see `LICENSE`). All art and text here are original. The engine is inspired by the look of Stone Story RPG and Undertale and uses nothing from either.
+
+## Screen size
+
+The game uses the whole terminal: a bigger window gives a bigger dialogue box, more lines per page, and (at about 150x46 and up) pictures drawn twice as large. The minimum is 76x24. `WLT_COLUMNS` and `WLT_ROWS` force a size. Tests: `tests/test_layout.py` checks five sizes.

@@ -18,7 +18,7 @@ flag odren_bond asked_statue                numbers the story remembers (whole n
 |---|---|
 | `label name` | a place to jump to |
 | `stage SCENE [left [right]]` | draw a scene; `left` and `right` are sprite names (`col` is the hero, `-` for nobody) |
-| `say speaker: text` | a dialogue page. Long text is word-wrapped and split into pages of four lines |
+| `say speaker: text` | a dialogue page. Long text is word-wrapped at run time to the player's screen and split into pages |
 | `ask "prompt"` ... `option "text" -> label` ... `end` | a choice of one to four options |
 | `goto label` | jump |
 | `set flag N` / `add flag N` | set or add to a flag (flags are never negative) |
@@ -33,7 +33,7 @@ Scenes: fen, kitchen, yard_day, yard_dusk, yard_night, square, hearth_house, for
 
 ## Limits the builder checks
 
-A prompt is 68 characters at most, an option 62. Every label used must exist, every flag must be declared, every sprite must exist. Dialogue lines have no length limit: the builder wraps them.
+A prompt is 68 characters at most, an option 62. Every label used must exist, every flag must be declared, every sprite must exist. Dialogue lines have no length limit: the game wraps them to the screen.
 
 ## Why a step table
 

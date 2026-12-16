@@ -7,6 +7,7 @@
 use python's os
 use python's uuid
 use python's time
+use python's shutil
 
 make hero_health a global number
 make hero_health_maximum a global number
@@ -41,6 +42,15 @@ make stage_left a global number
 make stage_right a global number
 make stage_column a global number
 make hero_name_length a global number
+make canvas_width a global number
+make canvas_height a global number
+make screen_margin a global number
+make view_scale a global number
+make box_rows a global number
+make scene_rows a global number
+make text_left a global number
+make text_width a global number
+make text_lines a global number
 make save_serial a global number
 make save_status a global number
 make playtime_before a global number
@@ -53,7 +63,9 @@ make save_path a global text
 make ledger_path a global text
 @@GLOBALS@@
 
-Create arrays named canvas_glyph and canvas_colour, with 1824 slots
+Create arrays named canvas_glyph and canvas_colour, with 8000 slots
+Create an array named terminal_size_pair
+Create arrays named wrapped_lines and word_list
 Create arrays named sprite_first_row_list, sprite_height_list, sprite_width_list and sprite_colour_list, with @@SPRITE_COUNT@@ slots
 Create an array named glyph_override_list with @@GLYPH_COUNT@@ slots
 Create an array named ansi_code_list with 10 slots
@@ -112,22 +124,81 @@ routine pause_for_a_key:
     Let a number be called key_code
     set key_code to wait_for_a_key()
 
+(------------------------------------------------------------- the layout)
+(The screen adapts to the terminal. The canvas is as wide and as tall as the terminal allows (at least 76 by 24, at most 160 by 50). A taller terminal gets a taller dialogue box with more lines per page; a wider one gets wider lines; a very large one (150 by 46 or more) draws every picture twice as big. WLT_COLUMNS and WLT_ROWS can force a size.)
+routine choose_the_layout:
+    Let numbers be called terminal_columns, terminal_rows and forced_number
+    Let a text be called forced_text
+    set terminal_size_pair to shutil's get_terminal_size((76, 24))
+    set terminal_columns to item 0 of terminal_size_pair
+    set terminal_rows to item 1 of terminal_size_pair
+    set forced_text to os's environ's get("WLT_COLUMNS", "")
+    if (length of forced_text) is above 0:
+        set forced_number to 0
+        for each letter in forced_text:
+            set forced_number to (forced_number * 10) + ((character code of letter) - 48)
+        set terminal_columns to forced_number
+    set forced_text to os's environ's get("WLT_ROWS", "")
+    if (length of forced_text) is above 0:
+        set forced_number to 0
+        for each letter in forced_text:
+            set forced_number to (forced_number * 10) + ((character code of letter) - 48)
+        set terminal_rows to forced_number
+    set canvas_width to terminal_columns - 1
+    if canvas_width is below 76:
+        set canvas_width to 76
+    if canvas_width is above 160:
+        set canvas_width to 160
+    set canvas_height to terminal_rows - 1
+    if canvas_height is below 24:
+        set canvas_height to 24
+    if canvas_height is above 50:
+        set canvas_height to 50
+    set screen_margin to floor of ((terminal_columns - 1 - canvas_width) / 2)
+    if screen_margin is below 0:
+        set screen_margin to 0
+    set view_scale to 1
+    if canvas_width is at least 150 and canvas_height is at least 46:
+        set view_scale to 2
+    if view_scale is 2:
+        set box_rows to 14
+    else:
+        set box_rows to 8 + (2 * floor of ((canvas_height - 24) / 8))
+        if box_rows is above 12:
+            set box_rows to 12
+    set scene_rows to canvas_height - box_rows
+    set text_left to 4 + (12 * view_scale)
+    set text_width to canvas_width - text_left - 4
+    if text_width is above 80:
+        set text_width to 80
+    set text_lines to box_rows - 4
+    if text_lines is above 6:
+        set text_lines to 6
+
+(A column given for the 76-wide layout, moved to the same place on this canvas.)
+define across with column_in_76:
+    give back floor of ((column_in_76 * canvas_width) / 76)
+
+(Where a picture goes to stand on the right-hand side of the stage.)
+define right_side_column with sprite_number:
+    give back canvas_width - 6 - ((item sprite_number of sprite_width_list) * view_scale)
+
 (------------------------------------------------------------- the canvas)
 define plot_cell with column and row and glyph_number and colour_number:
-    if column is at least 0 and column is below 76 and row is at least 0 and row is below 24:
-        set item ((row * 76) + column) of canvas_glyph to glyph_number
-        set item ((row * 76) + column) of canvas_colour to colour_number
+    if column is at least 0 and column is below canvas_width and row is at least 0 and row is below canvas_height:
+        set item ((row * canvas_width) + column) of canvas_glyph to glyph_number
+        set item ((row * canvas_width) + column) of canvas_colour to colour_number
     give back 0
 
 routine clear_the_canvas:
     Let a number be called cell_number
-    for cell_number from 0 to 1823:
+    for cell_number from 0 to (canvas_width * canvas_height) - 1:
         set item cell_number of canvas_glyph to 0
         set item cell_number of canvas_colour to 0
 
-(Draw a picture from art_row_list. Glyph 0 is the space, glyphs 1 to 94 are the ASCII characters from ! to ~, and the rest are the block and box characters. Spaces between a row's first and last mark are drawn as solid blanks, so a figure hides whatever stands behind it; spaces outside are see-through.)
+(Draw a picture from art_row_list, view_scale times as big. Glyph 0 is the space, glyphs 1 to 94 are the ASCII characters from ! to ~, and the rest are the block and box characters. Spaces between a row's first and last mark are drawn as solid blanks, so a figure hides whatever stands behind it; spaces outside are see-through.)
 define stamp with sprite_number and left_column and top_row:
-    Let numbers be called row_number, column_number, glyph_number, code_number, glyph_scan, colour_number, last_row, first_seen and last_seen
+    Let numbers be called row_number, column_number, glyph_number, code_number, glyph_scan, colour_number, last_row, first_seen, last_seen, step_across and step_down
     set last_row to (item sprite_number of sprite_height_list) - 1
     for row_number from 0 to last_row:
         set first_seen to -1
@@ -149,30 +220,32 @@ define stamp with sprite_number and left_column and top_row:
                 for glyph_scan from extra_glyph_first to extra_glyph_last:
                     if letter is item glyph_scan of glyph_list:
                         set glyph_number to glyph_scan
+            set colour_number to 0
             if glyph_number is above 0:
                 set colour_number to item glyph_number of glyph_override_list
                 if colour_number is 0:
                     set colour_number to item sprite_number of sprite_colour_list
-                call plot_cell with left_column + column_number and top_row + row_number and glyph_number and colour_number
-            else if column_number is at least first_seen and column_number is at most last_seen:
-                call plot_cell with left_column + column_number and top_row + row_number and 0 and 0
+            if glyph_number is above 0 or (column_number is at least first_seen and column_number is at most last_seen):
+                for step_down from 0 to view_scale - 1:
+                    for step_across from 0 to view_scale - 1:
+                        call plot_cell with left_column + (column_number * view_scale) + step_across and top_row + (row_number * view_scale) + step_down and glyph_number and colour_number
             add 1 to column_number
     give back 0
 
-(Stand a picture on the ground line: its feet land on row 14 of the canvas.)
+(Stand a picture on the ground line.)
 define stand with sprite_number and left_column:
-    call stamp with sprite_number and left_column and 15 - (item sprite_number of sprite_height_list)
+    call stamp with sprite_number and left_column and (scene_rows - 1) - ((item sprite_number of sprite_height_list) * view_scale)
     give back 0
 
-(Put a picture in the background, standing on row 11.)
+(Put a picture in the background, standing a little way back.)
 define stand_far_away with sprite_number and left_column:
-    call stamp with sprite_number and left_column and 12 - (item sprite_number of sprite_height_list)
+    call stamp with sprite_number and left_column and (scene_rows - 4) - ((item sprite_number of sprite_height_list) * view_scale)
     give back 0
 
-(Write a line of text from piece_list at the text cursor, in the current text colour. A dollar sign stands for the hero's name.)
-define put_piece with piece_number:
+(Write a piece of text at the text cursor, in the current text colour. A dollar sign stands for the hero's name.)
+define put_text with line_text:
     Let numbers be called glyph_number, code_number, glyph_scan and name_index
-    for each letter in item piece_number of piece_list:
+    for each letter in line_text:
         if letter is "$":
             for name_index from 0 to hero_name_length - 1:
                 call plot_cell with text_column and text_row and (item name_index of hero_name_list) - 32 and text_colour
@@ -188,6 +261,10 @@ define put_piece with piece_number:
                         set glyph_number to glyph_scan
             call plot_cell with text_column and text_row and glyph_number and text_colour
             add 1 to text_column
+    give back 0
+
+define put_piece with piece_number:
+    call put_text with item piece_number of piece_list
     give back 0
 
 define put_digit with digit_value:
@@ -239,14 +316,16 @@ define draw_bar with left_column and bar_row and filled_value and full_value and
             call plot_cell with left_column + cell_number and bar_row and glyph_light_shade and 1
     give back 0
 
-(Print the canvas. With colour on, a colour code is written only when the colour changes.)
+(Print the canvas, centred if the terminal is wider than the canvas. With colour on, a colour code is written only when the colour changes.)
 routine show_the_canvas:
-    Let numbers be called row_number, column_number, cell_number, colour_number and current_colour
+    Let numbers be called row_number, column_number, cell_number, colour_number, current_colour and margin_step
     set current_colour to 0
     print ""
-    for row_number from 0 to 23:
-        for column_number from 0 to 75:
-            set cell_number to (row_number * 76) + column_number
+    for row_number from 0 to canvas_height - 1:
+        for margin_step from 1 to screen_margin:
+            write " "
+        for column_number from 0 to canvas_width - 1:
+            set cell_number to (row_number * canvas_width) + column_number
             if colour_is_on:
                 set colour_number to item cell_number of canvas_colour
                 if colour_number is not current_colour:
@@ -262,55 +341,87 @@ routine show_the_canvas:
         print "[0m"
 
 (------------------------------------------------------------- the dialogue box)
+(The box fills the bottom box_rows rows of the canvas. Its top row is scene_rows.)
 routine clear_the_box:
     Let a number be called cell_number
-    for cell_number from 1216 to 1823:
+    for cell_number from scene_rows * canvas_width to (canvas_width * canvas_height) - 1:
         set item cell_number of canvas_glyph to 0
         set item cell_number of canvas_colour to 0
 
 routine draw_the_box_frame:
     Let a number be called position_number
     run clear_the_box
-    call plot_cell with 0 and 16 and glyph_box_top_left and 5
-    call plot_cell with 75 and 16 and glyph_box_top_right and 5
-    call plot_cell with 0 and 23 and glyph_box_bottom_left and 5
-    call plot_cell with 75 and 23 and glyph_box_bottom_right and 5
-    for position_number from 1 to 74:
-        call plot_cell with position_number and 16 and glyph_box_across and 5
-        call plot_cell with position_number and 23 and glyph_box_across and 5
-    for position_number from 17 to 22:
+    call plot_cell with 0 and scene_rows and glyph_box_top_left and 5
+    call plot_cell with canvas_width - 1 and scene_rows and glyph_box_top_right and 5
+    call plot_cell with 0 and canvas_height - 1 and glyph_box_bottom_left and 5
+    call plot_cell with canvas_width - 1 and canvas_height - 1 and glyph_box_bottom_right and 5
+    for position_number from 1 to canvas_width - 2:
+        call plot_cell with position_number and scene_rows and glyph_box_across and 5
+        call plot_cell with position_number and canvas_height - 1 and glyph_box_across and 5
+    for position_number from scene_rows + 1 to canvas_height - 2:
         call plot_cell with 0 and position_number and glyph_box_down and 5
-        call plot_cell with 75 and position_number and glyph_box_down and 5
+        call plot_cell with canvas_width - 1 and position_number and glyph_box_down and 5
 
-(One page of dialogue: the speaker's name on the frame, their portrait, up to four lines of text, a down arrow. Any key turns the page; q quits.)
-define speak with speaker_number and first_piece and line_count:
-    Let numbers be called line_number and key_code
-    run draw_the_box_frame
-    call text_at with 3 and 16 and 9
-    call put_piece with speaker_name_piece_first + speaker_number
-    call stamp with item speaker_number of speaker_portrait_list and 3 and 18
-    call text_at with 16 and 18 and 5
-    for line_number from 0 to line_count - 1:
-        call text_at with 16 and 18 + line_number and 5
-        call put_piece with first_piece + line_number
-    call plot_cell with 72 and 22 and glyph_down_triangle and 9
-    run show_the_canvas
-    set key_code to wait_for_a_key()
-    if key_code is 113:
-        set the_game_is_over to yes
+(Break one piece of text into lines that fit text_width. The lines go in wrapped_lines; gives back how many. A dollar sign counts as the hero's whole name.)
+define wrap_the_text with piece_number:
+    Let a text be called line_text
+    Let numbers be called word_length, line_length and scan_number
+    clear wrapped_lines
+    set line_text to ""
+    set line_length to 0
+    set word_list to split (item piece_number of piece_list) by " "
+    for each word_item in word_list:
+        set word_length to length of word_item
+        for each letter in word_item:
+            if letter is "$":
+                set word_length to (word_length + hero_name_length) - 1
+        if line_length is 0:
+            set line_text to word_item
+            set line_length to word_length
+        else if (line_length + 1 + word_length) is at most text_width:
+            set line_text to line_text + " " + word_item
+            set line_length to line_length + 1 + word_length
+        else:
+            append line_text to wrapped_lines
+            set line_text to word_item
+            set line_length to word_length
+    if line_length is above 0:
+        append line_text to wrapped_lines
+    give back length of wrapped_lines
+
+(One speech: the speaker's name on the frame, their portrait, as many lines as fit, a down arrow. A long speech takes several pages. Any key turns the page; q quits.)
+define speak with speaker_number and piece_number:
+    Let numbers be called line_number, key_code, line_total and page_start
+    set line_total to wrap_the_text(piece_number)
+    set page_start to 0
+    while page_start is below line_total and not the_game_is_over:
+        run draw_the_box_frame
+        call text_at with 3 and scene_rows and 9
+        call put_piece with speaker_name_piece_first + speaker_number
+        call stamp with item speaker_number of speaker_portrait_list and 3 and scene_rows + 2
+        for line_number from 0 to text_lines - 1:
+            if page_start + line_number is below line_total:
+                call text_at with text_left and scene_rows + 2 + line_number and 5
+                call put_text with item (page_start + line_number) of wrapped_lines
+        call plot_cell with canvas_width - 4 and canvas_height - 2 and glyph_down_triangle and 9
+        run show_the_canvas
+        set key_code to wait_for_a_key()
+        if key_code is 113:
+            set the_game_is_over to yes
+        set page_start to page_start + text_lines
     give back 0
 
 routine clear_the_canvas_top:
     Let a number be called cell_number
-    for cell_number from 0 to 1215:
+    for cell_number from 0 to (scene_rows * canvas_width) - 1:
         set item cell_number of canvas_glyph to 0
         set item cell_number of canvas_colour to 0
 
-(Sprinkle a glyph around a band of rows.)
+(Sprinkle a glyph around a band of rows. how_many is for a canvas 76 wide.)
 define scatter with glyph_number and colour_number and how_many and first_row and last_row:
     Let numbers be called count_number, column_number and row_number
-    for count_number from 1 to how_many:
-        set column_number to next_scenery_number() mod 76
+    for count_number from 1 to floor of ((how_many * canvas_width) / 76):
+        set column_number to next_scenery_number() mod canvas_width
         set row_number to first_row + (next_scenery_number() mod ((last_row - first_row) + 1))
         call plot_cell with column_number and row_number and glyph_number and colour_number
     give back 0
@@ -318,100 +429,106 @@ define scatter with glyph_number and colour_number and how_many and first_row an
 define fill_rows with first_row and last_row and glyph_number and colour_number:
     Let numbers be called row_number and column_number
     for row_number from first_row to last_row:
-        for column_number from 0 to 75:
+        for column_number from 0 to canvas_width - 1:
             call plot_cell with column_number and row_number and glyph_number and colour_number
     give back 0
 
 (------------------------------------------------------------- scenes)
-(Scene numbers come from the story builder: scene_fen, scene_kitchen, scene_yard_day and so on.)
+(Scene numbers come from the story builder: scene_fen, scene_kitchen, scene_yard_day and so on. Rows are worked out from scene_rows, so a taller screen gets more sky and a deeper room.)
 define paint_scene with scene_number:
-    Let a number be called column_number
+    Let numbers be called horizon, sky_last, ground_top, ground_last, bottom_row and wall_top
     set scenery_seed to 1000 + scene_number
     run clear_the_canvas_top
+    set horizon to scene_rows - 6
+    set sky_last to horizon - 2
+    set ground_top to horizon + 1
+    set ground_last to scene_rows - 2
+    set bottom_row to scene_rows - 1
+    set wall_top to 1 + floor of ((scene_rows - 16) / 3)
     if scene_number is scene_fen:
-        call scatter with glyph_period and 1 and 30 and 0 and 8
-        call scatter with glyph_star and 9 and 4 and 0 and 6
-        call fill_rows with 10 and 10 and glyph_tilde and 7
-        call fill_rows with 11 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_tree and 34
-        call stand_far_away with sprite_reeds and 20
-        call stand_far_away with sprite_reeds and 60
+        call scatter with glyph_period and 1 and 30 and 0 and sky_last
+        call scatter with glyph_star and 9 and 4 and 0 and sky_last - 2
+        call fill_rows with horizon and horizon and glyph_tilde and 7
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_tree and across(34)
+        call stand_far_away with sprite_reeds and across(20)
+        call stand_far_away with sprite_reeds and across(60)
     else if scene_number is scene_kitchen:
-        call fill_rows with 0 and 14 and glyph_light_shade and 3
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call fill_rows with 9 and 9 and glyph_equals and 3
-        call scatter with glyph_apostrophe and 9 and 14 and 0 and 8
-        call stamp with sprite_window and 52 and 1
-        call stand_far_away with sprite_stove and 26
-        call stand_far_away with sprite_table and 52
+        call fill_rows with 0 and ground_last and glyph_light_shade and 3
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call fill_rows with scene_rows - 7 and scene_rows - 7 and glyph_equals and 3
+        call scatter with glyph_apostrophe and 9 and 14 and 0 and ground_last - 1
+        call stamp with sprite_window and across(52) and wall_top
+        call stand_far_away with sprite_stove and across(26)
+        call stand_far_away with sprite_table and across(52)
     else if scene_number is scene_yard_day:
-        call scatter with glyph_period and 1 and 16 and 0 and 6
-        call fill_rows with 10 and 10 and glyph_tilde and 7
-        call fill_rows with 11 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_cottage and 30
-        call stand_far_away with sprite_well and 62
-        call stamp with sprite_gull and 14 and 2
-        call stamp with sprite_gull and 40 and 4
+        call scatter with glyph_period and 1 and 16 and 0 and sky_last - 2
+        call fill_rows with horizon and horizon and glyph_tilde and 7
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_cottage and across(30)
+        call stand_far_away with sprite_well and across(62)
+        call stamp with sprite_gull and across(14) and 2
+        call stamp with sprite_gull and across(40) and 4
     else if scene_number is scene_yard_dusk:
-        call fill_rows with 0 and 9 and glyph_light_shade and 4
-        call fill_rows with 7 and 8 and glyph_light_shade and 8
-        call scatter with glyph_period and 5 and 14 and 0 and 5
-        call fill_rows with 10 and 10 and glyph_tilde and 8
-        call fill_rows with 11 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_cottage and 30
-        call stand_far_away with sprite_well and 62
+        call fill_rows with 0 and horizon - 1 and glyph_light_shade and 4
+        call fill_rows with horizon - 3 and horizon - 2 and glyph_light_shade and 8
+        call scatter with glyph_period and 5 and 14 and 0 and sky_last - 3
+        call fill_rows with horizon and horizon and glyph_tilde and 8
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_cottage and across(30)
+        call stand_far_away with sprite_well and across(62)
     else if scene_number is scene_yard_night:
-        call scatter with glyph_period and 1 and 36 and 0 and 8
-        call scatter with glyph_star and 9 and 7 and 0 and 6
-        call stamp with sprite_moon and 60 and 1
-        call fill_rows with 10 and 10 and glyph_tilde and 4
-        call fill_rows with 11 and 14 and glyph_light_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call stand_far_away with sprite_cottage and 30
-        call stand_far_away with sprite_well and 62
-        call stand_far_away with sprite_lantern and 14
+        call scatter with glyph_period and 1 and 36 and 0 and sky_last
+        call scatter with glyph_star and 9 and 7 and 0 and sky_last - 2
+        call stamp with sprite_moon and across(60) and 1
+        call fill_rows with horizon and horizon and glyph_tilde and 4
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call stand_far_away with sprite_cottage and across(30)
+        call stand_far_away with sprite_well and across(62)
+        call stand_far_away with sprite_lantern and across(14)
     else if scene_number is scene_square:
-        call scatter with glyph_period and 1 and 14 and 0 and 6
-        call fill_rows with 9 and 9 and glyph_tilde and 7
-        call fill_rows with 10 and 14 and glyph_medium_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call stand_far_away with sprite_cottage and 2
-        call stand_far_away with sprite_cottage and 56
-        call stand with sprite_statue and 30
+        call scatter with glyph_period and 1 and 14 and 0 and sky_last - 2
+        call fill_rows with horizon - 1 and horizon - 1 and glyph_tilde and 7
+        call fill_rows with horizon and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call stand_far_away with sprite_cottage and across(2)
+        call stand_far_away with sprite_cottage and across(56)
+        call stand with sprite_statue and across(30)
     else if scene_number is scene_hearth_house:
-        call fill_rows with 0 and 14 and glyph_light_shade and 3
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call scatter with glyph_apostrophe and 9 and 18 and 0 and 10
-        call stand_far_away with sprite_oven and 30
-        call stand_far_away with sprite_shelf and 4
-        call stand_far_away with sprite_shelf and 60
+        call fill_rows with 0 and ground_last and glyph_light_shade and 3
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call scatter with glyph_apostrophe and 9 and 18 and 0 and ground_last - 2
+        call stand_far_away with sprite_oven and across(30)
+        call stand_far_away with sprite_shelf and across(4)
+        call stand_far_away with sprite_shelf and across(60)
     else if scene_number is scene_forge:
-        call fill_rows with 0 and 14 and glyph_medium_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call scatter with glyph_apostrophe and 6 and 10 and 4 and 12
-        call stand_far_away with sprite_anvil and 34
-        call stand_far_away with sprite_shelf and 62
+        call fill_rows with 0 and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call scatter with glyph_apostrophe and 6 and 10 and 4 and ground_last - 2
+        call stand_far_away with sprite_anvil and across(34)
+        call stand_far_away with sprite_shelf and across(62)
     else if scene_number is scene_lane:
-        call scatter with glyph_period and 1 and 20 and 0 and 6
-        call fill_rows with 9 and 9 and glyph_tilde and 7
-        call fill_rows with 10 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_tree and 8
-        call stand_far_away with sprite_tree_small and 28
-        call stand_far_away with sprite_tree and 58
+        call scatter with glyph_period and 1 and 20 and 0 and sky_last - 2
+        call fill_rows with horizon - 1 and horizon - 1 and glyph_tilde and 7
+        call fill_rows with horizon and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_tree and across(8)
+        call stand_far_away with sprite_tree_small and across(28)
+        call stand_far_away with sprite_tree and across(58)
     else if scene_number is scene_cellar:
-        call fill_rows with 0 and 14 and glyph_medium_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call scatter with glyph_period and 3 and 30 and 0 and 14
-        call stand_far_away with sprite_barrel and 4
-        call stand_far_away with sprite_barrel and 24
-        call stand_far_away with sprite_shelf and 64
+        call fill_rows with 0 and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call scatter with glyph_period and 3 and 30 and 0 and ground_last - 1
+        call stand_far_away with sprite_barrel and across(4)
+        call stand_far_away with sprite_barrel and across(24)
+        call stand_far_away with sprite_shelf and across(64)
     else:
-        call scatter with glyph_period and 1 and 12 and 0 and 14
-        call scatter with glyph_star and 9 and 2 and 0 and 12
+        call scatter with glyph_period and 1 and 12 and 0 and ground_last - 1
+        call scatter with glyph_star and 9 and 2 and 0 and ground_last - 3
     give back 0
 
 routine redraw_stage:
@@ -419,7 +536,7 @@ routine redraw_stage:
     if stage_left is above 0:
         call stand with stage_left - 1 and 6
     if stage_right is above 0:
-        call stand with stage_right - 1 and stage_column
+        call stand with stage_right - 1 and right_side_column(stage_right - 1)
 
 (------------------------------------------------------------- the hero's numbers)
 define attack_strength:
@@ -610,7 +727,7 @@ routine begin_a_new_game:
 (------------------------------------------------------------- battle)
 routine show_the_battle:
     run show_the_battle_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     if log_action_kind is 0:
         call put_piece with piece_star
         call put_piece with enemy_name_piece_first + battle_enemy_number
@@ -637,7 +754,7 @@ routine show_the_battle:
         call put_piece with piece_run_failed
     else if log_action_kind is 8:
         call put_piece with piece_invalid
-    call text_at with 3 and 19 and 6
+    call text_at with 3 and scene_rows + 3 and 6
     if log_enemy_kind is 1:
         call put_piece with piece_star
         call put_piece with enemy_name_piece_first + battle_enemy_number
@@ -648,7 +765,7 @@ routine show_the_battle:
         call put_piece with piece_star
         call put_piece with enemy_name_piece_first + battle_enemy_number
         call put_piece with piece_is_beaten
-    call text_at with 3 and 21 and 9
+    call text_at with 3 and scene_rows + 5 and 9
     call put_piece with piece_battle_menu
     call put_number with cordial_count
     run show_the_canvas
@@ -656,7 +773,7 @@ routine show_the_battle:
 routine show_the_battle_picture:
     call paint_scene with scene_fen
     call stand with sprite_hero and 6
-    call stand with item battle_enemy_number of enemy_sprite_list and 44
+    call stand with item battle_enemy_number of enemy_sprite_list and right_side_column(item battle_enemy_number of enemy_sprite_list)
     call text_at with 2 and 1 and 5
     call put_piece with piece_hero_name
     call put_piece with piece_level_label
@@ -671,11 +788,11 @@ routine show_the_battle_picture:
     call text_at with 2 and 3 and 5
     call put_piece with piece_breath_label
     call draw_bar with 5 and 3 and hero_breath and hero_breath_maximum and 7
-    call text_at with 50 and 1 and 5
+    call text_at with canvas_width - 26 and 1 and 5
     call put_piece with enemy_name_piece_first + battle_enemy_number
-    call text_at with 50 and 2 and 5
+    call text_at with canvas_width - 26 and 2 and 5
     call put_piece with piece_hp_label
-    call draw_bar with 53 and 2 and battle_enemy_health and item battle_enemy_number of enemy_health_list and 6
+    call draw_bar with canvas_width - 23 and 2 and battle_enemy_health and item battle_enemy_number of enemy_health_list and 6
     run draw_the_box_frame
 
 (Fight one enemy. Gives back 1 if you win, 2 if you fall, 0 if you get away. The fight is saved before every round, including its random numbers, so quitting does not change what the next blow does.)
@@ -765,18 +882,18 @@ define fight_with with enemy_number:
 routine show_the_reward_page:
     Let a number be called key_code
     run draw_the_box_frame
-    call text_at with 3 and 18 and 9
+    call text_at with 3 and scene_rows + 2 and 9
     call put_piece with piece_you_earn
     call put_number with reward_experience
     call put_piece with piece_experience_label
     call put_number with reward_gold
     call put_piece with piece_coin_label
     if levelled_up_to is above 0:
-        call text_at with 3 and 19 and 9
+        call text_at with 3 and scene_rows + 3 and 9
         call put_piece with piece_level_up
         call put_number with levelled_up_to
         call put_piece with piece_period
-    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    call plot_cell with canvas_width - 4 and canvas_height - 2 and glyph_down_triangle and 9
     run show_the_canvas
     set key_code to wait_for_a_key()
 
@@ -825,11 +942,11 @@ routine show_the_sheet:
     call put_piece with piece_hours_label
     call put_number with (floor of (seconds_played / 60)) mod 60
     call put_piece with piece_minutes_label
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_single_save_note_1
-    call text_at with 3 and 19 and 5
+    call text_at with 3 and scene_rows + 3 and 5
     call put_piece with piece_single_save_note_2
-    call text_at with 3 and 21 and 1
+    call text_at with 3 and scene_rows + 5 and 1
     call put_piece with piece_key_prompt
     run show_the_canvas
     set key_code to wait_for_a_key()
@@ -841,15 +958,15 @@ define ask_choice with prompt_piece and option_count and first_choice:
     set picked to 0 - 1
     while picked is below 0 and not the_game_is_over:
         run draw_the_box_frame
-        call text_at with 3 and 17 and 9
+        call text_at with 3 and scene_rows + 1 and 9
         call put_piece with prompt_piece
         for option_number from 0 to option_count - 1:
-            call text_at with 3 and 18 + option_number and 5
+            call text_at with 3 and scene_rows + 2 + option_number and 5
             call put_piece with piece_open_bracket
             call put_number with option_number + 1
             call put_piece with piece_close_bracket
             call put_piece with item (first_choice + option_number) of choice_label_list
-        call text_at with 3 and 22 and 1
+        call text_at with 3 and canvas_height - 2 and 1
         call put_piece with piece_choice_hint
         run show_the_canvas
         set key_code to wait_for_a_key()
@@ -863,14 +980,15 @@ define ask_choice with prompt_piece and option_count and first_choice:
 
 (A full-screen card of centred lines from the piece list: the title, a chapter heading, the ending.)
 define show_a_card with first_piece_number and line_count:
-    Let numbers be called line_number and key_code
+    Let numbers be called line_number, key_code and start_row
     run clear_the_canvas
+    set start_row to floor of ((canvas_height - (line_count * 2)) / 2)
     for line_number from 0 to line_count - 1:
-        call text_at with 6 and 5 + (line_number * 2) and 5
+        call text_at with floor of ((canvas_width - (length of (item (first_piece_number + line_number) of piece_list))) / 2) and start_row + (line_number * 2) and 5
         if line_number is 0:
             set text_colour to 9
         call put_piece with first_piece_number + line_number
-    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    call plot_cell with canvas_width - 4 and canvas_height - 2 and glyph_down_triangle and 9
     run show_the_canvas
     set key_code to wait_for_a_key()
     if key_code is 113:
@@ -893,10 +1011,10 @@ routine play_the_story:
             set stage_scene to operand_a
             set stage_left to operand_b
             set stage_right to operand_c
-            set stage_column to operand_d
+            set stage_column to 0
             run redraw_stage
         else if operation is op_say:
-            call speak with operand_a and operand_b and operand_c
+            call speak with operand_a and operand_b
         else if operation is op_ask:
             set picked to ask_choice(operand_a, operand_b, operand_c)
             if picked is at least 0:
@@ -956,14 +1074,51 @@ routine play_the_story:
             run save_the_game
 
 (------------------------------------------------------------- the title, and starting or continuing)
+(Write a piece centred on a row.)
+define centre_text with piece_number and row_number and colour_number:
+    call text_at with floor of ((canvas_width - (length of (item piece_number of piece_list))) / 2) and row_number and colour_number
+    call put_piece with piece_number
+    give back 0
+
+(The title: stars, the lettering, the Scar splitting the sky with its drips, the Talon's statue on a hill.)
 routine show_the_title_picture:
+    Let numbers be called title_row, scar_row, column_number, drip_length, drip_step, wobble, whisper_column and talon_column
     run clear_the_canvas
-    call paint_scene with scene_dark
-    call stand with sprite_statue and 30
-    call text_at with 6 and 1 and 9
-    call put_piece with piece_title_1
-    call text_at with 16 and 3 and 5
-    call put_piece with piece_title_2
+    set scenery_seed to 777
+    call scatter with glyph_period and 1 and 46 and 0 and scene_rows - 3
+    call scatter with glyph_star and 9 and 6 and 0 and scene_rows - 6
+    set title_row to 1 + floor of ((scene_rows - 16) / 4)
+    call centre_text with piece_title_1 and title_row and 1
+    set title_row to title_row + 2
+    set whisper_column to floor of ((canvas_width - ((item sprite_title_whisper of sprite_width_list) * view_scale)) / 2)
+    set talon_column to floor of ((canvas_width - ((item sprite_title_talon of sprite_width_list) * view_scale)) / 2)
+    call stamp with sprite_title_whisper and whisper_column and title_row
+    set title_row to title_row + (2 * view_scale) + 1
+    call stamp with sprite_title_talon and talon_column and title_row
+    set title_row to title_row + (2 * view_scale) + 1
+    call centre_text with piece_title_2 and title_row and 9
+    set scar_row to title_row + 2
+    for column_number from 0 to canvas_width - 1:
+        set wobble to next_scenery_number() mod 6
+        if wobble is 0 or wobble is 1:
+            call plot_cell with column_number and scar_row and glyph_slash and 9
+            call plot_cell with column_number and scar_row + 1 and glyph_underscore and 9
+        else if wobble is 2 or wobble is 3:
+            call plot_cell with column_number and scar_row + 1 and glyph_backslash and 9
+            call plot_cell with column_number and scar_row and glyph_underscore and 9
+        else:
+            call plot_cell with column_number and scar_row and glyph_underscore and 9
+    for column_number from 2 to canvas_width - 3:
+        if (next_scenery_number() mod 7) is 0:
+            set drip_length to 2 + (next_scenery_number() mod 3)
+            for drip_step from 1 to drip_length:
+                call plot_cell with column_number and scar_row + 1 + drip_step and glyph_colon and 7
+    call fill_rows with scene_rows - 3 and scene_rows - 2 and glyph_medium_shade and 1
+    call fill_rows with scene_rows - 1 and scene_rows - 1 and glyph_dark_shade and 1
+    if scene_rows is at least 26:
+        call stand with sprite_statue and floor of ((canvas_width - ((item sprite_statue of sprite_width_list) * view_scale)) / 2)
+    else:
+        call stand with sprite_statue_small and floor of ((canvas_width - ((item sprite_statue_small of sprite_width_list) * view_scale)) / 2)
     run draw_the_box_frame
 
 (Reads a first name of up to 8 letters. Enter alone keeps the default.)
@@ -973,9 +1128,9 @@ routine ask_for_the_name:
     for name_index from 0 to 7:
         set item name_index of hero_name_list to 0
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_name_prompt_1
-    call text_at with 3 and 19 and 1
+    call text_at with 3 and scene_rows + 3 and 1
     call put_piece with piece_name_prompt_2
     run show_the_canvas
     set entered_name to ""
@@ -997,11 +1152,11 @@ routine ask_for_the_name:
 define confirm_the_wipe:
     Let a text be called typed_word
     run show_the_title_picture
-    call text_at with 3 and 18 and 6
+    call text_at with 3 and scene_rows + 2 and 6
     call put_piece with piece_wipe_warning_1
-    call text_at with 3 and 19 and 5
+    call text_at with 3 and scene_rows + 3 and 5
     call put_piece with piece_wipe_warning_2
-    call text_at with 3 and 20 and 5
+    call text_at with 3 and scene_rows + 4 and 5
     call put_piece with piece_wipe_warning_3
     run show_the_canvas
     set typed_word to ""
@@ -1013,22 +1168,22 @@ define confirm_the_wipe:
 define title_menu with status_number:
     Let a number be called key_code
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     if status_number is 0:
         call put_piece with piece_menu_new_story
-        call text_at with 3 and 21 and 9
+        call text_at with 3 and scene_rows + 5 and 9
         call put_piece with piece_menu_new
     else if status_number is 1:
         call put_piece with piece_menu_found
-        call text_at with 3 and 19 and 1
+        call text_at with 3 and scene_rows + 3 and 1
         call put_piece with piece_menu_found_2
-        call text_at with 3 and 21 and 9
+        call text_at with 3 and scene_rows + 5 and 9
         call put_piece with piece_menu_continue
     else:
         call put_piece with piece_menu_bad_1
-        call text_at with 3 and 19 and 1
+        call text_at with 3 and scene_rows + 3 and 1
         call put_piece with piece_menu_bad_2
-        call text_at with 3 and 21 and 9
+        call text_at with 3 and scene_rows + 5 and 9
         call put_piece with piece_menu_bad
     run show_the_canvas
     set key_code to wait_for_a_key()
@@ -1037,9 +1192,9 @@ define title_menu with status_number:
 routine ask_for_colour:
     Let a number be called key_code
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_colour_prompt
-    call text_at with 3 and 21 and 9
+    call text_at with 3 and scene_rows + 5 and 9
     call put_piece with piece_colour_menu
     run show_the_canvas
     set key_code to wait_for_a_key()
@@ -1069,6 +1224,7 @@ routine start_or_continue:
                 set save_serial to 0
 
 (------------------------------------------------------------- start)
+run choose_the_layout
 run find_the_save_files
 set device_number to find_the_device_number()
 set session_started to floor of (time's time())
@@ -1082,8 +1238,8 @@ if not the_game_is_over:
     run play_the_story
 if the_story_has_ended:
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_the_end_1
-    call text_at with 3 and 19 and 1
+    call text_at with 3 and scene_rows + 3 and 1
     call put_piece with piece_the_end_2
     run show_the_canvas

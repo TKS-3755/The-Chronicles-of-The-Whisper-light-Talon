@@ -5,7 +5,7 @@
     story/*.story                  the story scripts (see docs/STORY_SCRIPT.md)
 
 Why a build script?  The engine keeps pictures, text and the story in arrays, and an array item has to be set one
-row at a time with a numeric index.  The script numbers everything for you, word-wraps dialogue into the box, turns the
+row at a time with a numeric index.  The script numbers everything for you, turns the
 story scripts into a table of steps, and writes the names (sprite_hero, scene_kitchen, flag_odren_bond, ...) the engine uses.
 
 Run:  python3 engine/build.py            (writes the .zmy)
@@ -16,8 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 from ascii_rpg_art import SPRITES
 
 OUT = os.path.join(ROOT, "game", "whisper_light_talon.zmy")
-TEXT_WIDTH = 56          # characters per dialogue line inside the box (the portrait takes the left side)
-NAME_RESERVE = 8         # a "$" in a line stands for the hero's name: up to 8 letters
 OPS = ["stage", "say", "ask", "goto", "set", "add", "ifge", "iflt", "ifeq", "fight", "card", "heal", "ending", "setg", "addg"]
 SCENES = ["fen", "kitchen", "yard_day", "yard_dusk", "yard_night", "square", "hearth_house", "forge", "lane", "cellar", "dark"]
 GLOBAL_NAMES = {"cordials": 0, "coin": 1, "weapon": 2, "coat": 3}
@@ -54,24 +52,6 @@ def flag_ref(name, where):
 def emit(op, a=0, b=0, c=0, d=0, **fixups):
     ops.append({"op": OPS.index(op), "a": a, "b": b, "c": c, "d": d, "fix": fixups})
     return len(ops) - 1
-
-def wrap_pages(text):
-    shown = text.replace("$", "X" * NAME_RESERVE)
-    lines = textwrap.wrap(shown, TEXT_WIDTH)
-    # put the real "$" back, line by line (the wrap counted the reserved width)
-    out, cursor = [], 0
-    original_words = text.split()
-    pos = 0
-    rebuilt = []
-    for line in lines:
-        words = line.split()
-        rebuilt.append(" ".join(original_words[pos:pos + len(words)])); pos += len(words)
-    pages = []
-    for i in range(0, len(rebuilt), 4):
-        chunk = rebuilt[i:i + 4]; first = len(pieces)
-        for l in chunk: pieces.append(l)
-        pages.append((first, len(chunk)))
-    return pages
 
 story_files = sorted(glob.glob(os.path.join(ROOT, "story", "*.story")))
 if not story_files: sys.exit("no story/*.story files found")
@@ -119,7 +99,7 @@ FIXED = {
  "single_save_note_2": "There is no way to take a choice back. To start over, wipe the save from the title screen.",
  "key_prompt": "(Enter to go back)", "open_bracket": "[", "close_bracket": "] ",
  "choice_hint": "(Type the number, then Enter.   I: sheet.   Q: quit, the game is saved.)",
- "title_1": "THE CHRONICLES OF THE WHISPER-LIGHT TALON", "title_2": "T H E   S U N D E R E D   S K Y",
+ "title_1": "T H E   C H R O N I C L E S   O F", "title_2": "T H E   S U N D E R E D   S K Y",
  "colour_prompt": "Does your terminal show colour?  Y for colour, N for plain.", "colour_menu": "[Y] Colour    [N] Plain",
  "name_prompt_1": "What is the traveller called?  Up to eight letters, then Enter.", "name_prompt_2": "(Enter alone: Col.)",
  "menu_new_story": "There is no saved game on this device.", "menu_new": "[N] Begin a new story    [Q] Quit",
@@ -160,8 +140,7 @@ while cursor < len(all_lines):
     elif word == "say":
         m = re.match(r"say (\w+):\s*(.*)$", line)
         if not m or m.group(1) not in speakers: fail(where, "say needs a declared speaker: say speaker: text")
-        for first, count in wrap_pages(m.group(2)):
-            emit("say", speaker_order.index(m.group(1)), first, count)
+        emit("say", speaker_order.index(m.group(1)), piece(m.group(2).strip()))
     elif word == "ask":
         m = re.match(r'ask "(.*)"$', line)
         if not m: fail(where, 'ask "prompt"')
@@ -208,7 +187,7 @@ while cursor < len(all_lines):
             f2, n2, r2 = all_lines[cursor]; cursor += 1
             if r2.strip() == "end": break
             text = r2.strip()
-            piece(" " * max(0, (62 - len(text)) // 2) + text); count += 1
+            piece(text); count += 1
         if not 1 <= count <= 8: fail(where, "a card has 1 to 8 lines")
         emit("card", first, count)
     elif word == "heal":
@@ -236,7 +215,8 @@ for op in ops:
 NAMED_GLYPHS = {"light_shade": "░", "medium_shade": "▒", "dark_shade": "▓", "full_block": "█",
                 "box_top_left": "╔", "box_across": "═", "box_top_right": "╗", "box_down": "║",
                 "box_bottom_left": "╚", "box_bottom_right": "╝", "down_triangle": "▼", "dot": "·",
-                "heart": "♥", "diamond": "◆", "tilde": "~", "equals": "=", "period": ".", "star": "*", "apostrophe": "'"}
+                "heart": "♥", "diamond": "◆", "tilde": "~", "equals": "=", "period": ".", "star": "*", "apostrophe": "'",
+                "slash": "/", "backslash": "\\", "underscore": "_", "colon": ":"}
 ascii_glyphs = [chr(c) for c in range(33, 127)]                      # ids 1..94
 extras = []
 for ch in list(NAMED_GLYPHS.values()) + [c for _, rows in SPRITES.values() for r in rows for c in r] + [c for p in pieces for c in p]:

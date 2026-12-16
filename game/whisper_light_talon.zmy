@@ -7,6 +7,7 @@
 use python's os
 use python's uuid
 use python's time
+use python's shutil
 
 make hero_health a global number
 make hero_health_maximum a global number
@@ -41,6 +42,15 @@ make stage_left a global number
 make stage_right a global number
 make stage_column a global number
 make hero_name_length a global number
+make canvas_width a global number
+make canvas_height a global number
+make screen_margin a global number
+make view_scale a global number
+make box_rows a global number
+make scene_rows a global number
+make text_left a global number
+make text_width a global number
+make text_lines a global number
 make save_serial a global number
 make save_status a global number
 make playtime_before a global number
@@ -96,6 +106,9 @@ make sprite_portrait_alys a global number
 make sprite_portrait_gib a global number
 make sprite_portrait_dorcas a global number
 make sprite_portrait_reckoner a global number
+make sprite_title_whisper a global number
+make sprite_title_talon a global number
+make sprite_statue_small a global number
 make glyph_light_shade a global number
 make glyph_medium_shade a global number
 make glyph_dark_shade a global number
@@ -115,6 +128,10 @@ make glyph_equals a global number
 make glyph_period a global number
 make glyph_star a global number
 make glyph_apostrophe a global number
+make glyph_slash a global number
+make glyph_backslash a global number
+make glyph_underscore a global number
+make glyph_colon a global number
 make op_stage a global number
 make op_say a global number
 make op_ask a global number
@@ -236,14 +253,16 @@ make extra_glyph_last a global number
 make flag_total a global number
 make save_slot_total a global number
 
-Create arrays named canvas_glyph and canvas_colour, with 1824 slots
-Create arrays named sprite_first_row_list, sprite_height_list, sprite_width_list and sprite_colour_list, with 45 slots
-Create an array named glyph_override_list with 121 slots
+Create arrays named canvas_glyph and canvas_colour, with 8000 slots
+Create an array named terminal_size_pair
+Create arrays named wrapped_lines and word_list
+Create arrays named sprite_first_row_list, sprite_height_list, sprite_width_list and sprite_colour_list, with 48 slots
+Create an array named glyph_override_list with 122 slots
 Create an array named ansi_code_list with 10 slots
 Create an array named glyph_list
 Create an array named art_row_list
 Create an array named piece_list
-Create arrays named story_op_list, story_a_list, story_b_list, story_c_list and story_d_list, with 332 slots
+Create arrays named story_op_list, story_a_list, story_b_list, story_c_list and story_d_list, with 328 slots
 Create arrays named choice_label_list and choice_target_list, with 29 slots
 Create an array named story_flag_list with 20 slots
 Create arrays named enemy_health_list, enemy_attack_list, enemy_experience_list, enemy_gold_list, enemy_can_flee_list and enemy_sprite_list, with 2 slots
@@ -254,13 +273,13 @@ Create an array named load_value_list with 53 slots
 (Colours are numbers: 0 plain, 1 grey, 2 green, 3 brown, 4 blue, 5 bright white, 6 red, 7 cyan, 8 magenta, 9 bright yellow.)
 set ansi_code_list to 39, 90, 32, 33, 34, 97, 31, 36, 35, 93
 
-set glyph_list to [" ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_", "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "\{", "|", "\}", "~", "░", "▒", "▓", "█", "╔", "═", "╗", "║", "╚", "╝", "▼", "·", "♥", "◆", "┌", "┐", "└", "┘", "▄", "─", "│", "┬", "├", "┼", "┤", "┴"]
-set glyph_override_list to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+set glyph_list to [" ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_", "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "\{", "|", "\}", "~", "░", "▒", "▓", "█", "╔", "═", "╗", "║", "╚", "╝", "▼", "·", "♥", "◆", "┌", "┐", "└", "┘", "▄", "─", "│", "┬", "├", "┼", "┤", "┴", "▀"]
+set glyph_override_list to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 (The sprite table: where each picture starts in art_row_list, how tall and wide it is, and its colour.)
-set sprite_first_row_list to 0, 15, 29, 36, 43, 56, 64, 76, 79, 88, 89, 95, 99, 103, 106, 109, 113, 115, 122, 128, 134, 140, 145, 150, 154, 168, 182, 195, 209, 223, 236, 245, 252, 258, 266, 271, 278, 287, 294, 301, 308, 313, 318, 323, 328
-set sprite_height_list to 15, 14, 7, 7, 13, 8, 12, 3, 9, 1, 6, 4, 4, 3, 3, 4, 2, 7, 6, 6, 6, 5, 5, 4, 14, 14, 13, 14, 14, 13, 9, 7, 6, 8, 5, 7, 9, 7, 7, 7, 5, 5, 5, 5, 5
-set sprite_width_list to 22, 18, 24, 27, 23, 24, 14, 12, 8, 6, 14, 7, 20, 5, 4, 4, 7, 9, 10, 6, 6, 11, 11, 6, 24, 22, 20, 23, 22, 25, 13, 18, 24, 11, 7, 5, 19, 14, 13, 13, 11, 11, 9, 10, 10
-set sprite_colour_list to 5, 3, 1, 3, 1, 3, 1, 2, 1, 5, 2, 2, 3, 3, 9, 3, 1, 3, 4, 6, 3, 5, 3, 9, 1, 3, 2, 8, 8, 5, 1, 7, 3, 1, 9, 9, 3, 1, 3, 3, 1, 3, 2, 8, 8
+set sprite_first_row_list to 0, 15, 29, 36, 43, 56, 64, 76, 79, 88, 89, 95, 99, 103, 106, 109, 113, 115, 122, 128, 134, 140, 145, 150, 154, 168, 182, 195, 209, 223, 236, 245, 252, 258, 266, 271, 278, 287, 294, 301, 308, 313, 318, 323, 328, 333, 335, 337
+set sprite_height_list to 15, 14, 7, 7, 13, 8, 12, 3, 9, 1, 6, 4, 4, 3, 3, 4, 2, 7, 6, 6, 6, 5, 5, 4, 14, 14, 13, 14, 14, 13, 9, 7, 6, 8, 5, 7, 9, 7, 7, 7, 5, 5, 5, 5, 5, 2, 2, 5
+set sprite_width_list to 22, 18, 24, 27, 23, 24, 14, 12, 8, 6, 14, 7, 20, 5, 4, 4, 7, 9, 10, 6, 6, 11, 11, 6, 24, 22, 20, 23, 22, 25, 13, 18, 24, 11, 7, 5, 19, 14, 13, 13, 11, 11, 9, 10, 10, 53, 24, 11
+set sprite_colour_list to 5, 3, 1, 3, 1, 3, 1, 2, 1, 5, 2, 2, 3, 3, 9, 3, 1, 3, 4, 6, 3, 5, 3, 9, 1, 3, 2, 8, 8, 5, 1, 7, 3, 1, 9, 9, 3, 1, 3, 3, 1, 3, 2, 8, 8, 5, 9, 5
 set sprite_hero to 0
 set sprite_villager to 1
 set sprite_rat to 2
@@ -306,6 +325,9 @@ set sprite_portrait_alys to 41
 set sprite_portrait_gib to 42
 set sprite_portrait_dorcas to 43
 set sprite_portrait_reckoner to 44
+set sprite_title_whisper to 45
+set sprite_title_talon to 46
+set sprite_statue_small to 47
 set glyph_light_shade to 95
 set glyph_medium_shade to 96
 set glyph_dark_shade to 97
@@ -325,6 +347,10 @@ set glyph_equals to 29
 set glyph_period to 14
 set glyph_star to 10
 set glyph_apostrophe to 7
+set glyph_slash to 15
+set glyph_backslash to 60
+set glyph_underscore to 63
+set glyph_colon to 26
 set op_stage to 0
 set op_say to 1
 set op_ask to 2
@@ -442,10 +468,10 @@ set piece_the_end_2 to 67
 set speaker_name_piece_first to 0
 set enemy_name_piece_first to 7
 set extra_glyph_first to 95
-set extra_glyph_last to 120
+set extra_glyph_last to 121
 set flag_total to 20
 set save_slot_total to 53
-set art_row_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+set art_row_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
 (sprite: hero)
 set item 0 of art_row_list to "     _.-==-._"
 set item 1 of art_row_list to "    /▒▒▒▒▒▒▒▒\\"
@@ -824,7 +850,19 @@ set item 329 of art_row_list to "/ ▓▓▓▓▓▓ \\"
 set item 330 of art_row_list to "|▓▓▓▓▓▓▓▓|"
 set item 331 of art_row_list to "| ▓ __ ▓ |"
 set item 332 of art_row_list to " \\ ▓▓▓▓ /"
-set piece_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+(sprite: title_whisper)
+set item 333 of art_row_list to "█ █ █ █ █ ▀█▀ █▀▀ █▀█ █▀▀ █▀█     █   ▀█▀ █▀▀ █ █ ▀█▀"
+set item 334 of art_row_list to "▀▄▀▄▀ █▀█  █  ▄▄█ █▀▀ ██▄ █▀▄ ▀▀▀ █▄▄  █  █▄█ █▀█  █"
+(sprite: title_talon)
+set item 335 of art_row_list to "▀█▀  ▄▀█  █    █▀█  █▄ █"
+set item 336 of art_row_list to " █   █▀█  █▄▄  █▄█  █ ▀█"
+(sprite: statue_small)
+set item 337 of art_row_list to "   _.-._"
+set item 338 of art_row_list to "  /▒ o o▒\\"
+set item 339 of art_row_list to "  |▒ .. ▒|"
+set item 340 of art_row_list to " _|▒▒▒▒▒▒|_"
+set item 341 of art_row_list to "|__TALON__|"
+set piece_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
 set item 0 of piece_list to "[ ... ]"
 set item 1 of piece_list to "[ $ ]"
 set item 2 of piece_list to "[ ODREN ]"
@@ -874,7 +912,7 @@ set item 45 of piece_list to "(Enter to go back)"
 set item 46 of piece_list to "["
 set item 47 of piece_list to "] "
 set item 48 of piece_list to "(Type the number, then Enter.   I: sheet.   Q: quit, the game is saved.)"
-set item 49 of piece_list to "THE CHRONICLES OF THE WHISPER-LIGHT TALON"
+set item 49 of piece_list to "T H E   C H R O N I C L E S   O F"
 set item 50 of piece_list to "T H E   S U N D E R E D   S K Y"
 set item 51 of piece_list to "Does your terminal show colour?  Y for colour, N for plain."
 set item 52 of piece_list to "[Y] Colour    [N] Plain"
@@ -893,504 +931,267 @@ set item 64 of piece_list to "Type the word WIPE (capital letters) and press Ent
 set item 65 of piece_list to "Anything else cancels."
 set item 66 of piece_list to "The story so far is finished. Thank you for playing."
 set item 67 of piece_list to "(To read it again, wipe the save from the title screen.)"
-set item 68 of piece_list to "                      THE CHRONICLES OF"
-set item 69 of piece_list to "                   THE WHISPER-LIGHT TALON"
-set item 70 of piece_list to "                       THE SUNDERED SKY"
-set item 71 of piece_list to "                           PROLOGUE"
-set item 72 of piece_list to "                         THREE NIGHTS"
-set item 73 of piece_list to "         Nether Shilling, in the Hundred of Pannage."
-set item 74 of piece_list to "               Eleven days before Quarter Day."
-set item 75 of piece_list to "Supper at Odren's table is the same every night: barley,"
-set item 76 of piece_list to "the heel of a loaf, and a silence the old man calls"
-set item 77 of piece_list to "digestion."
-set item 78 of piece_list to "He is a long, grey man with a stoop he apologises for by"
-set item 79 of piece_list to "never sitting down properly. He has raised you since"
-set item 80 of piece_list to "before you could talk. In nineteen years he has not once"
-set item 81 of piece_list to "raised his voice."
-set item 82 of piece_list to "Eat. The barley is not improved by being looked at."
-set item 83 of piece_list to "It's grey."
-set item 84 of piece_list to "It is barley. Barley is grey, and honest, and cheap. Of"
-set item 85 of piece_list to "the three you may pick two."
-set item 86 of piece_list to "Under the spoon-scrape and the stove-tick there is"
-set item 87 of piece_list to "another sound: the scratch of a pen on the dresser,"
-set item 88 of piece_list to "where a letter lies half written under an upturned bowl."
-set item 89 of piece_list to "He has covered it every night this week."
-set item 90 of piece_list to "You have questions. Odren is eating, which means he is listening."
-set item 91 of piece_list to "Ask about the statue in the square"
-set item 92 of piece_list to "Ask how old he is"
-set item 93 of piece_list to "Say the tallymen are early this year"
-set item 94 of piece_list to "Finish your supper and say nothing"
-set item 95 of piece_list to "The statue in the square. The one with my face."
-set item 96 of piece_list to "Everybody says it."
-set item 97 of piece_list to "Everybody says a great many things in a place with one"
-set item 98 of piece_list to "well."
-set item 99 of piece_list to "Gib says the mason must have known my father."
-set item 100 of piece_list to "Odren's spoon stops halfway to his mouth. It stays there"
-set item 101 of piece_list to "for a count of four. It goes on."
-set item 102 of piece_list to "The mason has been dead longer than this house has"
-set item 103 of piece_list to "stood. Eat your barley."
-set item 104 of piece_list to "He did not look at you when he said it."
-set item 105 of piece_list to "Let it drop"
-set item 106 of piece_list to "Press him"
-set item 107 of piece_list to "You let it drop. His shoulders come down a finger's"
-set item 108 of piece_list to "width. He passes you the salt without being asked, which"
-set item 109 of piece_list to "is how he says thank you."
-set item 110 of piece_list to "Who was it a statue of, then? It has a name on it."
-set item 111 of piece_list to "It has a title on it. Titles are for statues. People"
-set item 112 of piece_list to "have names, and the name you want is not in the Hundred."
-set item 113 of piece_list to "The door to that room closes quietly and from the"
-set item 114 of piece_list to "inside."
-set item 115 of piece_list to "The statue is a statue. Ask me about the barley."
-set item 116 of piece_list to "How old are you, anyway? Hobb at the mill says you were"
-set item 117 of piece_list to "old when he was a boy."
-set item 118 of piece_list to "Older than the barley and younger than the bread. Hobb"
-set item 119 of piece_list to "at the mill says a great deal for a man who waters his"
-set item 120 of piece_list to "flour."
-set item 121 of piece_list to "That's not a number."
-set item 122 of piece_list to "It is the only one you are getting at table."
-set item 123 of piece_list to "He almost smiles. The almost lasts longer than the smile"
-set item 124 of piece_list to "would have."
-set item 125 of piece_list to "Still older than the barley."
-set item 126 of piece_list to "The tallymen were at Hinton Marrick before the pear-blossom"
-set item 127 of piece_list to "was off. They're never early. Hobb says they're early."
-set item 128 of piece_list to ""
-set item 129 of piece_list to "This time the spoon does not stop. It stops being a"
-set item 130 of piece_list to "spoon at all: Odren puts it down very gently, like"
-set item 131 of piece_list to "something that might go off."
-set item 132 of piece_list to "Early."
-set item 133 of piece_list to "A fortnight, Hobb says."
-set item 134 of piece_list to "Did Hobb say whether they were counting heads, or"
-set item 135 of piece_list to "counting houses?"
-set item 136 of piece_list to "...Why?"
-set item 137 of piece_list to "No reason. Eat."
-set item 138 of piece_list to "He does not eat. You notice that he does not eat, and he"
-set item 139 of piece_list to "notices that you notice, and neither of you says a word"
-set item 140 of piece_list to "about it."
-set item 141 of piece_list to "Early or late, the tithe is the tithe. Eat."
-set item 142 of piece_list to "I'll wash up."
-set item 143 of piece_list to "You will not. You will go to bed. The hens do not"
-set item 144 of piece_list to "respect grief, and they will not respect a lie-in"
-set item 145 of piece_list to "either."
-set item 146 of piece_list to "Grief? Who's died?"
-set item 147 of piece_list to "Nobody has died. It is a figure of speech. Bed."
-set item 148 of piece_list to "You climb to the loft. Below you a chair scrapes, a bowl"
-set item 149 of piece_list to "is lifted from a page, and a pen begins to write. It"
-set item 150 of piece_list to "writes for a quarter-hour. It stops. It begins again."
-set item 151 of piece_list to "Somewhere past midnight the stove ticks as it cools, and"
-set item 152 of piece_list to "you fall asleep to the sound of an old man trying to say"
-set item 153 of piece_list to "something and not saying it."
-set item 154 of piece_list to "Morning. Odren's list is on the table in his small"
-set item 155 of piece_list to "square hand. One: eggs. Two: the loaf from the hearth-house."
-set item 156 of piece_list to "Three: the iron hook to Gib to be re-set. Four: turnips"
-set item 157 of piece_list to "from the cellar. Five, struck out: something you cannot"
-set item 158 of piece_list to "read."
-set item 159 of piece_list to "There is no hurry. There is, you notice, no hurry about"
-set item 160 of piece_list to "anything this morning. He has done the washing-up"
-set item 161 of piece_list to "himself."
-set item 162 of piece_list to "Where first?"
-set item 163 of piece_list to "The hearth-house (the loaf)"
-set item 164 of piece_list to "The forge (the hook)"
-set item 165 of piece_list to "The cellar (the turnips)"
-set item 166 of piece_list to "The square"
-set item 167 of piece_list to "Col! Your loaf's in the second rack, and it is not for"
-set item 168 of piece_list to "eating on the way home. Odren hasn't the teeth for a"
-set item 169 of piece_list to "crust you've pulled at."
-set item 170 of piece_list to "It's never lasted to the gate before."
-set item 171 of piece_list to "Then I count that a good record."
-set item 172 of piece_list to "She is square and floury and fifty, and she keeps the"
-set item 173 of piece_list to "Roll for Nether Shilling in a book bound in oilcloth on"
-set item 174 of piece_list to "the end of the counter. She is writing in it now: a new"
-set item 175 of piece_list to "name, a new birth, a child's mother waiting with her"
-set item 176 of piece_list to "hands wrapped in her apron."
-set item 177 of piece_list to "Enrolled and stamped, my duck. She'll be warm every"
-set item 178 of piece_list to "winter of her life. Off you go."
-set item 179 of piece_list to "The mother thanks her three times. Alys writes the date,"
-set item 180 of piece_list to "blots it, closes the book."
-set item 181 of piece_list to "What's the book, exactly? Everyone gets put in it."
-set item 182 of piece_list to "Everyone gets Entered. It's the hearth's blessing on a"
-set item 183 of piece_list to "child. A name, and the oven stays lit."
-set item 184 of piece_list to "I was Entered here, I suppose."
-set item 185 of piece_list to "Alys's hand is on the oilcloth. It does not leave the"
-set item 186 of piece_list to "oilcloth."
-set item 187 of piece_list to "Surely. Surely you were. Mind the loaf, it's hot."
-set item 188 of piece_list to "She answered a question you hadn't quite asked."
-set item 189 of piece_list to "Ask what she means"
-set item 190 of piece_list to "Take the loaf and thank her"
-set item 191 of piece_list to "Surely? Alys, either I was or I wasn't."
-set item 192 of piece_list to "Odren walked into this hearth-house nineteen years ago"
-set item 193 of piece_list to "with a squalling child under his coat and asked for a"
-set item 194 of piece_list to "pennyworth of milk and nothing else. Nothing. He's not"
-set item 195 of piece_list to "asked me for another thing since."
-set item 196 of piece_list to "Whatever else I've done, and I have done a few things,"
-set item 197 of piece_list to "I've never made that man sorry he asked for so little."
-set item 198 of piece_list to "Take your loaf."
-set item 199 of piece_list to "It is not an answer. It is a very kind person declining"
-set item 200 of piece_list to "to give one."
-set item 201 of piece_list to "Thank you, Alys."
-set item 202 of piece_list to "Go on with you."
-set item 203 of piece_list to "The loaf is warm and heavy. On the crust, pressed in"
-set item 204 of piece_list to "before the bake, is a small round stamp: nine rays and a"
-set item 205 of piece_list to "dot. You have seen it every day of your life and never"
-set item 206 of piece_list to "once read it."
-set item 207 of piece_list to "You've had your loaf, my duck. Go and be useful."
-set item 208 of piece_list to "There he is! The Honourable Statue of Nether Shilling,"
-set item 209 of piece_list to "come to see how real people work."
-set item 210 of piece_list to "I've brought the hook."
-set item 211 of piece_list to "You've brought a hook that's been bent by a man who"
-set item 212 of piece_list to "thinks tools are for hanging things on. Give it here."
-set item 213 of piece_list to "Gib is twenty-two and built like a door. He is the"
-set item 214 of piece_list to "farrier's son, your cousin by some arrangement of aunts"
-set item 215 of piece_list to "that has never been properly explained, and he has the"
-set item 216 of piece_list to "loudest laugh in the Hundred."
-set item 217 of piece_list to "Gib is working the bellows one-handed. He is slower than he looks."
-set item 218 of piece_list to "Take the bellows for him"
-set item 219 of piece_list to "Lean on the doorpost and talk"
-set item 220 of piece_list to "You work the bellows. The coals swell from orange to"
-set item 221 of piece_list to "white, and Gib, who has never accepted help in his life"
-set item 222 of piece_list to "without making a joke of it, says nothing at all, and"
-set item 223 of piece_list to "that is how you know he is grateful."
-set item 224 of piece_list to "Same time tomorrow, then."
-set item 225 of piece_list to "Your old man came by yesterday. Stood there a full"
-set item 226 of piece_list to "quarter-hour. Asked me to hold the mare's head while he"
-set item 227 of piece_list to "looked at her feet."
-set item 228 of piece_list to "And?"
-set item 229 of piece_list to "He didn't look at her feet. He looked at my hands. Like"
-set item 230 of piece_list to "a man pricing a cabbage. Then he nodded and said \"Good,\""
-set item 231 of piece_list to "and went off."
-set item 232 of piece_list to "That's Odren."
-set item 233 of piece_list to "That's Odren. I'm not saying it was odd. I'm saying it"
-set item 234 of piece_list to "was odd."
-set item 235 of piece_list to "Hook's done. Tell him it's a decent hook, now. Tell him"
-set item 236 of piece_list to "it's a hook a man could be proud of."
-set item 237 of piece_list to "The hook is straight and black and warm in your hand."
-set item 238 of piece_list to "For a moment, with the forge-light on it, it looks"
-set item 239 of piece_list to "almost like something else."
-set item 240 of piece_list to "Go on. I've the hook done, and my father's looking."
-set item 241 of piece_list to "The cellar steps are steep and wet, and the turnips are"
-set item 242 of piece_list to "in the third bin from the foot. You count the bins"
-set item 243 of piece_list to "aloud, because that is how you were taught not to be"
-set item 244 of piece_list to "afraid."
-set item 245 of piece_list to "Something in the third bin is not a turnip. It rises"
-set item 246 of piece_list to "with a rustle and a smell, and it has a great many"
-set item 247 of piece_list to "opinions about the hour."
-set item 248 of piece_list to "The grain-rat goes over in a heap of spoiled husks. You"
-set item 249 of piece_list to "bag the turnips with a hand that shakes a little and is"
-set item 250 of piece_list to "not ashamed."
-set item 251 of piece_list to "You wake on the cellar steps with a stiff neck. A bag of"
-set item 252 of piece_list to "turnips sits beside you, and a dead rat is on the top"
-set item 253 of piece_list to "step. Odren has been down. He says nothing at all about"
-set item 254 of piece_list to "it, then or later."
-set item 255 of piece_list to "You back up the steps with the rat's complaints at your"
-set item 256 of piece_list to "heels and shut the cellar door on it. The turnips can"
-set item 257 of piece_list to "wait. They have been waiting longer than you."
-set item 258 of piece_list to "The turnips are already in the sack by the door."
-set item 259 of piece_list to "The square is nine cobbles and a well, and a statue on a"
-set item 260 of piece_list to "plinth in the middle that someone has swept this"
-set item 261 of piece_list to "morning."
-set item 262 of piece_list to "It is a figure in a long coat with a blade held point-down"
-set item 263 of piece_list to "in front, both hands on the pommel. The stone face is"
-set item 264 of piece_list to "worn at the nose and chin where children have touched it"
-set item 265 of piece_list to "for luck. It is, you have been told since you could be"
-set item 266 of piece_list to "told things, your face."
-set item 267 of piece_list to "Well, you do look surprised."
-set item 268 of piece_list to "Carved on the plinth, in the careful capitals of a"
-set item 269 of piece_list to "craftsman paid by the letter: THE TALON HELD. THE TALON"
-set item 270 of piece_list to "HOLDS."
-set item 271 of piece_list to "A girl of six comes up beside you and touches the stone"
-set item 272 of piece_list to "nose and then, looking up at you, touches yours. She"
-set item 273 of piece_list to "runs off giggling."
-set item 274 of piece_list to "You look at the stone for a long time. It looks back as"
-set item 275 of piece_list to "it has always done, with an expression you could swear"
-set item 276 of piece_list to "you have worn yourself."
-set item 277 of piece_list to "The stone face looks back. You decide you will not be"
-set item 278 of piece_list to "doing this again today."
-set item 279 of piece_list to "By the time the turnips are in the pot, the light in the"
-set item 280 of piece_list to "window has gone the colour of old tea."
-set item 281 of piece_list to "You went to the square today."
-set item 282 of piece_list to "How did you know?"
-set item 283 of piece_list to "Because you are holding your chin. You do that when you"
-set item 284 of piece_list to "are trying not to be somebody else."
-set item 285 of piece_list to "He does not eat. For a while he does not do anything."
-set item 286 of piece_list to "The stove ticks."
-set item 287 of piece_list to "I am going to tell you something tonight."
-set item 288 of piece_list to "He says it the way a man puts down a heavy parcel:"
-set item 289 of piece_list to "carefully, at the first level surface."
-set item 290 of piece_list to "It concerns the Covenant. What do they teach you at the"
-set item 291 of piece_list to "hearth-house? Say it as Alys says it."
-set item 292 of piece_list to "That the Three keep the world sealed. The Crown, the"
-set item 293 of piece_list to "Blade and the Hearth. That every child is Entered, every"
-set item 294 of piece_list to "field is tithed, and the Blade stands ready."
-set item 295 of piece_list to "Sealed."
-set item 296 of piece_list to "It is not quite a laugh. It is the shape a laugh leaves"
-set item 297 of piece_list to "on a face when the laugh has gone out of it."
-set item 298 of piece_list to "Sit. No: sit properly. Child, the word they use is not"
-set item 299 of piece_list to "the word. The word is ... the word is a pipe, and you"
-set item 300 of piece_list to "have been ... you are ..."
-set item 301 of piece_list to "He stops. His mouth is still open on the next word. He"
-set item 302 of piece_list to "closes it."
-set item 303 of piece_list to "There is an oath. It is not a clever one. It is only the"
-set item 304 of piece_list to "kind that holds because a man keeps it."
-set item 305 of piece_list to "He is gripping the edge of the table. It does not look like temper."
-set item 306 of piece_list to "Tell him he doesn't have to"
-set item 307 of piece_list to "Say you're listening, as long as it takes"
-set item 308 of piece_list to "You don't have to. Whatever it is. It can wait."
-set item 309 of piece_list to "Relief goes across his face and is gone so fast you"
-set item 310 of piece_list to "might have imagined it, and behind it comes something"
-set item 311 of piece_list to "that looks very like shame."
-set item 312 of piece_list to "Yes. It can wait. You are a kind child."
-set item 313 of piece_list to "I'm listening. I'll sit here until the stove goes out."
-set item 314 of piece_list to "I know you will. That is the trouble with you: you"
-set item 315 of piece_list to "always would."
-set item 316 of piece_list to "He tries again. The sound he makes is the sound of a man"
-set item 317 of piece_list to "lifting a weight he has dropped nineteen years ago and"
-set item 318 of piece_list to "finding it has become part of the floor."
-set item 319 of piece_list to "Nearer two hundred and fifty, if you wanted to know. I"
-set item 320 of piece_list to "have been counting. It has not helped."
-set item 321 of piece_list to "Two hundred and fifty what?"
-set item 322 of piece_list to "Yes. Quite. Go to bed, child."
-set item 323 of piece_list to "Go up. I will see to the stove."
-set item 324 of piece_list to "In the loft you lie with your face to the rafters."
-set item 325 of piece_list to "Below, a chair scrapes, and a drawer opens, and a page"
-set item 326 of piece_list to "crackles."
-set item 327 of piece_list to "The loft hatch is a hand's width open. Light comes up in a bar."
-set item 328 of piece_list to "Slip to the hatch and listen"
-set item 329 of piece_list to "Turn over and shut your eyes"
-set item 330 of piece_list to "Odren is reading, aloud, to the stove, which is the only"
-set item 331 of piece_list to "audience he has ever trusted."
-set item 332 of piece_list to "\"My dear child. If you are reading this then I am a"
-set item 333 of piece_list to "coward twice over, once for writing it and once for not"
-set item 334 of piece_list to "being here to say it. They told you the Covenant is a"
-set item 335 of piece_list to "seal. It is not a seal. It was never ...\""
-set item 336 of piece_list to "The page goes into the stove. You hear the paper curl"
-set item 337 of piece_list to "and the small tick of ink taking light."
-set item 338 of piece_list to "Forgive me, Alys. I made you lie for nineteen years, and"
-set item 339 of piece_list to "you did it so well that I let myself believe it was only"
-set item 340 of piece_list to "a kindness."
-set item 341 of piece_list to "Then he says your name. Only your name, once, as one"
-set item 342 of piece_list to "says the name of a thing one is trying to remember by"
-set item 343 of piece_list to "heart. You do not know what to do with that, so you do"
-set item 344 of piece_list to "nothing, and are ashamed of it for a long time after."
-set item 345 of piece_list to "You turn over and shut your eyes. You do not hear the"
-set item 346 of piece_list to "stove take whatever he feeds it. You will wish, later,"
-set item 347 of piece_list to "that you had."
-set item 348 of piece_list to "Sleep comes late, and in the grey before dawn you wake"
-set item 349 of piece_list to "once to a sound you cannot place: a very old man crying"
-set item 350 of piece_list to "with his mouth closed."
-set item 351 of piece_list to "The third day is the most ordinary day of your life. It"
-set item 352 of piece_list to "rains for an hour and stops. The hens complain. Odren is"
-set item 353 of piece_list to "cheerful, which should have frightened you more than"
-set item 354 of piece_list to "anything else in the nineteen years."
-set item 355 of piece_list to "Come out to the yard. I have something for you. I should"
-set item 356 of piece_list to "have given it to you at fourteen, and I was afraid you'd"
-set item 357 of piece_list to "cut yourself."
-set item 358 of piece_list to "It is a long bundle wrapped in oilcloth, tied with a"
-set item 359 of piece_list to "farrier's knot. He does not give it to you. He sets it"
-set item 360 of piece_list to "across your hands as if you were a small altar."
-set item 361 of piece_list to "It is yours. It has always been yours. It was never mine"
-set item 362 of piece_list to "to keep, only to hold until you could."
-set item 363 of piece_list to "The oilcloth falls away. The blade is long and plain,"
-set item 364 of piece_list to "with a grey sheen like the inside of a shell. When your"
-set item 365 of piece_list to "fingers close on the grip it is warm. It is warm the way"
-set item 366 of piece_list to "a hand is warm."
-set item 367 of piece_list to "It's ... humming."
-set item 368 of piece_list to "It does that. Do not draw it in the Hundred. Do not tell"
-set item 369 of piece_list to "Alys I gave it to you; she will cry, and then she will"
-set item 370 of piece_list to "tell me what I did wrong, and she will be right."
-set item 371 of piece_list to "Come. A little practice. I will not hurt you. I will be"
-set item 372 of piece_list to "very disappointing, which is worse."
-set item 373 of piece_list to "Better than I did at your age. Better than I did last"
-set item 374 of piece_list to "Tuesday."
-set item 375 of piece_list to "He leans on the pole and breathes like a bellows with a"
-set item 376 of piece_list to "split in it. You have never seen him lose to anything"
-set item 377 of piece_list to "before, and you cannot tell whether he has lost."
-set item 378 of piece_list to "Again. Weight on the back foot. The blade is not a"
-set item 379 of piece_list to "stick, child; it is a sentence. Say it all the way to"
-set item 380 of piece_list to "the end."
-set item 381 of piece_list to "Tonight I will cook. You may sit there and look"
-set item 382 of piece_list to "unsuspicious."
-set item 383 of piece_list to "The supper is good. It is better than good, and he must"
-set item 384 of piece_list to "have been saving the onions since spring."
-set item 385 of piece_list to "Odren watches you eat as if the watching were a kind of meal."
-set item 386 of piece_list to "Tell him he's the only family you have"
-set item 387 of piece_list to "Say you know there's something he couldn't say"
-set item 388 of piece_list to "Say nothing; eat the onions"
-set item 389 of piece_list to "You know you're all I've got."
-set item 390 of piece_list to "I know it. I've known it every day of the nineteen"
-set item 391 of piece_list to "years. Thank you for saying it aloud. It is a hard thing"
-set item 392 of piece_list to "to say. I have not managed it once."
-set item 393 of piece_list to "Whatever it was last night. The thing you couldn't say."
-set item 394 of piece_list to "I know there was one. It's all right."
-set item 395 of piece_list to "It is not all right. But I thank you for wanting it to"
-set item 396 of piece_list to "be."
-set item 397 of piece_list to "You eat the onions. He watches. Neither of you says a"
-set item 398 of piece_list to "thing, and it is the loudest meal you have ever eaten."
-set item 399 of piece_list to "Whatever you hear tonight, you are to stay in the loft."
-set item 400 of piece_list to "Promise me."
-set item 401 of piece_list to "He has not asked you for a promise since you were nine."
-set item 402 of piece_list to "Promise"
-set item 403 of piece_list to "Say you can't promise that"
-set item 404 of piece_list to "I promise."
-set item 405 of piece_list to "Good. You will not keep it. But I thank you for the"
-set item 406 of piece_list to "promise, regardless."
-set item 407 of piece_list to "I can't promise that. Not unless you tell me why."
-set item 408 of piece_list to "No. I thought you wouldn't. That is a thing I did right."
-set item 409 of piece_list to "You do not sleep. At some hour past the middle of the"
-set item 410 of piece_list to "night the hens begin to complain, then stop, all at"
-set item 411 of piece_list to "once, as hens do not."
-set item 412 of piece_list to "The back door opens. It is not a creak. Someone has"
-set item 413 of piece_list to "oiled it. You know who, and you know when, and you lie"
-set item 414 of piece_list to "in the dark with all of it."
-set item 415 of piece_list to "Through the loft's small round window you see the yard"
-set item 416 of piece_list to "in blue light. The mare is saddled and tied at the back"
-set item 417 of piece_list to "gate. The gate is open. The path behind it is white in"
-set item 418 of piece_list to "the moon."
-set item 419 of piece_list to "At the front of the house, nine figures stand in the"
-set item 420 of piece_list to "lane in a line. Eight are masked. One is not, and holds"
-set item 421 of piece_list to "a lantern, and has a paper in her other hand."
-set item 422 of piece_list to "You promised. You stay where you are, for exactly as"
-set item 423 of piece_list to "long as it takes you to hear what happens next."
-set item 424 of piece_list to "You come down anyway. A gloved hand takes your collar at"
-set item 425 of piece_list to "the foot of the stair and does not let go, though you"
-set item 426 of piece_list to "have not yet decided to struggle."
-set item 427 of piece_list to "Quiet, now. Quiet. Nobody will hurt you."
-set item 428 of piece_list to "Mr Wace."
-set item 429 of piece_list to "Odren is standing in the middle of the yard in his good"
-set item 430 of piece_list to "coat. It is the one you have seen him wear to funerals."
-set item 431 of piece_list to "Pyle. I thought it would be the Bursar's boy. I'm glad"
-set item 432 of piece_list to "it's someone who reads what she's carrying."
-set item 433 of piece_list to "Reckoner Dorcas Pyle, of the Order's Quarter Office. I"
-set item 434 of piece_list to "have a paper with your name on it, and I'm sorry for the"
-set item 435 of piece_list to "hour."
-set item 436 of piece_list to "Nine letters in nineteen years. All posted at Shepsey."
-set item 437 of piece_list to "All read. All filed."
-set item 438 of piece_list to "That was tolerated. Filed. A tenth is something else. A"
-set item 439 of piece_list to "man does not buy a quire and ask the price of a courier"
-set item 440 of piece_list to "for no reason, and a man does not keep a stove burning"
-set item 441 of piece_list to "in a warm week for no reason either. A Bursar has judged"
-set item 442 of piece_list to "that you mean to tell."
-set item 443 of piece_list to "I meant to. I did not. I could not. The oath held, God"
-set item 444 of piece_list to "help me."
-set item 445 of piece_list to "Intent is the whole of the Order's jurisdiction, Mr"
-set item 446 of piece_list to "Wace. I am sorry."
-set item 447 of piece_list to "You see the mare. You see the gate."
-set item 448 of piece_list to "I see the mare. I see the gate. I am bound to say I"
-set item 449 of piece_list to "counted on neither."
-set item 450 of piece_list to "You may count on neither. If I ride, you will have to"
-set item 451 of piece_list to "find the child to ask where I went. If I walk to the"
-set item 452 of piece_list to "front, you will not."
-set item 453 of piece_list to "He says it as if it were arithmetic. In a way it is."
-set item 454 of piece_list to "Odren, ride. Go. Odren--"
-set item 455 of piece_list to "Be quiet, child. Be quiet and be warm. I will be done in"
-set item 456 of piece_list to "a moment."
-set item 457 of piece_list to "He turns his back on the open gate and walks to the"
-set item 458 of piece_list to "front of the yard with his hands held out in front of"
-set item 459 of piece_list to "him, wrists together, like a man waiting to be tied."
-set item 460 of piece_list to "Your hands, Mr Wace. There will be no need."
-set item 461 of piece_list to "She cannot meet his eye. Her mouth is a line. Behind"
-set item 462 of piece_list to "her, one of the masked men moves, not fast, with the"
-set item 463 of piece_list to "unhurried competence of a man who does this every"
-set item 464 of piece_list to "quarter."
-set item 465 of piece_list to "It takes less time than it takes to say. There is no"
-set item 466 of piece_list to "sound but the hens."
-set item 467 of piece_list to "The hand at your collar lets go. You do not remember"
-set item 468 of piece_list to "crossing the yard."
-set item 469 of piece_list to "Odren. Odren, look at me."
-set item 470 of piece_list to "He is on his side in the dirt with his good coat under"
-set item 471 of piece_list to "him. His eyes are open and are looking at something a"
-set item 472 of piece_list to "long way off. When they find you they are very clear."
-set item 473 of piece_list to "Find the three relics. The Loaf. The Tally. The Pin that"
-set item 474 of piece_list to "waits at Shutwell."
-set item 475 of piece_list to "Reforge the seal."
-set item 476 of piece_list to "He says it with the care of a man reading a line he has"
-set item 477 of piece_list to "rehearsed for years. His eyes are saying something else."
-set item 478 of piece_list to "You will spend a long time trying to read it."
-set item 479 of piece_list to "Then he is not looking at anything."
-set item 480 of piece_list to "Child."
-set item 481 of piece_list to "Don't call me that."
-set item 482 of piece_list to "The Order does not hold children to the sins of their"
-set item 483 of piece_list to "guardians. You were never on my paper. You will be sent"
-set item 484 of piece_list to "for on Quarter Day. Until then, mind the hearth, and do"
-set item 485 of piece_list to "not do anything clever."
-set item 486 of piece_list to "She folds the paper. She puts it away. She walks out of"
-set item 487 of piece_list to "the gate that was never his way out, and eight masked"
-set item 488 of piece_list to "people go with her."
-set item 489 of piece_list to "For a long time nobody is in the yard but you, the hens,"
-set item 490 of piece_list to "and the man who raised you."
-set item 491 of piece_list to "Gib comes at first light with a spade and a face the"
-set item 492 of piece_list to "colour of tallow. He does not ask what happened. The"
-set item 493 of piece_list to "whole village heard the hens."
-set item 494 of piece_list to "Where, then?"
-set item 495 of piece_list to "Where does he lie?"
-set item 496 of piece_list to "Under the pear tree he planted"
-set item 497 of piece_list to "By the well, where he sat in the evenings"
-set item 498 of piece_list to "You dig under the pear tree. It has never ripened a pear"
-set item 499 of piece_list to "in nineteen years. Odren said it was spite. You say"
-set item 500 of piece_list to "nothing about the tree. Gib says nothing about the tree."
-set item 501 of piece_list to "It is, between you, a kind of vow."
-set item 502 of piece_list to "You dig by the well, where he sat on the coping with a"
-set item 503 of piece_list to "bowl in his lap and watched the light change. The ground"
-set item 504 of piece_list to "is soft and wet and gives easily, as if it had been"
-set item 505 of piece_list to "expecting him."
-set item 506 of piece_list to "He was a hard old stick. I'd have liked him better if"
-set item 507 of piece_list to "he'd ever said a word to me that wasn't about a horse."
-set item 508 of piece_list to "He said things."
-set item 509 of piece_list to "Did he?"
-set item 510 of piece_list to "Not in words."
-set item 511 of piece_list to "Gib puts the spade down and puts an arm round your"
-set item 512 of piece_list to "shoulders, which is the only thing a person can do at"
-set item 513 of piece_list to "such a time, and he is not good at it, and it is the"
-set item 514 of piece_list to "best thing anyone has done for you."
-set item 515 of piece_list to "Inside, the kitchen is cold. The stove has gone out. It"
-set item 516 of piece_list to "is the first time in your life you have seen it dark."
-set item 517 of piece_list to "You rake the ash to light it, because the house must be"
-set item 518 of piece_list to "warm, and your hand closes on a scrap at the back that"
-set item 519 of piece_list to "the fire did not take: a curl of paper the size of a"
-set item 520 of piece_list to "palm, brown at the edges."
-set item 521 of piece_list to "It is in his small square hand. The first half of every"
-set item 522 of piece_list to "line is gone."
-set item 523 of piece_list to "           ...ever let them tell you it is a seal."
-set item 524 of piece_list to "   It was never a seal. Ask who is paid, and in what coin."
-set item 525 of piece_list to "You are not on the Roll. I made sure of that. It is the only kindness"
-set item 526 of piece_list to " I was ever able to do you, and it was the cruellest, because"
-set item 527 of piece_list to "The paper is warm from the ash. Is it a thing to keep?"
-set item 528 of piece_list to "Keep it"
-set item 529 of piece_list to "Put it back in the fire"
-set item 530 of piece_list to "You fold it twice and put it inside your shirt, over the"
-set item 531 of piece_list to "place where the breath catches."
-set item 532 of piece_list to "You put it back. It takes at once, as if it had been"
-set item 533 of piece_list to "waiting. You will not be able to tell anyone what it"
-set item 534 of piece_list to "said, and you will not be able to stop remembering."
-set item 535 of piece_list to "His old oilskin coat hangs on the peg, heavy with the last rain."
-set item 536 of piece_list to "Take the coat"
-set item 537 of piece_list to "Leave it where he hung it"
-set item 538 of piece_list to "It is too long in the sleeve and smells of onions and"
-set item 539 of piece_list to "tar and pipe-smoke. You turn the cuffs back twice."
-set item 540 of piece_list to "Something stiff is sewn into the lining under the left"
-set item 541 of piece_list to "arm. You do not look. Not yet."
-set item 542 of piece_list to "You leave it where he hung it. The peg looks smaller"
-set item 543 of piece_list to "without a coat on it, and so do you."
-set item 544 of piece_list to "You stand in the lane with the Talon on your back and"
-set item 545 of piece_list to "the loaf in your hands, and the three words on your"
-set item 546 of piece_list to "tongue like a coin you cannot spend: the Loaf, the"
-set item 547 of piece_list to "Tally, the Pin."
-set item 548 of piece_list to "Eleven days. Quarter Day. A paper with someone else's"
-set item 549 of piece_list to "name on it, and a life that was never quite yours."
-set item 550 of piece_list to "There is a harvest festival in Nether Shilling tomorrow."
-set item 551 of piece_list to "Alys will want you there. Gib will want to talk. Pickett"
-set item 552 of piece_list to "has not yet been found in the beans."
-set item 553 of piece_list to "                     END OF THE PROLOGUE"
-set item 554 of piece_list to "               ACT ONE: THE HUNDRED OF PANNAGE"
-set item 555 of piece_list to "                     is not written yet."
-set item 556 of piece_list to "            Thank you for playing the first part."
-set item 557 of piece_list to "                  THE STORY SO FAR IS ENDED."
-set item 558 of piece_list to "    To read it again, wipe the save from the title screen."
-set story_op_list to 0, 10, 10, 0, 1, 1, 1, 1, 1, 1, 2, 6, 4, 1, 1, 1, 1, 1, 2, 5, 1, 3, 1, 1, 1, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 5, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 3, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 6, 2, 6, 4, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, 1, 1, 3, 1, 1, 3, 1, 5, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 2, 4, 1, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 5, 3, 1, 3, 6, 0, 1, 1, 9, 4, 1, 5, 0, 3, 4, 11, 1, 5, 0, 3, 1, 0, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 1, 1, 1, 3, 1, 3, 0, 1, 6, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 3, 5, 1, 1, 1, 1, 1, 1, 3, 1, 0, 1, 2, 4, 0, 1, 1, 1, 1, 1, 0, 3, 1, 3, 1, 0, 1, 1, 1, 1, 1, 13, 1, 1, 1, 0, 9, 4, 0, 5, 1, 1, 3, 11, 0, 1, 3, 0, 3, 1, 1, 2, 5, 1, 1, 3, 5, 4, 1, 1, 3, 1, 3, 1, 2, 4, 1, 1, 3, 4, 1, 1, 3, 0, 1, 1, 0, 1, 1, 6, 1, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 4, 1, 3, 4, 1, 3, 1, 1, 1, 1, 1, 0, 1, 1, 1, 10, 2, 4, 1, 3, 4, 1, 3, 2, 4, 13, 1, 3, 1, 3, 0, 1, 1, 1, 10, 10, 12
-set story_a_list to 10, 68, 71, 1, 0, 0, 2, 1, 2, 0, 90, 1, 1, 1, 2, 1, 0, 2, 104, 0, 0, 10, 1, 2, 0, 10, 2, 10, 2, 2, 1, 2, 1, 2, 0, 0, 10, 2, 10, 3, 3, 1, 0, 2, 1, 2, 1, 2, 0, 10, 2, 10, 1, 2, 1, 2, 0, 10, 0, 2, 0, 0, 0, 8, 162, 5, 5, 6, 3, 1, 3, 0, 0, 3, 0, 1, 3, 1, 0, 3, 188, 16, 1, 3, 3, 0, 90, 1, 3, 90, 0, 8, 63, 3, 63, 6, 6, 7, 4, 1, 4, 0, 217, 17, 0, 4, 113, 4, 1, 4, 1, 4, 113, 4, 0, 8, 63, 4, 63, 9, 9, 0, 0, 1, 9, 0, 8, 2, 63, 9, 0, 0, 8, 2, 63, 0, 2, 63, 0, 63, 7, 7, 5, 0, 0, 0, 1, 0, 0, 0, 63, 0, 63, 1, 0, 7, 161, 2, 1, 2, 161, 0, 2, 0, 2, 1, 2, 0, 2, 0, 2, 305, 1, 0, 2, 184, 0, 1, 2, 0, 2, 1, 2, 184, 2, 10, 0, 327, 11, 1, 0, 2, 0, 2, 0, 10, 199, 0, 199, 0, 3, 0, 2, 0, 2, 0, 2, 1, 2, 2, 0, 0, 18, 3, 0, 2, 0, 224, 0, 3, 2, 222, 0, 211, 2, 0, 385, 0, 1, 2, 238, 0, 19, 1, 2, 238, 0, 238, 2, 401, 12, 1, 2, 248, 12, 1, 2, 248, 10, 0, 0, 4, 0, 0, 12, 0, 257, 4, 0, 6, 5, 0, 2, 5, 2, 5, 5, 2, 5, 2, 5, 2, 0, 1, 2, 0, 5, 0, 0, 0, 1, 0, 2, 2, 0, 0, 5, 1, 5, 0, 0, 2, 0, 4, 495, 14, 0, 301, 14, 0, 301, 4, 1, 4, 1, 0, 1, 0, 0, 0, 523, 527, 15, 0, 318, 15, 0, 318, 535, 13, 3, 0, 325, 0, 325, 8, 0, 0, 0, 553, 557, 330
-set story_b_list to 0, 3, 4, 1, 75, 78, 82, 83, 84, 86, 4, 1, 1, 95, 97, 99, 100, 102, 2, 1, 107, 0, 110, 111, 113, 0, 115, 0, 1, 1, 116, 118, 121, 122, 123, 1, 0, 125, 0, 1, 1, 126, 129, 132, 133, 134, 136, 137, 138, 0, 141, 0, 142, 143, 146, 147, 148, 0, 151, 1, 154, 158, 159, 3, 4, 1, 1, 1, 167, 170, 171, 172, 176, 177, 179, 181, 182, 184, 185, 187, 2, 1, 191, 192, 196, 199, 0, 201, 202, 0, 203, 1, 0, 207, 0, 1, 1, 1, 208, 210, 211, 213, 2, 1, 220, 224, 0, 225, 228, 229, 232, 233, 0, 235, 237, 1, 0, 240, 0, 1, 1, 241, 245, 124, 1, 248, 1, 1, 0, 1, 0, 251, 1, 1, 0, 255, 1, 0, 258, 0, 1, 1, 1, 259, 262, 266, 267, 268, 271, 274, 0, 277, 0, 1, 279, 1, 0, 281, 282, 283, 0, 285, 287, 288, 290, 292, 295, 296, 298, 301, 303, 2, 308, 309, 312, 0, 1, 313, 314, 316, 319, 321, 322, 0, 323, 0, 324, 2, 1, 0, 330, 332, 336, 338, 341, 0, 0, 345, 0, 348, 1, 351, 355, 358, 361, 363, 3, 367, 368, 371, 1, 212, 1, 1, 1, 373, 375, 0, 0, 1, 378, 0, 1, 0, 381, 383, 3, 2, 389, 390, 0, 2, 1, 393, 395, 0, 397, 0, 399, 2, 1, 404, 405, 0, 2, 407, 408, 0, 0, 409, 412, 1, 415, 419, 2, 422, 0, 1, 424, 427, 428, 429, 431, 433, 436, 438, 442, 443, 445, 447, 448, 450, 453, 454, 455, 457, 460, 461, 465, 467, 469, 470, 473, 475, 476, 479, 480, 481, 482, 486, 489, 1, 491, 494, 2, 1, 498, 0, 2, 502, 0, 506, 508, 509, 510, 511, 1, 515, 517, 521, 4, 2, 1, 530, 0, 2, 532, 0, 2, 1, 2, 538, 0, 542, 0, 1, 544, 548, 550, 4, 2, 0
-set story_c_list to 0, 0, 0, 25, 3, 4, 1, 1, 2, 4, 0, 26, 0, 2, 2, 1, 2, 2, 4, 0, 3, 0, 1, 2, 2, 0, 1, 0, 37, 0, 2, 3, 1, 1, 2, 0, 0, 1, 0, 50, 0, 3, 3, 1, 1, 2, 1, 1, 3, 0, 1, 0, 1, 3, 1, 1, 3, 0, 3, 0, 4, 1, 3, 153, 6, 93, 0, 26, 3, 1, 1, 4, 1, 2, 2, 1, 2, 1, 2, 1, 10, 0, 1, 4, 3, 2, 0, 1, 1, 0, 4, 0, 0, 1, 0, 117, 0, 27, 2, 1, 2, 4, 12, 0, 4, 1, 0, 3, 1, 3, 1, 2, 0, 2, 3, 0, 0, 1, 0, 138, 0, 4, 3, 129, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 3, 0, 0, 1, 0, 151, 0, 0, 3, 4, 1, 1, 3, 3, 3, 0, 2, 0, 25, 2, 157, 0, 1, 1, 2, 0, 2, 1, 2, 2, 3, 1, 2, 3, 2, 2, 14, 1, 3, 1, 0, 0, 1, 2, 3, 2, 1, 1, 0, 1, 0, 3, 16, 0, 0, 2, 4, 2, 3, 4, 0, 0, 3, 0, 3, 25, 4, 3, 3, 2, 4, 0, 1, 3, 2, 25, 218, 0, 25, 0, 2, 3, 0, 0, 25, 3, 0, 25, 0, 2, 2, 18, 0, 1, 3, 0, 0, 0, 2, 2, 0, 2, 0, 2, 21, 0, 1, 2, 0, 0, 1, 1, 0, 0, 3, 3, 25, 4, 3, 257, 2, 0, 28, 3, 1, 1, 2, 2, 3, 2, 4, 1, 2, 2, 1, 2, 3, 1, 1, 2, 3, 1, 4, 2, 2, 1, 3, 2, 1, 3, 1, 1, 1, 4, 3, 2, 0, 3, 1, 23, 0, 4, 0, 0, 4, 0, 2, 1, 1, 1, 4, 0, 2, 4, 2, 0, 25, 0, 2, 0, 0, 3, 0, 27, 0, 0, 4, 0, 2, 0, 0, 4, 2, 3, 0, 0, 0
-set story_d_list to 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 135, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 211, 0, 46, 0, 0, 0, 0, 0, 46, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-set choice_label_list to 91, 92, 93, 94, 105, 106, 163, 164, 165, 166, 189, 190, 218, 219, 306, 307, 328, 329, 386, 387, 388, 402, 403, 496, 497, 528, 529, 536, 537
-set choice_target_list to 11, 28, 39, 52, 19, 22, 65, 95, 119, 140, 81, 87, 103, 107, 172, 176, 188, 197, 227, 231, 236, 240, 244, 295, 298, 312, 315, 319, 323
+set item 68 of piece_list to "THE CHRONICLES OF"
+set item 69 of piece_list to "THE WHISPER-LIGHT TALON"
+set item 70 of piece_list to "THE SUNDERED SKY"
+set item 71 of piece_list to "PROLOGUE"
+set item 72 of piece_list to "THREE NIGHTS"
+set item 73 of piece_list to "Nether Shilling, in the Hundred of Pannage."
+set item 74 of piece_list to "Eleven days before Quarter Day."
+set item 75 of piece_list to "Supper at Odren's table is the same every night: barley, the heel of a loaf, and a silence the old man calls digestion."
+set item 76 of piece_list to "He is a long, grey man with a stoop he apologises for by never sitting down properly. He has raised you since before you could talk. In nineteen years he has not once raised his voice."
+set item 77 of piece_list to "Eat. The barley is not improved by being looked at."
+set item 78 of piece_list to "It's grey."
+set item 79 of piece_list to "It is barley. Barley is grey, and honest, and cheap. Of the three you may pick two."
+set item 80 of piece_list to "Under the spoon-scrape and the stove-tick there is another sound: the scratch of a pen on the dresser, where a letter lies half written under an upturned bowl. He has covered it every night this week."
+set item 81 of piece_list to "You have questions. Odren is eating, which means he is listening."
+set item 82 of piece_list to "Ask about the statue in the square"
+set item 83 of piece_list to "Ask how old he is"
+set item 84 of piece_list to "Say the tallymen are early this year"
+set item 85 of piece_list to "Finish your supper and say nothing"
+set item 86 of piece_list to "The statue in the square. The one with my face. Everybody says it."
+set item 87 of piece_list to "Everybody says a great many things in a place with one well."
+set item 88 of piece_list to "Gib says the mason must have known my father."
+set item 89 of piece_list to "Odren's spoon stops halfway to his mouth. It stays there for a count of four. It goes on."
+set item 90 of piece_list to "The mason has been dead longer than this house has stood. Eat your barley."
+set item 91 of piece_list to "He did not look at you when he said it."
+set item 92 of piece_list to "Let it drop"
+set item 93 of piece_list to "Press him"
+set item 94 of piece_list to "You let it drop. His shoulders come down a finger's width. He passes you the salt without being asked, which is how he says thank you."
+set item 95 of piece_list to "Who was it a statue of, then? It has a name on it."
+set item 96 of piece_list to "It has a title on it. Titles are for statues. People have names, and the name you want is not in the Hundred."
+set item 97 of piece_list to "The door to that room closes quietly and from the inside."
+set item 98 of piece_list to "The statue is a statue. Ask me about the barley."
+set item 99 of piece_list to "How old are you, anyway? Hobb at the mill says you were old when he was a boy."
+set item 100 of piece_list to "Older than the barley and younger than the bread. Hobb at the mill says a great deal for a man who waters his flour."
+set item 101 of piece_list to "That's not a number."
+set item 102 of piece_list to "It is the only one you are getting at table."
+set item 103 of piece_list to "He almost smiles. The almost lasts longer than the smile would have."
+set item 104 of piece_list to "Still older than the barley."
+set item 105 of piece_list to "The tallymen were at Hinton Marrick before the pear-blossom was off. They're never early. Hobb says they're early."
+set item 106 of piece_list to "This time the spoon does not stop. It stops being a spoon at all: Odren puts it down very gently, like something that might go off."
+set item 107 of piece_list to "Early."
+set item 108 of piece_list to "A fortnight, Hobb says."
+set item 109 of piece_list to "Did Hobb say whether they were counting heads, or counting houses?"
+set item 110 of piece_list to "...Why?"
+set item 111 of piece_list to "No reason. Eat."
+set item 112 of piece_list to "He does not eat. You notice that he does not eat, and he notices that you notice, and neither of you says a word about it."
+set item 113 of piece_list to "Early or late, the tithe is the tithe. Eat."
+set item 114 of piece_list to "I'll wash up."
+set item 115 of piece_list to "You will not. You will go to bed. The hens do not respect grief, and they will not respect a lie-in either."
+set item 116 of piece_list to "Grief? Who's died?"
+set item 117 of piece_list to "Nobody has died. It is a figure of speech. Bed."
+set item 118 of piece_list to "You climb to the loft. Below you a chair scrapes, a bowl is lifted from a page, and a pen begins to write. It writes for a quarter-hour. It stops. It begins again."
+set item 119 of piece_list to "Somewhere past midnight the stove ticks as it cools, and you fall asleep to the sound of an old man trying to say something and not saying it."
+set item 120 of piece_list to "Morning. Odren's list is on the table in his small square hand. One: eggs. Two: the loaf from the hearth-house. Three: the iron hook to Gib to be re-set. Four: turnips from the cellar. Five, struck out: something you cannot read."
+set item 121 of piece_list to "There is no hurry. There is, you notice, no hurry about anything this morning. He has done the washing-up himself."
+set item 122 of piece_list to "Where first?"
+set item 123 of piece_list to "The hearth-house (the loaf)"
+set item 124 of piece_list to "The forge (the hook)"
+set item 125 of piece_list to "The cellar (the turnips)"
+set item 126 of piece_list to "The square"
+set item 127 of piece_list to "Col! Your loaf's in the second rack, and it is not for eating on the way home. Odren hasn't the teeth for a crust you've pulled at."
+set item 128 of piece_list to "It's never lasted to the gate before."
+set item 129 of piece_list to "Then I count that a good record."
+set item 130 of piece_list to "She is square and floury and fifty, and she keeps the Roll for Nether Shilling in a book bound in oilcloth on the end of the counter. She is writing in it now: a new name, a new birth, a child's mother waiting with her hands wrapped in her apron."
+set item 131 of piece_list to "Enrolled and stamped, my duck. She'll be warm every winter of her life. Off you go."
+set item 132 of piece_list to "The mother thanks her three times. Alys writes the date, blots it, closes the book."
+set item 133 of piece_list to "What's the book, exactly? Everyone gets put in it."
+set item 134 of piece_list to "Everyone gets Entered. It's the hearth's blessing on a child. A name, and the oven stays lit."
+set item 135 of piece_list to "I was Entered here, I suppose."
+set item 136 of piece_list to "Alys's hand is on the oilcloth. It does not leave the oilcloth."
+set item 137 of piece_list to "Surely. Surely you were. Mind the loaf, it's hot."
+set item 138 of piece_list to "She answered a question you hadn't quite asked."
+set item 139 of piece_list to "Ask what she means"
+set item 140 of piece_list to "Take the loaf and thank her"
+set item 141 of piece_list to "Surely? Alys, either I was or I wasn't."
+set item 142 of piece_list to "Odren walked into this hearth-house nineteen years ago with a squalling child under his coat and asked for a pennyworth of milk and nothing else. Nothing. He's not asked me for another thing since."
+set item 143 of piece_list to "Whatever else I've done, and I have done a few things, I've never made that man sorry he asked for so little. Take your loaf."
+set item 144 of piece_list to "It is not an answer. It is a very kind person declining to give one."
+set item 145 of piece_list to "Thank you, Alys."
+set item 146 of piece_list to "Go on with you."
+set item 147 of piece_list to "The loaf is warm and heavy. On the crust, pressed in before the bake, is a small round stamp: nine rays and a dot. You have seen it every day of your life and never once read it."
+set item 148 of piece_list to "You've had your loaf, my duck. Go and be useful."
+set item 149 of piece_list to "There he is! The Honourable Statue of Nether Shilling, come to see how real people work."
+set item 150 of piece_list to "I've brought the hook."
+set item 151 of piece_list to "You've brought a hook that's been bent by a man who thinks tools are for hanging things on. Give it here."
+set item 152 of piece_list to "Gib is twenty-two and built like a door. He is the farrier's son, your cousin by some arrangement of aunts that has never been properly explained, and he has the loudest laugh in the Hundred."
+set item 153 of piece_list to "Gib is working the bellows one-handed. He is slower than he looks."
+set item 154 of piece_list to "Take the bellows for him"
+set item 155 of piece_list to "Lean on the doorpost and talk"
+set item 156 of piece_list to "You work the bellows. The coals swell from orange to white, and Gib, who has never accepted help in his life without making a joke of it, says nothing at all, and that is how you know he is grateful."
+set item 157 of piece_list to "Same time tomorrow, then."
+set item 158 of piece_list to "Your old man came by yesterday. Stood there a full quarter-hour. Asked me to hold the mare's head while he looked at her feet."
+set item 159 of piece_list to "And?"
+set item 160 of piece_list to "He didn't look at her feet. He looked at my hands. Like a man pricing a cabbage. Then he nodded and said \"Good,\" and went off."
+set item 161 of piece_list to "That's Odren."
+set item 162 of piece_list to "That's Odren. I'm not saying it was odd. I'm saying it was odd."
+set item 163 of piece_list to "Hook's done. Tell him it's a decent hook, now. Tell him it's a hook a man could be proud of."
+set item 164 of piece_list to "The hook is straight and black and warm in your hand. For a moment, with the forge-light on it, it looks almost like something else."
+set item 165 of piece_list to "Go on. I've the hook done, and my father's looking."
+set item 166 of piece_list to "The cellar steps are steep and wet, and the turnips are in the third bin from the foot. You count the bins aloud, because that is how you were taught not to be afraid."
+set item 167 of piece_list to "Something in the third bin is not a turnip. It rises with a rustle and a smell, and it has a great many opinions about the hour."
+set item 168 of piece_list to "The grain-rat goes over in a heap of spoiled husks. You bag the turnips with a hand that shakes a little and is not ashamed."
+set item 169 of piece_list to "You wake on the cellar steps with a stiff neck. A bag of turnips sits beside you, and a dead rat is on the top step. Odren has been down. He says nothing at all about it, then or later."
+set item 170 of piece_list to "You back up the steps with the rat's complaints at your heels and shut the cellar door on it. The turnips can wait. They have been waiting longer than you."
+set item 171 of piece_list to "The turnips are already in the sack by the door."
+set item 172 of piece_list to "The square is nine cobbles and a well, and a statue on a plinth in the middle that someone has swept this morning."
+set item 173 of piece_list to "It is a figure in a long coat with a blade held point-down in front, both hands on the pommel. The stone face is worn at the nose and chin where children have touched it for luck. It is, you have been told since you could be told things, your face."
+set item 174 of piece_list to "Well, you do look surprised."
+set item 175 of piece_list to "Carved on the plinth, in the careful capitals of a craftsman paid by the letter: THE TALON HELD. THE TALON HOLDS."
+set item 176 of piece_list to "A girl of six comes up beside you and touches the stone nose and then, looking up at you, touches yours. She runs off giggling."
+set item 177 of piece_list to "You look at the stone for a long time. It looks back as it has always done, with an expression you could swear you have worn yourself."
+set item 178 of piece_list to "The stone face looks back. You decide you will not be doing this again today."
+set item 179 of piece_list to "By the time the turnips are in the pot, the light in the window has gone the colour of old tea."
+set item 180 of piece_list to "You went to the square today."
+set item 181 of piece_list to "How did you know?"
+set item 182 of piece_list to "Because you are holding your chin. You do that when you are trying not to be somebody else."
+set item 183 of piece_list to "He does not eat. For a while he does not do anything. The stove ticks."
+set item 184 of piece_list to "I am going to tell you something tonight."
+set item 185 of piece_list to "He says it the way a man puts down a heavy parcel: carefully, at the first level surface."
+set item 186 of piece_list to "It concerns the Covenant. What do they teach you at the hearth-house? Say it as Alys says it."
+set item 187 of piece_list to "That the Three keep the world sealed. The Crown, the Blade and the Hearth. That every child is Entered, every field is tithed, and the Blade stands ready."
+set item 188 of piece_list to "Sealed."
+set item 189 of piece_list to "It is not quite a laugh. It is the shape a laugh leaves on a face when the laugh has gone out of it."
+set item 190 of piece_list to "Sit. No: sit properly. Child, the word they use is not the word. The word is ... the word is a pipe, and you have been ... you are ..."
+set item 191 of piece_list to "He stops. His mouth is still open on the next word. He closes it."
+set item 192 of piece_list to "There is an oath. It is not a clever one. It is only the kind that holds because a man keeps it."
+set item 193 of piece_list to "He is gripping the edge of the table. It does not look like temper."
+set item 194 of piece_list to "Tell him he doesn't have to"
+set item 195 of piece_list to "Say you're listening, as long as it takes"
+set item 196 of piece_list to "You don't have to. Whatever it is. It can wait."
+set item 197 of piece_list to "Relief goes across his face and is gone so fast you might have imagined it, and behind it comes something that looks very like shame."
+set item 198 of piece_list to "Yes. It can wait. You are a kind child."
+set item 199 of piece_list to "I'm listening. I'll sit here until the stove goes out."
+set item 200 of piece_list to "I know you will. That is the trouble with you: you always would."
+set item 201 of piece_list to "He tries again. The sound he makes is the sound of a man lifting a weight he has dropped nineteen years ago and finding it has become part of the floor."
+set item 202 of piece_list to "Nearer two hundred and fifty, if you wanted to know. I have been counting. It has not helped."
+set item 203 of piece_list to "Two hundred and fifty what?"
+set item 204 of piece_list to "Yes. Quite. Go to bed, child."
+set item 205 of piece_list to "Go up. I will see to the stove."
+set item 206 of piece_list to "In the loft you lie with your face to the rafters. Below, a chair scrapes, and a drawer opens, and a page crackles."
+set item 207 of piece_list to "The loft hatch is a hand's width open. Light comes up in a bar."
+set item 208 of piece_list to "Slip to the hatch and listen"
+set item 209 of piece_list to "Turn over and shut your eyes"
+set item 210 of piece_list to "Odren is reading, aloud, to the stove, which is the only audience he has ever trusted."
+set item 211 of piece_list to "\"My dear child. If you are reading this then I am a coward twice over, once for writing it and once for not being here to say it. They told you the Covenant is a seal. It is not a seal. It was never ...\""
+set item 212 of piece_list to "The page goes into the stove. You hear the paper curl and the small tick of ink taking light."
+set item 213 of piece_list to "Forgive me, Alys. I made you lie for nineteen years, and you did it so well that I let myself believe it was only a kindness."
+set item 214 of piece_list to "Then he says your name. Only your name, once, as one says the name of a thing one is trying to remember by heart. You do not know what to do with that, so you do nothing, and are ashamed of it for a long time after."
+set item 215 of piece_list to "You turn over and shut your eyes. You do not hear the stove take whatever he feeds it. You will wish, later, that you had."
+set item 216 of piece_list to "Sleep comes late, and in the grey before dawn you wake once to a sound you cannot place: a very old man crying with his mouth closed."
+set item 217 of piece_list to "The third day is the most ordinary day of your life. It rains for an hour and stops. The hens complain. Odren is cheerful, which should have frightened you more than anything else in the nineteen years."
+set item 218 of piece_list to "Come out to the yard. I have something for you. I should have given it to you at fourteen, and I was afraid you'd cut yourself."
+set item 219 of piece_list to "It is a long bundle wrapped in oilcloth, tied with a farrier's knot. He does not give it to you. He sets it across your hands as if you were a small altar."
+set item 220 of piece_list to "It is yours. It has always been yours. It was never mine to keep, only to hold until you could."
+set item 221 of piece_list to "The oilcloth falls away. The blade is long and plain, with a grey sheen like the inside of a shell. When your fingers close on the grip it is warm. It is warm the way a hand is warm."
+set item 222 of piece_list to "It's ... humming."
+set item 223 of piece_list to "It does that. Do not draw it in the Hundred. Do not tell Alys I gave it to you; she will cry, and then she will tell me what I did wrong, and she will be right."
+set item 224 of piece_list to "Come. A little practice. I will not hurt you. I will be very disappointing, which is worse."
+set item 225 of piece_list to "Better than I did at your age. Better than I did last Tuesday."
+set item 226 of piece_list to "He leans on the pole and breathes like a bellows with a split in it. You have never seen him lose to anything before, and you cannot tell whether he has lost."
+set item 227 of piece_list to "Again. Weight on the back foot. The blade is not a stick, child; it is a sentence. Say it all the way to the end."
+set item 228 of piece_list to "Tonight I will cook. You may sit there and look unsuspicious."
+set item 229 of piece_list to "The supper is good. It is better than good, and he must have been saving the onions since spring."
+set item 230 of piece_list to "Odren watches you eat as if the watching were a kind of meal."
+set item 231 of piece_list to "Tell him he's the only family you have"
+set item 232 of piece_list to "Say you know there's something he couldn't say"
+set item 233 of piece_list to "Say nothing; eat the onions"
+set item 234 of piece_list to "You know you're all I've got."
+set item 235 of piece_list to "I know it. I've known it every day of the nineteen years. Thank you for saying it aloud. It is a hard thing to say. I have not managed it once."
+set item 236 of piece_list to "Whatever it was last night. The thing you couldn't say. I know there was one. It's all right."
+set item 237 of piece_list to "It is not all right. But I thank you for wanting it to be."
+set item 238 of piece_list to "You eat the onions. He watches. Neither of you says a thing, and it is the loudest meal you have ever eaten."
+set item 239 of piece_list to "Whatever you hear tonight, you are to stay in the loft. Promise me."
+set item 240 of piece_list to "He has not asked you for a promise since you were nine."
+set item 241 of piece_list to "Promise"
+set item 242 of piece_list to "Say you can't promise that"
+set item 243 of piece_list to "I promise."
+set item 244 of piece_list to "Good. You will not keep it. But I thank you for the promise, regardless."
+set item 245 of piece_list to "I can't promise that. Not unless you tell me why."
+set item 246 of piece_list to "No. I thought you wouldn't. That is a thing I did right."
+set item 247 of piece_list to "You do not sleep. At some hour past the middle of the night the hens begin to complain, then stop, all at once, as hens do not."
+set item 248 of piece_list to "The back door opens. It is not a creak. Someone has oiled it. You know who, and you know when, and you lie in the dark with all of it."
+set item 249 of piece_list to "Through the loft's small round window you see the yard in blue light. The mare is saddled and tied at the back gate. The gate is open. The path behind it is white in the moon."
+set item 250 of piece_list to "At the front of the house, nine figures stand in the lane in a line. Eight are masked. One is not, and holds a lantern, and has a paper in her other hand."
+set item 251 of piece_list to "You promised. You stay where you are, for exactly as long as it takes you to hear what happens next."
+set item 252 of piece_list to "You come down anyway. A gloved hand takes your collar at the foot of the stair and does not let go, though you have not yet decided to struggle."
+set item 253 of piece_list to "Quiet, now. Quiet. Nobody will hurt you."
+set item 254 of piece_list to "Mr Wace."
+set item 255 of piece_list to "Odren is standing in the middle of the yard in his good coat. It is the one you have seen him wear to funerals."
+set item 256 of piece_list to "Pyle. I thought it would be the Bursar's boy. I'm glad it's someone who reads what she's carrying."
+set item 257 of piece_list to "Reckoner Dorcas Pyle, of the Order's Quarter Office. I have a paper with your name on it, and I'm sorry for the hour."
+set item 258 of piece_list to "Nine letters in nineteen years. All posted at Shepsey. All read. All filed."
+set item 259 of piece_list to "That was tolerated. Filed. A tenth is something else. A man does not buy a quire and ask the price of a courier for no reason, and a man does not keep a stove burning in a warm week for no reason either. A Bursar has judged that you mean to tell."
+set item 260 of piece_list to "I meant to. I did not. I could not. The oath held, God help me."
+set item 261 of piece_list to "Intent is the whole of the Order's jurisdiction, Mr Wace. I am sorry."
+set item 262 of piece_list to "You see the mare. You see the gate."
+set item 263 of piece_list to "I see the mare. I see the gate. I am bound to say I counted on neither."
+set item 264 of piece_list to "You may count on neither. If I ride, you will have to find the child to ask where I went. If I walk to the front, you will not."
+set item 265 of piece_list to "He says it as if it were arithmetic. In a way it is."
+set item 266 of piece_list to "Odren, ride. Go. Odren--"
+set item 267 of piece_list to "Be quiet, child. Be quiet and be warm. I will be done in a moment."
+set item 268 of piece_list to "He turns his back on the open gate and walks to the front of the yard with his hands held out in front of him, wrists together, like a man waiting to be tied."
+set item 269 of piece_list to "Your hands, Mr Wace. There will be no need."
+set item 270 of piece_list to "She cannot meet his eye. Her mouth is a line. Behind her, one of the masked men moves, not fast, with the unhurried competence of a man who does this every quarter."
+set item 271 of piece_list to "It takes less time than it takes to say. There is no sound but the hens."
+set item 272 of piece_list to "The hand at your collar lets go. You do not remember crossing the yard."
+set item 273 of piece_list to "Odren. Odren, look at me."
+set item 274 of piece_list to "He is on his side in the dirt with his good coat under him. His eyes are open and are looking at something a long way off. When they find you they are very clear."
+set item 275 of piece_list to "Find the three relics. The Loaf. The Tally. The Pin that waits at Shutwell."
+set item 276 of piece_list to "Reforge the seal."
+set item 277 of piece_list to "He says it with the care of a man reading a line he has rehearsed for years. His eyes are saying something else. You will spend a long time trying to read it."
+set item 278 of piece_list to "Then he is not looking at anything."
+set item 279 of piece_list to "Child."
+set item 280 of piece_list to "Don't call me that."
+set item 281 of piece_list to "The Order does not hold children to the sins of their guardians. You were never on my paper. You will be sent for on Quarter Day. Until then, mind the hearth, and do not do anything clever."
+set item 282 of piece_list to "She folds the paper. She puts it away. She walks out of the gate that was never his way out, and eight masked people go with her."
+set item 283 of piece_list to "For a long time nobody is in the yard but you, the hens, and the man who raised you."
+set item 284 of piece_list to "Gib comes at first light with a spade and a face the colour of tallow. He does not ask what happened. The whole village heard the hens."
+set item 285 of piece_list to "Where, then?"
+set item 286 of piece_list to "Where does he lie?"
+set item 287 of piece_list to "Under the pear tree he planted"
+set item 288 of piece_list to "By the well, where he sat in the evenings"
+set item 289 of piece_list to "You dig under the pear tree. It has never ripened a pear in nineteen years. Odren said it was spite. You say nothing about the tree. Gib says nothing about the tree. It is, between you, a kind of vow."
+set item 290 of piece_list to "You dig by the well, where he sat on the coping with a bowl in his lap and watched the light change. The ground is soft and wet and gives easily, as if it had been expecting him."
+set item 291 of piece_list to "He was a hard old stick. I'd have liked him better if he'd ever said a word to me that wasn't about a horse."
+set item 292 of piece_list to "He said things."
+set item 293 of piece_list to "Did he?"
+set item 294 of piece_list to "Not in words."
+set item 295 of piece_list to "Gib puts the spade down and puts an arm round your shoulders, which is the only thing a person can do at such a time, and he is not good at it, and it is the best thing anyone has done for you."
+set item 296 of piece_list to "Inside, the kitchen is cold. The stove has gone out. It is the first time in your life you have seen it dark."
+set item 297 of piece_list to "You rake the ash to light it, because the house must be warm, and your hand closes on a scrap at the back that the fire did not take: a curl of paper the size of a palm, brown at the edges."
+set item 298 of piece_list to "It is in his small square hand. The first half of every line is gone."
+set item 299 of piece_list to "...ever let them tell you it is a seal."
+set item 300 of piece_list to "It was never a seal. Ask who is paid, and in what coin."
+set item 301 of piece_list to "You are not on the Roll. I made sure of that. It is the only kindness"
+set item 302 of piece_list to "I was ever able to do you, and it was the cruellest, because"
+set item 303 of piece_list to "The paper is warm from the ash. Is it a thing to keep?"
+set item 304 of piece_list to "Keep it"
+set item 305 of piece_list to "Put it back in the fire"
+set item 306 of piece_list to "You fold it twice and put it inside your shirt, over the place where the breath catches."
+set item 307 of piece_list to "You put it back. It takes at once, as if it had been waiting. You will not be able to tell anyone what it said, and you will not be able to stop remembering."
+set item 308 of piece_list to "His old oilskin coat hangs on the peg, heavy with the last rain."
+set item 309 of piece_list to "Take the coat"
+set item 310 of piece_list to "Leave it where he hung it"
+set item 311 of piece_list to "It is too long in the sleeve and smells of onions and tar and pipe-smoke. You turn the cuffs back twice. Something stiff is sewn into the lining under the left arm. You do not look. Not yet."
+set item 312 of piece_list to "You leave it where he hung it. The peg looks smaller without a coat on it, and so do you."
+set item 313 of piece_list to "You stand in the lane with the Talon on your back and the loaf in your hands, and the three words on your tongue like a coin you cannot spend: the Loaf, the Tally, the Pin."
+set item 314 of piece_list to "Eleven days. Quarter Day. A paper with someone else's name on it, and a life that was never quite yours."
+set item 315 of piece_list to "There is a harvest festival in Nether Shilling tomorrow. Alys will want you there. Gib will want to talk. Pickett has not yet been found in the beans."
+set item 316 of piece_list to "END OF THE PROLOGUE"
+set item 317 of piece_list to "ACT ONE: THE HUNDRED OF PANNAGE"
+set item 318 of piece_list to "is not written yet."
+set item 319 of piece_list to "Thank you for playing the first part."
+set item 320 of piece_list to "THE STORY SO FAR IS ENDED."
+set item 321 of piece_list to "To read it again, wipe the save from the title screen."
+set story_op_list to 0, 10, 10, 0, 1, 1, 1, 1, 1, 1, 2, 6, 4, 1, 1, 1, 1, 1, 2, 5, 1, 3, 1, 1, 1, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 5, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 3, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 6, 2, 6, 4, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, 1, 1, 3, 1, 1, 3, 1, 5, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 2, 4, 1, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 5, 3, 1, 3, 6, 0, 1, 1, 9, 4, 1, 5, 0, 3, 4, 11, 1, 5, 0, 3, 1, 0, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 1, 1, 3, 1, 3, 0, 1, 6, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 3, 5, 1, 1, 1, 1, 1, 1, 3, 1, 0, 1, 2, 4, 0, 1, 1, 1, 1, 1, 0, 3, 1, 3, 1, 0, 1, 1, 1, 1, 1, 13, 1, 1, 1, 0, 9, 4, 0, 5, 1, 1, 3, 11, 0, 1, 3, 0, 3, 1, 1, 2, 5, 1, 1, 3, 5, 4, 1, 1, 3, 1, 3, 1, 2, 4, 1, 1, 3, 4, 1, 1, 3, 0, 1, 1, 0, 1, 1, 6, 1, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 4, 1, 3, 4, 1, 3, 1, 1, 1, 1, 1, 0, 1, 1, 1, 10, 2, 4, 1, 3, 4, 1, 3, 2, 4, 13, 1, 3, 1, 3, 0, 1, 1, 1, 10, 10, 12
+set story_a_list to 10, 68, 71, 1, 0, 0, 2, 1, 2, 0, 81, 1, 1, 1, 2, 1, 0, 2, 91, 0, 0, 10, 1, 2, 0, 10, 2, 10, 2, 2, 1, 2, 1, 2, 0, 0, 10, 2, 10, 3, 3, 1, 0, 2, 1, 2, 1, 2, 0, 10, 2, 10, 1, 2, 1, 2, 0, 10, 0, 2, 0, 0, 8, 122, 5, 5, 6, 3, 1, 3, 0, 3, 0, 1, 3, 1, 0, 3, 138, 16, 1, 3, 3, 0, 88, 1, 3, 88, 0, 8, 62, 3, 62, 6, 6, 7, 4, 1, 4, 0, 153, 17, 0, 4, 111, 4, 1, 4, 1, 4, 111, 4, 0, 8, 62, 4, 62, 9, 9, 0, 0, 1, 9, 0, 8, 2, 62, 9, 0, 0, 8, 2, 62, 0, 2, 62, 0, 62, 7, 7, 5, 0, 0, 1, 0, 0, 0, 62, 0, 62, 1, 0, 7, 158, 2, 1, 2, 158, 0, 2, 0, 2, 1, 2, 0, 2, 0, 2, 193, 1, 0, 2, 181, 0, 1, 2, 0, 2, 1, 2, 181, 2, 10, 0, 207, 11, 1, 0, 2, 0, 2, 0, 10, 196, 0, 196, 0, 3, 0, 2, 0, 2, 0, 2, 1, 2, 2, 0, 0, 18, 3, 0, 2, 0, 221, 0, 3, 2, 219, 0, 208, 2, 0, 230, 0, 1, 2, 235, 0, 19, 1, 2, 235, 0, 235, 2, 240, 12, 1, 2, 245, 12, 1, 2, 245, 10, 0, 0, 4, 0, 0, 12, 0, 254, 4, 0, 6, 5, 0, 2, 5, 2, 5, 2, 5, 2, 5, 2, 0, 1, 2, 0, 5, 0, 0, 0, 1, 0, 2, 2, 0, 0, 5, 1, 5, 0, 0, 2, 0, 4, 286, 14, 0, 297, 14, 0, 297, 4, 1, 4, 1, 0, 1, 0, 0, 0, 299, 303, 15, 0, 314, 15, 0, 314, 308, 13, 3, 0, 321, 0, 321, 8, 0, 0, 0, 316, 320, 326
+set story_b_list to 0, 3, 4, 1, 75, 76, 77, 78, 79, 80, 4, 1, 1, 86, 87, 88, 89, 90, 2, 1, 94, 0, 95, 96, 97, 0, 98, 0, 1, 1, 99, 100, 101, 102, 103, 1, 0, 104, 0, 1, 1, 105, 106, 107, 108, 109, 110, 111, 112, 0, 113, 0, 114, 115, 116, 117, 118, 0, 119, 1, 120, 121, 3, 4, 1, 1, 1, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 2, 1, 141, 142, 143, 144, 0, 145, 146, 0, 147, 1, 0, 148, 0, 1, 1, 1, 149, 150, 151, 152, 2, 1, 156, 157, 0, 158, 159, 160, 161, 162, 0, 163, 164, 1, 0, 165, 0, 1, 1, 166, 167, 122, 1, 168, 1, 1, 0, 1, 0, 169, 1, 1, 0, 170, 1, 0, 171, 0, 1, 1, 1, 172, 173, 174, 175, 176, 177, 0, 178, 0, 1, 179, 1, 0, 180, 181, 182, 0, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 2, 196, 197, 198, 0, 1, 199, 200, 201, 202, 203, 204, 0, 205, 0, 206, 2, 1, 0, 210, 211, 212, 213, 214, 0, 0, 215, 0, 216, 1, 217, 218, 219, 220, 221, 3, 222, 223, 224, 1, 209, 1, 1, 1, 225, 226, 0, 0, 1, 227, 0, 1, 0, 228, 229, 3, 2, 234, 235, 0, 2, 1, 236, 237, 0, 238, 0, 239, 2, 1, 243, 244, 0, 2, 245, 246, 0, 0, 247, 248, 1, 249, 250, 2, 251, 0, 1, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 1, 284, 285, 2, 1, 289, 0, 2, 290, 0, 291, 292, 293, 294, 295, 1, 296, 297, 298, 4, 2, 1, 306, 0, 2, 307, 0, 2, 1, 2, 311, 0, 312, 0, 1, 313, 314, 315, 4, 2, 0
+set story_c_list to 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 6, 91, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 115, 0, 27, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 148, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 154, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 215, 0, 25, 0, 0, 0, 0, 0, 25, 0, 0, 25, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 254, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+set story_d_list to 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 208, 0, 46, 0, 0, 0, 0, 0, 46, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+set choice_label_list to 82, 83, 84, 85, 92, 93, 123, 124, 125, 126, 139, 140, 154, 155, 194, 195, 208, 209, 231, 232, 233, 241, 242, 287, 288, 304, 305, 309, 310
+set choice_target_list to 11, 28, 39, 52, 19, 22, 64, 93, 117, 138, 79, 85, 101, 105, 169, 173, 185, 194, 224, 228, 233, 237, 241, 291, 294, 308, 311, 315, 319
 set speaker_portrait_list to 23, 21, 40, 41, 42, 43, 44
 set enemy_health_list to 22, 10
 set enemy_attack_list to 3, 4
@@ -1433,22 +1234,81 @@ routine pause_for_a_key:
     Let a number be called key_code
     set key_code to wait_for_a_key()
 
+(------------------------------------------------------------- the layout)
+(The screen adapts to the terminal. The canvas is as wide and as tall as the terminal allows (at least 76 by 24, at most 160 by 50). A taller terminal gets a taller dialogue box with more lines per page; a wider one gets wider lines; a very large one (150 by 46 or more) draws every picture twice as big. WLT_COLUMNS and WLT_ROWS can force a size.)
+routine choose_the_layout:
+    Let numbers be called terminal_columns, terminal_rows and forced_number
+    Let a text be called forced_text
+    set terminal_size_pair to shutil's get_terminal_size((76, 24))
+    set terminal_columns to item 0 of terminal_size_pair
+    set terminal_rows to item 1 of terminal_size_pair
+    set forced_text to os's environ's get("WLT_COLUMNS", "")
+    if (length of forced_text) is above 0:
+        set forced_number to 0
+        for each letter in forced_text:
+            set forced_number to (forced_number * 10) + ((character code of letter) - 48)
+        set terminal_columns to forced_number
+    set forced_text to os's environ's get("WLT_ROWS", "")
+    if (length of forced_text) is above 0:
+        set forced_number to 0
+        for each letter in forced_text:
+            set forced_number to (forced_number * 10) + ((character code of letter) - 48)
+        set terminal_rows to forced_number
+    set canvas_width to terminal_columns - 1
+    if canvas_width is below 76:
+        set canvas_width to 76
+    if canvas_width is above 160:
+        set canvas_width to 160
+    set canvas_height to terminal_rows - 1
+    if canvas_height is below 24:
+        set canvas_height to 24
+    if canvas_height is above 50:
+        set canvas_height to 50
+    set screen_margin to floor of ((terminal_columns - 1 - canvas_width) / 2)
+    if screen_margin is below 0:
+        set screen_margin to 0
+    set view_scale to 1
+    if canvas_width is at least 150 and canvas_height is at least 46:
+        set view_scale to 2
+    if view_scale is 2:
+        set box_rows to 14
+    else:
+        set box_rows to 8 + (2 * floor of ((canvas_height - 24) / 8))
+        if box_rows is above 12:
+            set box_rows to 12
+    set scene_rows to canvas_height - box_rows
+    set text_left to 4 + (12 * view_scale)
+    set text_width to canvas_width - text_left - 4
+    if text_width is above 80:
+        set text_width to 80
+    set text_lines to box_rows - 4
+    if text_lines is above 6:
+        set text_lines to 6
+
+(A column given for the 76-wide layout, moved to the same place on this canvas.)
+define across with column_in_76:
+    give back floor of ((column_in_76 * canvas_width) / 76)
+
+(Where a picture goes to stand on the right-hand side of the stage.)
+define right_side_column with sprite_number:
+    give back canvas_width - 6 - ((item sprite_number of sprite_width_list) * view_scale)
+
 (------------------------------------------------------------- the canvas)
 define plot_cell with column and row and glyph_number and colour_number:
-    if column is at least 0 and column is below 76 and row is at least 0 and row is below 24:
-        set item ((row * 76) + column) of canvas_glyph to glyph_number
-        set item ((row * 76) + column) of canvas_colour to colour_number
+    if column is at least 0 and column is below canvas_width and row is at least 0 and row is below canvas_height:
+        set item ((row * canvas_width) + column) of canvas_glyph to glyph_number
+        set item ((row * canvas_width) + column) of canvas_colour to colour_number
     give back 0
 
 routine clear_the_canvas:
     Let a number be called cell_number
-    for cell_number from 0 to 1823:
+    for cell_number from 0 to (canvas_width * canvas_height) - 1:
         set item cell_number of canvas_glyph to 0
         set item cell_number of canvas_colour to 0
 
-(Draw a picture from art_row_list. Glyph 0 is the space, glyphs 1 to 94 are the ASCII characters from ! to ~, and the rest are the block and box characters. Spaces between a row's first and last mark are drawn as solid blanks, so a figure hides whatever stands behind it; spaces outside are see-through.)
+(Draw a picture from art_row_list, view_scale times as big. Glyph 0 is the space, glyphs 1 to 94 are the ASCII characters from ! to ~, and the rest are the block and box characters. Spaces between a row's first and last mark are drawn as solid blanks, so a figure hides whatever stands behind it; spaces outside are see-through.)
 define stamp with sprite_number and left_column and top_row:
-    Let numbers be called row_number, column_number, glyph_number, code_number, glyph_scan, colour_number, last_row, first_seen and last_seen
+    Let numbers be called row_number, column_number, glyph_number, code_number, glyph_scan, colour_number, last_row, first_seen, last_seen, step_across and step_down
     set last_row to (item sprite_number of sprite_height_list) - 1
     for row_number from 0 to last_row:
         set first_seen to -1
@@ -1470,30 +1330,32 @@ define stamp with sprite_number and left_column and top_row:
                 for glyph_scan from extra_glyph_first to extra_glyph_last:
                     if letter is item glyph_scan of glyph_list:
                         set glyph_number to glyph_scan
+            set colour_number to 0
             if glyph_number is above 0:
                 set colour_number to item glyph_number of glyph_override_list
                 if colour_number is 0:
                     set colour_number to item sprite_number of sprite_colour_list
-                call plot_cell with left_column + column_number and top_row + row_number and glyph_number and colour_number
-            else if column_number is at least first_seen and column_number is at most last_seen:
-                call plot_cell with left_column + column_number and top_row + row_number and 0 and 0
+            if glyph_number is above 0 or (column_number is at least first_seen and column_number is at most last_seen):
+                for step_down from 0 to view_scale - 1:
+                    for step_across from 0 to view_scale - 1:
+                        call plot_cell with left_column + (column_number * view_scale) + step_across and top_row + (row_number * view_scale) + step_down and glyph_number and colour_number
             add 1 to column_number
     give back 0
 
-(Stand a picture on the ground line: its feet land on row 14 of the canvas.)
+(Stand a picture on the ground line.)
 define stand with sprite_number and left_column:
-    call stamp with sprite_number and left_column and 15 - (item sprite_number of sprite_height_list)
+    call stamp with sprite_number and left_column and (scene_rows - 1) - ((item sprite_number of sprite_height_list) * view_scale)
     give back 0
 
-(Put a picture in the background, standing on row 11.)
+(Put a picture in the background, standing a little way back.)
 define stand_far_away with sprite_number and left_column:
-    call stamp with sprite_number and left_column and 12 - (item sprite_number of sprite_height_list)
+    call stamp with sprite_number and left_column and (scene_rows - 4) - ((item sprite_number of sprite_height_list) * view_scale)
     give back 0
 
-(Write a line of text from piece_list at the text cursor, in the current text colour. A dollar sign stands for the hero's name.)
-define put_piece with piece_number:
+(Write a piece of text at the text cursor, in the current text colour. A dollar sign stands for the hero's name.)
+define put_text with line_text:
     Let numbers be called glyph_number, code_number, glyph_scan and name_index
-    for each letter in item piece_number of piece_list:
+    for each letter in line_text:
         if letter is "$":
             for name_index from 0 to hero_name_length - 1:
                 call plot_cell with text_column and text_row and (item name_index of hero_name_list) - 32 and text_colour
@@ -1509,6 +1371,10 @@ define put_piece with piece_number:
                         set glyph_number to glyph_scan
             call plot_cell with text_column and text_row and glyph_number and text_colour
             add 1 to text_column
+    give back 0
+
+define put_piece with piece_number:
+    call put_text with item piece_number of piece_list
     give back 0
 
 define put_digit with digit_value:
@@ -1560,14 +1426,16 @@ define draw_bar with left_column and bar_row and filled_value and full_value and
             call plot_cell with left_column + cell_number and bar_row and glyph_light_shade and 1
     give back 0
 
-(Print the canvas. With colour on, a colour code is written only when the colour changes.)
+(Print the canvas, centred if the terminal is wider than the canvas. With colour on, a colour code is written only when the colour changes.)
 routine show_the_canvas:
-    Let numbers be called row_number, column_number, cell_number, colour_number and current_colour
+    Let numbers be called row_number, column_number, cell_number, colour_number, current_colour and margin_step
     set current_colour to 0
     print ""
-    for row_number from 0 to 23:
-        for column_number from 0 to 75:
-            set cell_number to (row_number * 76) + column_number
+    for row_number from 0 to canvas_height - 1:
+        for margin_step from 1 to screen_margin:
+            write " "
+        for column_number from 0 to canvas_width - 1:
+            set cell_number to (row_number * canvas_width) + column_number
             if colour_is_on:
                 set colour_number to item cell_number of canvas_colour
                 if colour_number is not current_colour:
@@ -1583,55 +1451,87 @@ routine show_the_canvas:
         print "[0m"
 
 (------------------------------------------------------------- the dialogue box)
+(The box fills the bottom box_rows rows of the canvas. Its top row is scene_rows.)
 routine clear_the_box:
     Let a number be called cell_number
-    for cell_number from 1216 to 1823:
+    for cell_number from scene_rows * canvas_width to (canvas_width * canvas_height) - 1:
         set item cell_number of canvas_glyph to 0
         set item cell_number of canvas_colour to 0
 
 routine draw_the_box_frame:
     Let a number be called position_number
     run clear_the_box
-    call plot_cell with 0 and 16 and glyph_box_top_left and 5
-    call plot_cell with 75 and 16 and glyph_box_top_right and 5
-    call plot_cell with 0 and 23 and glyph_box_bottom_left and 5
-    call plot_cell with 75 and 23 and glyph_box_bottom_right and 5
-    for position_number from 1 to 74:
-        call plot_cell with position_number and 16 and glyph_box_across and 5
-        call plot_cell with position_number and 23 and glyph_box_across and 5
-    for position_number from 17 to 22:
+    call plot_cell with 0 and scene_rows and glyph_box_top_left and 5
+    call plot_cell with canvas_width - 1 and scene_rows and glyph_box_top_right and 5
+    call plot_cell with 0 and canvas_height - 1 and glyph_box_bottom_left and 5
+    call plot_cell with canvas_width - 1 and canvas_height - 1 and glyph_box_bottom_right and 5
+    for position_number from 1 to canvas_width - 2:
+        call plot_cell with position_number and scene_rows and glyph_box_across and 5
+        call plot_cell with position_number and canvas_height - 1 and glyph_box_across and 5
+    for position_number from scene_rows + 1 to canvas_height - 2:
         call plot_cell with 0 and position_number and glyph_box_down and 5
-        call plot_cell with 75 and position_number and glyph_box_down and 5
+        call plot_cell with canvas_width - 1 and position_number and glyph_box_down and 5
 
-(One page of dialogue: the speaker's name on the frame, their portrait, up to four lines of text, a down arrow. Any key turns the page; q quits.)
-define speak with speaker_number and first_piece and line_count:
-    Let numbers be called line_number and key_code
-    run draw_the_box_frame
-    call text_at with 3 and 16 and 9
-    call put_piece with speaker_name_piece_first + speaker_number
-    call stamp with item speaker_number of speaker_portrait_list and 3 and 18
-    call text_at with 16 and 18 and 5
-    for line_number from 0 to line_count - 1:
-        call text_at with 16 and 18 + line_number and 5
-        call put_piece with first_piece + line_number
-    call plot_cell with 72 and 22 and glyph_down_triangle and 9
-    run show_the_canvas
-    set key_code to wait_for_a_key()
-    if key_code is 113:
-        set the_game_is_over to yes
+(Break one piece of text into lines that fit text_width. The lines go in wrapped_lines; gives back how many. A dollar sign counts as the hero's whole name.)
+define wrap_the_text with piece_number:
+    Let a text be called line_text
+    Let numbers be called word_length, line_length and scan_number
+    clear wrapped_lines
+    set line_text to ""
+    set line_length to 0
+    set word_list to split (item piece_number of piece_list) by " "
+    for each word_item in word_list:
+        set word_length to length of word_item
+        for each letter in word_item:
+            if letter is "$":
+                set word_length to (word_length + hero_name_length) - 1
+        if line_length is 0:
+            set line_text to word_item
+            set line_length to word_length
+        else if (line_length + 1 + word_length) is at most text_width:
+            set line_text to line_text + " " + word_item
+            set line_length to line_length + 1 + word_length
+        else:
+            append line_text to wrapped_lines
+            set line_text to word_item
+            set line_length to word_length
+    if line_length is above 0:
+        append line_text to wrapped_lines
+    give back length of wrapped_lines
+
+(One speech: the speaker's name on the frame, their portrait, as many lines as fit, a down arrow. A long speech takes several pages. Any key turns the page; q quits.)
+define speak with speaker_number and piece_number:
+    Let numbers be called line_number, key_code, line_total and page_start
+    set line_total to wrap_the_text(piece_number)
+    set page_start to 0
+    while page_start is below line_total and not the_game_is_over:
+        run draw_the_box_frame
+        call text_at with 3 and scene_rows and 9
+        call put_piece with speaker_name_piece_first + speaker_number
+        call stamp with item speaker_number of speaker_portrait_list and 3 and scene_rows + 2
+        for line_number from 0 to text_lines - 1:
+            if page_start + line_number is below line_total:
+                call text_at with text_left and scene_rows + 2 + line_number and 5
+                call put_text with item (page_start + line_number) of wrapped_lines
+        call plot_cell with canvas_width - 4 and canvas_height - 2 and glyph_down_triangle and 9
+        run show_the_canvas
+        set key_code to wait_for_a_key()
+        if key_code is 113:
+            set the_game_is_over to yes
+        set page_start to page_start + text_lines
     give back 0
 
 routine clear_the_canvas_top:
     Let a number be called cell_number
-    for cell_number from 0 to 1215:
+    for cell_number from 0 to (scene_rows * canvas_width) - 1:
         set item cell_number of canvas_glyph to 0
         set item cell_number of canvas_colour to 0
 
-(Sprinkle a glyph around a band of rows.)
+(Sprinkle a glyph around a band of rows. how_many is for a canvas 76 wide.)
 define scatter with glyph_number and colour_number and how_many and first_row and last_row:
     Let numbers be called count_number, column_number and row_number
-    for count_number from 1 to how_many:
-        set column_number to next_scenery_number() mod 76
+    for count_number from 1 to floor of ((how_many * canvas_width) / 76):
+        set column_number to next_scenery_number() mod canvas_width
         set row_number to first_row + (next_scenery_number() mod ((last_row - first_row) + 1))
         call plot_cell with column_number and row_number and glyph_number and colour_number
     give back 0
@@ -1639,100 +1539,106 @@ define scatter with glyph_number and colour_number and how_many and first_row an
 define fill_rows with first_row and last_row and glyph_number and colour_number:
     Let numbers be called row_number and column_number
     for row_number from first_row to last_row:
-        for column_number from 0 to 75:
+        for column_number from 0 to canvas_width - 1:
             call plot_cell with column_number and row_number and glyph_number and colour_number
     give back 0
 
 (------------------------------------------------------------- scenes)
-(Scene numbers come from the story builder: scene_fen, scene_kitchen, scene_yard_day and so on.)
+(Scene numbers come from the story builder: scene_fen, scene_kitchen, scene_yard_day and so on. Rows are worked out from scene_rows, so a taller screen gets more sky and a deeper room.)
 define paint_scene with scene_number:
-    Let a number be called column_number
+    Let numbers be called horizon, sky_last, ground_top, ground_last, bottom_row and wall_top
     set scenery_seed to 1000 + scene_number
     run clear_the_canvas_top
+    set horizon to scene_rows - 6
+    set sky_last to horizon - 2
+    set ground_top to horizon + 1
+    set ground_last to scene_rows - 2
+    set bottom_row to scene_rows - 1
+    set wall_top to 1 + floor of ((scene_rows - 16) / 3)
     if scene_number is scene_fen:
-        call scatter with glyph_period and 1 and 30 and 0 and 8
-        call scatter with glyph_star and 9 and 4 and 0 and 6
-        call fill_rows with 10 and 10 and glyph_tilde and 7
-        call fill_rows with 11 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_tree and 34
-        call stand_far_away with sprite_reeds and 20
-        call stand_far_away with sprite_reeds and 60
+        call scatter with glyph_period and 1 and 30 and 0 and sky_last
+        call scatter with glyph_star and 9 and 4 and 0 and sky_last - 2
+        call fill_rows with horizon and horizon and glyph_tilde and 7
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_tree and across(34)
+        call stand_far_away with sprite_reeds and across(20)
+        call stand_far_away with sprite_reeds and across(60)
     else if scene_number is scene_kitchen:
-        call fill_rows with 0 and 14 and glyph_light_shade and 3
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call fill_rows with 9 and 9 and glyph_equals and 3
-        call scatter with glyph_apostrophe and 9 and 14 and 0 and 8
-        call stamp with sprite_window and 52 and 1
-        call stand_far_away with sprite_stove and 26
-        call stand_far_away with sprite_table and 52
+        call fill_rows with 0 and ground_last and glyph_light_shade and 3
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call fill_rows with scene_rows - 7 and scene_rows - 7 and glyph_equals and 3
+        call scatter with glyph_apostrophe and 9 and 14 and 0 and ground_last - 1
+        call stamp with sprite_window and across(52) and wall_top
+        call stand_far_away with sprite_stove and across(26)
+        call stand_far_away with sprite_table and across(52)
     else if scene_number is scene_yard_day:
-        call scatter with glyph_period and 1 and 16 and 0 and 6
-        call fill_rows with 10 and 10 and glyph_tilde and 7
-        call fill_rows with 11 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_cottage and 30
-        call stand_far_away with sprite_well and 62
-        call stamp with sprite_gull and 14 and 2
-        call stamp with sprite_gull and 40 and 4
+        call scatter with glyph_period and 1 and 16 and 0 and sky_last - 2
+        call fill_rows with horizon and horizon and glyph_tilde and 7
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_cottage and across(30)
+        call stand_far_away with sprite_well and across(62)
+        call stamp with sprite_gull and across(14) and 2
+        call stamp with sprite_gull and across(40) and 4
     else if scene_number is scene_yard_dusk:
-        call fill_rows with 0 and 9 and glyph_light_shade and 4
-        call fill_rows with 7 and 8 and glyph_light_shade and 8
-        call scatter with glyph_period and 5 and 14 and 0 and 5
-        call fill_rows with 10 and 10 and glyph_tilde and 8
-        call fill_rows with 11 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_cottage and 30
-        call stand_far_away with sprite_well and 62
+        call fill_rows with 0 and horizon - 1 and glyph_light_shade and 4
+        call fill_rows with horizon - 3 and horizon - 2 and glyph_light_shade and 8
+        call scatter with glyph_period and 5 and 14 and 0 and sky_last - 3
+        call fill_rows with horizon and horizon and glyph_tilde and 8
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_cottage and across(30)
+        call stand_far_away with sprite_well and across(62)
     else if scene_number is scene_yard_night:
-        call scatter with glyph_period and 1 and 36 and 0 and 8
-        call scatter with glyph_star and 9 and 7 and 0 and 6
-        call stamp with sprite_moon and 60 and 1
-        call fill_rows with 10 and 10 and glyph_tilde and 4
-        call fill_rows with 11 and 14 and glyph_light_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call stand_far_away with sprite_cottage and 30
-        call stand_far_away with sprite_well and 62
-        call stand_far_away with sprite_lantern and 14
+        call scatter with glyph_period and 1 and 36 and 0 and sky_last
+        call scatter with glyph_star and 9 and 7 and 0 and sky_last - 2
+        call stamp with sprite_moon and across(60) and 1
+        call fill_rows with horizon and horizon and glyph_tilde and 4
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call stand_far_away with sprite_cottage and across(30)
+        call stand_far_away with sprite_well and across(62)
+        call stand_far_away with sprite_lantern and across(14)
     else if scene_number is scene_square:
-        call scatter with glyph_period and 1 and 14 and 0 and 6
-        call fill_rows with 9 and 9 and glyph_tilde and 7
-        call fill_rows with 10 and 14 and glyph_medium_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call stand_far_away with sprite_cottage and 2
-        call stand_far_away with sprite_cottage and 56
-        call stand with sprite_statue and 30
+        call scatter with glyph_period and 1 and 14 and 0 and sky_last - 2
+        call fill_rows with horizon - 1 and horizon - 1 and glyph_tilde and 7
+        call fill_rows with horizon and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call stand_far_away with sprite_cottage and across(2)
+        call stand_far_away with sprite_cottage and across(56)
+        call stand with sprite_statue and across(30)
     else if scene_number is scene_hearth_house:
-        call fill_rows with 0 and 14 and glyph_light_shade and 3
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call scatter with glyph_apostrophe and 9 and 18 and 0 and 10
-        call stand_far_away with sprite_oven and 30
-        call stand_far_away with sprite_shelf and 4
-        call stand_far_away with sprite_shelf and 60
+        call fill_rows with 0 and ground_last and glyph_light_shade and 3
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call scatter with glyph_apostrophe and 9 and 18 and 0 and ground_last - 2
+        call stand_far_away with sprite_oven and across(30)
+        call stand_far_away with sprite_shelf and across(4)
+        call stand_far_away with sprite_shelf and across(60)
     else if scene_number is scene_forge:
-        call fill_rows with 0 and 14 and glyph_medium_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call scatter with glyph_apostrophe and 6 and 10 and 4 and 12
-        call stand_far_away with sprite_anvil and 34
-        call stand_far_away with sprite_shelf and 62
+        call fill_rows with 0 and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call scatter with glyph_apostrophe and 6 and 10 and 4 and ground_last - 2
+        call stand_far_away with sprite_anvil and across(34)
+        call stand_far_away with sprite_shelf and across(62)
     else if scene_number is scene_lane:
-        call scatter with glyph_period and 1 and 20 and 0 and 6
-        call fill_rows with 9 and 9 and glyph_tilde and 7
-        call fill_rows with 10 and 14 and glyph_light_shade and 2
-        call fill_rows with 15 and 15 and glyph_dark_shade and 3
-        call stand_far_away with sprite_tree and 8
-        call stand_far_away with sprite_tree_small and 28
-        call stand_far_away with sprite_tree and 58
+        call scatter with glyph_period and 1 and 20 and 0 and sky_last - 2
+        call fill_rows with horizon - 1 and horizon - 1 and glyph_tilde and 7
+        call fill_rows with horizon and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_tree and across(8)
+        call stand_far_away with sprite_tree_small and across(28)
+        call stand_far_away with sprite_tree and across(58)
     else if scene_number is scene_cellar:
-        call fill_rows with 0 and 14 and glyph_medium_shade and 1
-        call fill_rows with 15 and 15 and glyph_dark_shade and 1
-        call scatter with glyph_period and 3 and 30 and 0 and 14
-        call stand_far_away with sprite_barrel and 4
-        call stand_far_away with sprite_barrel and 24
-        call stand_far_away with sprite_shelf and 64
+        call fill_rows with 0 and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call scatter with glyph_period and 3 and 30 and 0 and ground_last - 1
+        call stand_far_away with sprite_barrel and across(4)
+        call stand_far_away with sprite_barrel and across(24)
+        call stand_far_away with sprite_shelf and across(64)
     else:
-        call scatter with glyph_period and 1 and 12 and 0 and 14
-        call scatter with glyph_star and 9 and 2 and 0 and 12
+        call scatter with glyph_period and 1 and 12 and 0 and ground_last - 1
+        call scatter with glyph_star and 9 and 2 and 0 and ground_last - 3
     give back 0
 
 routine redraw_stage:
@@ -1740,7 +1646,7 @@ routine redraw_stage:
     if stage_left is above 0:
         call stand with stage_left - 1 and 6
     if stage_right is above 0:
-        call stand with stage_right - 1 and stage_column
+        call stand with stage_right - 1 and right_side_column(stage_right - 1)
 
 (------------------------------------------------------------- the hero's numbers)
 define attack_strength:
@@ -1931,7 +1837,7 @@ routine begin_a_new_game:
 (------------------------------------------------------------- battle)
 routine show_the_battle:
     run show_the_battle_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     if log_action_kind is 0:
         call put_piece with piece_star
         call put_piece with enemy_name_piece_first + battle_enemy_number
@@ -1958,7 +1864,7 @@ routine show_the_battle:
         call put_piece with piece_run_failed
     else if log_action_kind is 8:
         call put_piece with piece_invalid
-    call text_at with 3 and 19 and 6
+    call text_at with 3 and scene_rows + 3 and 6
     if log_enemy_kind is 1:
         call put_piece with piece_star
         call put_piece with enemy_name_piece_first + battle_enemy_number
@@ -1969,7 +1875,7 @@ routine show_the_battle:
         call put_piece with piece_star
         call put_piece with enemy_name_piece_first + battle_enemy_number
         call put_piece with piece_is_beaten
-    call text_at with 3 and 21 and 9
+    call text_at with 3 and scene_rows + 5 and 9
     call put_piece with piece_battle_menu
     call put_number with cordial_count
     run show_the_canvas
@@ -1977,7 +1883,7 @@ routine show_the_battle:
 routine show_the_battle_picture:
     call paint_scene with scene_fen
     call stand with sprite_hero and 6
-    call stand with item battle_enemy_number of enemy_sprite_list and 44
+    call stand with item battle_enemy_number of enemy_sprite_list and right_side_column(item battle_enemy_number of enemy_sprite_list)
     call text_at with 2 and 1 and 5
     call put_piece with piece_hero_name
     call put_piece with piece_level_label
@@ -1992,11 +1898,11 @@ routine show_the_battle_picture:
     call text_at with 2 and 3 and 5
     call put_piece with piece_breath_label
     call draw_bar with 5 and 3 and hero_breath and hero_breath_maximum and 7
-    call text_at with 50 and 1 and 5
+    call text_at with canvas_width - 26 and 1 and 5
     call put_piece with enemy_name_piece_first + battle_enemy_number
-    call text_at with 50 and 2 and 5
+    call text_at with canvas_width - 26 and 2 and 5
     call put_piece with piece_hp_label
-    call draw_bar with 53 and 2 and battle_enemy_health and item battle_enemy_number of enemy_health_list and 6
+    call draw_bar with canvas_width - 23 and 2 and battle_enemy_health and item battle_enemy_number of enemy_health_list and 6
     run draw_the_box_frame
 
 (Fight one enemy. Gives back 1 if you win, 2 if you fall, 0 if you get away. The fight is saved before every round, including its random numbers, so quitting does not change what the next blow does.)
@@ -2086,18 +1992,18 @@ define fight_with with enemy_number:
 routine show_the_reward_page:
     Let a number be called key_code
     run draw_the_box_frame
-    call text_at with 3 and 18 and 9
+    call text_at with 3 and scene_rows + 2 and 9
     call put_piece with piece_you_earn
     call put_number with reward_experience
     call put_piece with piece_experience_label
     call put_number with reward_gold
     call put_piece with piece_coin_label
     if levelled_up_to is above 0:
-        call text_at with 3 and 19 and 9
+        call text_at with 3 and scene_rows + 3 and 9
         call put_piece with piece_level_up
         call put_number with levelled_up_to
         call put_piece with piece_period
-    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    call plot_cell with canvas_width - 4 and canvas_height - 2 and glyph_down_triangle and 9
     run show_the_canvas
     set key_code to wait_for_a_key()
 
@@ -2146,11 +2052,11 @@ routine show_the_sheet:
     call put_piece with piece_hours_label
     call put_number with (floor of (seconds_played / 60)) mod 60
     call put_piece with piece_minutes_label
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_single_save_note_1
-    call text_at with 3 and 19 and 5
+    call text_at with 3 and scene_rows + 3 and 5
     call put_piece with piece_single_save_note_2
-    call text_at with 3 and 21 and 1
+    call text_at with 3 and scene_rows + 5 and 1
     call put_piece with piece_key_prompt
     run show_the_canvas
     set key_code to wait_for_a_key()
@@ -2162,15 +2068,15 @@ define ask_choice with prompt_piece and option_count and first_choice:
     set picked to 0 - 1
     while picked is below 0 and not the_game_is_over:
         run draw_the_box_frame
-        call text_at with 3 and 17 and 9
+        call text_at with 3 and scene_rows + 1 and 9
         call put_piece with prompt_piece
         for option_number from 0 to option_count - 1:
-            call text_at with 3 and 18 + option_number and 5
+            call text_at with 3 and scene_rows + 2 + option_number and 5
             call put_piece with piece_open_bracket
             call put_number with option_number + 1
             call put_piece with piece_close_bracket
             call put_piece with item (first_choice + option_number) of choice_label_list
-        call text_at with 3 and 22 and 1
+        call text_at with 3 and canvas_height - 2 and 1
         call put_piece with piece_choice_hint
         run show_the_canvas
         set key_code to wait_for_a_key()
@@ -2184,14 +2090,15 @@ define ask_choice with prompt_piece and option_count and first_choice:
 
 (A full-screen card of centred lines from the piece list: the title, a chapter heading, the ending.)
 define show_a_card with first_piece_number and line_count:
-    Let numbers be called line_number and key_code
+    Let numbers be called line_number, key_code and start_row
     run clear_the_canvas
+    set start_row to floor of ((canvas_height - (line_count * 2)) / 2)
     for line_number from 0 to line_count - 1:
-        call text_at with 6 and 5 + (line_number * 2) and 5
+        call text_at with floor of ((canvas_width - (length of (item (first_piece_number + line_number) of piece_list))) / 2) and start_row + (line_number * 2) and 5
         if line_number is 0:
             set text_colour to 9
         call put_piece with first_piece_number + line_number
-    call plot_cell with 72 and 22 and glyph_down_triangle and 9
+    call plot_cell with canvas_width - 4 and canvas_height - 2 and glyph_down_triangle and 9
     run show_the_canvas
     set key_code to wait_for_a_key()
     if key_code is 113:
@@ -2214,10 +2121,10 @@ routine play_the_story:
             set stage_scene to operand_a
             set stage_left to operand_b
             set stage_right to operand_c
-            set stage_column to operand_d
+            set stage_column to 0
             run redraw_stage
         else if operation is op_say:
-            call speak with operand_a and operand_b and operand_c
+            call speak with operand_a and operand_b
         else if operation is op_ask:
             set picked to ask_choice(operand_a, operand_b, operand_c)
             if picked is at least 0:
@@ -2277,14 +2184,51 @@ routine play_the_story:
             run save_the_game
 
 (------------------------------------------------------------- the title, and starting or continuing)
+(Write a piece centred on a row.)
+define centre_text with piece_number and row_number and colour_number:
+    call text_at with floor of ((canvas_width - (length of (item piece_number of piece_list))) / 2) and row_number and colour_number
+    call put_piece with piece_number
+    give back 0
+
+(The title: stars, the lettering, the Scar splitting the sky with its drips, the Talon's statue on a hill.)
 routine show_the_title_picture:
+    Let numbers be called title_row, scar_row, column_number, drip_length, drip_step, wobble, whisper_column and talon_column
     run clear_the_canvas
-    call paint_scene with scene_dark
-    call stand with sprite_statue and 30
-    call text_at with 6 and 1 and 9
-    call put_piece with piece_title_1
-    call text_at with 16 and 3 and 5
-    call put_piece with piece_title_2
+    set scenery_seed to 777
+    call scatter with glyph_period and 1 and 46 and 0 and scene_rows - 3
+    call scatter with glyph_star and 9 and 6 and 0 and scene_rows - 6
+    set title_row to 1 + floor of ((scene_rows - 16) / 4)
+    call centre_text with piece_title_1 and title_row and 1
+    set title_row to title_row + 2
+    set whisper_column to floor of ((canvas_width - ((item sprite_title_whisper of sprite_width_list) * view_scale)) / 2)
+    set talon_column to floor of ((canvas_width - ((item sprite_title_talon of sprite_width_list) * view_scale)) / 2)
+    call stamp with sprite_title_whisper and whisper_column and title_row
+    set title_row to title_row + (2 * view_scale) + 1
+    call stamp with sprite_title_talon and talon_column and title_row
+    set title_row to title_row + (2 * view_scale) + 1
+    call centre_text with piece_title_2 and title_row and 9
+    set scar_row to title_row + 2
+    for column_number from 0 to canvas_width - 1:
+        set wobble to next_scenery_number() mod 6
+        if wobble is 0 or wobble is 1:
+            call plot_cell with column_number and scar_row and glyph_slash and 9
+            call plot_cell with column_number and scar_row + 1 and glyph_underscore and 9
+        else if wobble is 2 or wobble is 3:
+            call plot_cell with column_number and scar_row + 1 and glyph_backslash and 9
+            call plot_cell with column_number and scar_row and glyph_underscore and 9
+        else:
+            call plot_cell with column_number and scar_row and glyph_underscore and 9
+    for column_number from 2 to canvas_width - 3:
+        if (next_scenery_number() mod 7) is 0:
+            set drip_length to 2 + (next_scenery_number() mod 3)
+            for drip_step from 1 to drip_length:
+                call plot_cell with column_number and scar_row + 1 + drip_step and glyph_colon and 7
+    call fill_rows with scene_rows - 3 and scene_rows - 2 and glyph_medium_shade and 1
+    call fill_rows with scene_rows - 1 and scene_rows - 1 and glyph_dark_shade and 1
+    if scene_rows is at least 26:
+        call stand with sprite_statue and floor of ((canvas_width - ((item sprite_statue of sprite_width_list) * view_scale)) / 2)
+    else:
+        call stand with sprite_statue_small and floor of ((canvas_width - ((item sprite_statue_small of sprite_width_list) * view_scale)) / 2)
     run draw_the_box_frame
 
 (Reads a first name of up to 8 letters. Enter alone keeps the default.)
@@ -2294,9 +2238,9 @@ routine ask_for_the_name:
     for name_index from 0 to 7:
         set item name_index of hero_name_list to 0
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_name_prompt_1
-    call text_at with 3 and 19 and 1
+    call text_at with 3 and scene_rows + 3 and 1
     call put_piece with piece_name_prompt_2
     run show_the_canvas
     set entered_name to ""
@@ -2318,11 +2262,11 @@ routine ask_for_the_name:
 define confirm_the_wipe:
     Let a text be called typed_word
     run show_the_title_picture
-    call text_at with 3 and 18 and 6
+    call text_at with 3 and scene_rows + 2 and 6
     call put_piece with piece_wipe_warning_1
-    call text_at with 3 and 19 and 5
+    call text_at with 3 and scene_rows + 3 and 5
     call put_piece with piece_wipe_warning_2
-    call text_at with 3 and 20 and 5
+    call text_at with 3 and scene_rows + 4 and 5
     call put_piece with piece_wipe_warning_3
     run show_the_canvas
     set typed_word to ""
@@ -2334,22 +2278,22 @@ define confirm_the_wipe:
 define title_menu with status_number:
     Let a number be called key_code
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     if status_number is 0:
         call put_piece with piece_menu_new_story
-        call text_at with 3 and 21 and 9
+        call text_at with 3 and scene_rows + 5 and 9
         call put_piece with piece_menu_new
     else if status_number is 1:
         call put_piece with piece_menu_found
-        call text_at with 3 and 19 and 1
+        call text_at with 3 and scene_rows + 3 and 1
         call put_piece with piece_menu_found_2
-        call text_at with 3 and 21 and 9
+        call text_at with 3 and scene_rows + 5 and 9
         call put_piece with piece_menu_continue
     else:
         call put_piece with piece_menu_bad_1
-        call text_at with 3 and 19 and 1
+        call text_at with 3 and scene_rows + 3 and 1
         call put_piece with piece_menu_bad_2
-        call text_at with 3 and 21 and 9
+        call text_at with 3 and scene_rows + 5 and 9
         call put_piece with piece_menu_bad
     run show_the_canvas
     set key_code to wait_for_a_key()
@@ -2358,9 +2302,9 @@ define title_menu with status_number:
 routine ask_for_colour:
     Let a number be called key_code
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_colour_prompt
-    call text_at with 3 and 21 and 9
+    call text_at with 3 and scene_rows + 5 and 9
     call put_piece with piece_colour_menu
     run show_the_canvas
     set key_code to wait_for_a_key()
@@ -2390,6 +2334,7 @@ routine start_or_continue:
                 set save_serial to 0
 
 (------------------------------------------------------------- start)
+run choose_the_layout
 run find_the_save_files
 set device_number to find_the_device_number()
 set session_started to floor of (time's time())
@@ -2403,8 +2348,8 @@ if not the_game_is_over:
     run play_the_story
 if the_story_has_ended:
     run show_the_title_picture
-    call text_at with 3 and 18 and 5
+    call text_at with 3 and scene_rows + 2 and 5
     call put_piece with piece_the_end_1
-    call text_at with 3 and 19 and 1
+    call text_at with 3 and scene_rows + 3 and 1
     call put_piece with piece_the_end_2
     run show_the_canvas
