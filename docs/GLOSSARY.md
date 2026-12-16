@@ -4,7 +4,7 @@
 
 - **Abbot** The head of the Shut Hand. Always blind. Current: **Osbern Malet**.
 - **Arrears** The debt the Crown has run up by spending marrow **principal** to fund the golden age. Compounds. The Pin clears about twenty-eight years of it.
-- **Assize Loaf** The **Hearth's** relic: a loaf of bread that never goes stale, with a petrified fragment of the god baked in its heart (see RELICS.md). Its crust is stamped: *WHAT FEEDS YOU IS FED UPON*.
+- **Dole, the** The **Hearth's** relic: a pale, warm stone set in the floor of the mother-oven. Anything baked on it never goes stale. Its inscription is *WHAT FEEDS YOU IS FED UPON*. See RELICS.md. Its crust is stamped: *WHAT FEEDS YOU IS FED UPON*.
 - **Blade** The bloodline of the **Talon**; also one of the three **hands** of the Spillway (the **Pin**).
 - **Bursar** An administrator of the Shut Hand.
 - **Climbing, the** The monsters: living remnants of the **Drip**, working their way up through the **Undercroft**. Individual families: **Mawkin** (scarecrow-thing), **Hobnail** (many-legged, small), **Pale Sexton** (gravedigger-thing), **Candlemaw** (a mouth with a wick), **Welter** (heap of flesh), **Stilt-widow** (long-legged, hollow), **Gutterling** (drain-dweller), **Lamplorn** (moth-thing drawn to light), **Cinderwife** (kiln-born), **Drossman** (slag-man), **Hushhound** (quiet hunter).

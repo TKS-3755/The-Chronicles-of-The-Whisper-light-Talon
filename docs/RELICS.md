@@ -1,29 +1,57 @@
 # The Relics: Fragments of the Dead God
 
-*(Author's design, with Claude's reconciliation with the earlier docs. The author decided the stones, the powers and the black stone's hiding place; the Loaf stone and the reconciliation are Claude's proposals, for approval.)*
+*(The author set the premise, the stones, the powers of the first two, the black stone's hiding place, and the Stone of Creation. Claude proposed the Dole, the reconciliation with Odren's list, and the names, colours and places of the secret relics, for approval.)*
 
-When Elder Noon was killed, pieces of its body **petrified into stones**: hard, glassy, diamond-like, each keeping one **divine power**. The Covenant's founders built their three "relics" around three of these stones. The objects are the reliquaries; the stones are the relics.
+## What a relic is
+Everything in the world is a **fragment of an individual god**, and the powers of the **Unnamed God**, the primordial one, run through every other god and so through every living thing. When **Elder Noon** was killed, pieces of its body **petrified** into hard, glassy stones, each keeping one divine power. Slower things (a living creature, over a long life) can also cultivate that power until it condenses. Those condensed stones are the rarest of all.
 
-| Relic (Covenant's name) | The stone | Where it is | Power |
+Relics come in two kinds:
+- **The three Covenant relics** (the Dole, the Great Tally, the Knell-Pin). The main story needs them. The founders built the Spillway around them, and Odren names them.
+- **The secret relics.** The game never mentions them. They have **no role in the main story**. They are found through side quests and hidden places, and they make fights and exploration much easier. Nobody tells the player they exist.
+
+## The three Covenant relics
+| Relic | The stone | Where it is | Power |
 |---|---|---|---|
-| **The Pin** (Blade) | A **red stone with a black heart**, centred. | Greyvin took it from the Knell-Pin and set it in the pommel guard of his claymore **Longwinter**. It is the reason Longwinter can cut the Hollow King. | **Nullifies immortality.** A wound from it cannot be undone, regenerated or ignored. Needed to fight the Hollow King and Greyvin. |
-| **The Great Tally** (Crown) | A **black stone**, one of many. | A **necklace in the king's treasury** (Ninefold Exchequer, Cheapward), set with dozens of rare stones: garnets, sea-glass, jacinths, a real diamond or two. Only **one** is the relic, and it is **not marked**. The player must work out which (see below). | **Bends causality.** In play: higher monster drop rates and better loot in random chests. |
-| **The Assize Loaf** (Hearth) | A **pale, warm, amber-white stone**, baked into the middle of the loaf. | The Hearth's mother-oven in the Hundred of Pannage (Act 1). | **Feeds and mends.** It is why the crust never stales. In play: hunger and Arrears pressure ease, and wounds close faster. Its inscription, *WHAT FEEDS YOU IS FED UPON*, is a warning: it is fed from marrow. |
+| **The Knell-Pin** (Blade) | A **red stone with a black heart**, centred. | Greyvin took it from the Knell-Pin and set it in the pommel of his claymore **Longwinter**. | **Nullifies immortality.** A wound from it cannot be undone, regenerated or ignored. Needed to fight the Hollow King and Greyvin. |
+| **The Great Tally** (Crown) | A **black stone**, one of many. | A **necklace in the king's treasury** (Ninefold Exchequer, Cheapward), set with dozens of rare stones. Only **one** is the relic and it is **not marked**. The player must find it. | **Bends causality:** higher monster drop rates, better loot in chests. It does **not** affect the Grains of Creation. |
+| **The Dole** (Hearth) | A **pale, warm, amber-white stone**. | Set in the floor of the Hearth's mother-oven, Hundred of Pannage (Act 1). | **Feeds and mends:** hunger and Arrears pressure ease and wounds close faster. Anything baked on it never stales. Inscription: *WHAT FEEDS YOU IS FED UPON*. It is fed from marrow. |
 
-## Finding the black stone (Act 4, the Exchequer)
-The necklace holds many stones, and the game does not mark the right one. Clues, to be placed across Act 4:
-- the Exchequer's ledgers record the necklace's stones by weight and colour, and one entry is *always* entered twice;
-- the stone is the only one that is **cold** and the only one that **no clerk has ever mis-added**;
-- the player's own luck changes when they stand near it. Items found while carrying it are better.
+### Finding the black stone (Act 4)
+Clues the player can piece together: the ledgers record the necklace by weight and colour, and one entry is **always entered twice**; the stone is the only one that is **cold**; and the player's luck changes near it. Picking the wrong stone gives a plain jewel (gold) and brings the guards.
 
-Picking the wrong stone is a real choice: the player gets a plain jewel (gold) and the guards arrive.
+### Odren's list
+He says *"The Dole. The Tally. The Pin that waits at Shutwell."* This is the Covenant's old list, and it is stale. The Knell-Pin's **stone has been gone since Greyvin's time**. At the Tailgate (Act 6) the iron pin is there with an **empty socket**. The stone is in Longwinter, so completing the Pin means taking it back from Greyvin in Act 7.
 
-## Reconciling with Odren's last words
-Odren says *"The Loaf. The Tally. The Pin that waits at Shutwell."* He is repeating the Covenant's old list. Two parts of it are stale:
-1. The Knell-Pin's **stone has been gone since Greyvin's time**. When the hero reaches the Tailgate (Act 6) the iron pin is there, with an **empty socket**. The stone is in Longwinter.
-2. So the Pin cannot be completed until the player takes the stone back, which means beating Greyvin (Act 7).
+## The secret relics
+Each is unmarked and unlisted. The player finds it by following a rumour, reading a place, or doing something odd. Colours are the stone's own and show on the inventory screen.
 
-This keeps the plan: Loaf in Act 1, Tally in Act 4, Pin at Act 6 and Greyvin in Act 7.
+| # | Name | Colour | Power | Where and how |
+|---|---|---|---|---|
+| 1 | **Tinker's Ounce** | silver | Enemies drop **extra gold**; shops sell to you for less | A pedlar's tin in Pannage. The pedlar's missing apprentice is a side quest. |
+| 2 | **Widow's Mite** | white | Once per fight, a killing blow leaves you at **1 health** instead | Under a chapel step in Nether Shilling's old graveyard. The grave has no name. |
+| 3 | **Weirstone** | sea-green | **Breath refills** quickly; you take less from water and from fire | At the bottom of a sluice in the Soke of Salterns. You need the tide to be out. |
+| 4 | **Hollin Ember** | orange | Your attacks **set enemies burning** | Cold in the ashes of a collapsed forge in Slagmouth. A blacksmith's last order was never collected. |
+| 5 | **Millstone Heart** | brown-grey | **Defence** rises sharply while you stand your ground (defending) | In a flooded mill, beneath the wheel. Needs the sluice gates opened in order. |
+| 6 | **Lantern-Seed** | pale yellow | **Reveals hidden chests and doors**, and glows near other relics | Sold by a child in Cheapward for "a spoon of anything". It is a trade, not a fight. |
+| 7 | **Fallow Stone** | green | **Companions heal** after every fight | A field that never grows anything. Plough it in the right order. |
+| 8 | **Gleaner's Tear** | clear | A cordial is **not used up** half the time | A beggar at Shutwell gives it away if you never ask what it is. |
+| 9 | **Hushstone** | deep violet | Your **first strike always lands**; **Greyvin's whispers** are quieter | Inside a bell in Quiet Holm that was never rung. Do not ring it. |
+| 10 | **Quarrel Flint** | rust | **Critical hits** are much more common | A crossbow-bolt lodged in an old gatepost in the Hundred of Pannage. Takes a Gib quest. |
+| 11 | **Bellwether** | bronze | You can **always flee**, and ambushes cannot surprise you | Around the neck of a ram that will not leave a particular hill. |
+| 12 | **Tithe-Pearl** | pearl | Enemies drop **far more gold**, but you lose **1 health** per kill | Taken from the tithe-house in Pinchley Staithe. It is warm and it is stolen. |
 
-## Power and the endings (not yet decided)
-All three stones are **pieces of a dead god**, so their powers are also **evidence** for what the god was. A later pass will decide what each ending does to them.
+(Places are provisional. Each depends on the act that builds that region.)
+
+## The Stone of Creation (the hidden endgame item)
+**Gray.** The most powerful item in the game.
+
+- **Lore.** The Unnamed God's power flows through every god and every living thing. Some things slowly cultivate it until it **materialises**. A **Grain of Creation** is the tiniest part of such a stone.
+- **How to get it.** A Grain can be found in **any living creature**, with a drop rate of **0.0000001%**. **Nothing** changes this rate, including the Great Tally.
+- **Eight Grains** can be merged into the **Stone of Creation**.
+- **Ability.** *Infinite* stats: infinite maximum health, infinite health, infinite damage, infinite defence, 99% critical chance, 100% critical damage, and so on.
+
+**Implementation notes (proposed).**
+- "Infinite" is a **flag**, not a number. With the Stone, the sheet shows the infinity sign, every hit the hero takes is ignored, and every hit the hero deals kills.
+- The Grain roll uses its own dice outside the Tally's drop table, so no stone can bias it.
+- Grain counts and the Stone are stored in the save, so a wipe loses them.
+- At the stated rate a Grain is about a one-in-a-billion find, so eight of them are effectively a legend that nobody will earn by play. This is deliberate. If you'd prefer it to be reachable, we could add a single hidden location that gives one Grain.

@@ -407,7 +407,7 @@ say narrator: It takes less time than it takes to say. There is no sound but the
 say narrator: The hand at your collar lets go. You do not remember crossing the yard.
 say col: Odren. Odren, look at me.
 say narrator: He is on his side in the dirt with his good coat under him. His eyes are open and are looking at something a long way off. When they find you they are very clear.
-say odren: Find the three relics. The Loaf. The Tally. The Pin that waits at Shutwell.
+say odren: Find the three relics. The Dole. The Tally. The Pin that waits at Shutwell.
 say odren: Reforge the seal.
 say narrator: He says it with the care of a man reading a line he has rehearsed for years. His eyes are saying something else. You will spend a long time trying to read it.
 say narrator: Then he is not looking at anything.
@@ -478,7 +478,7 @@ goto prologue_end
 
 label prologue_end
 stage lane col
-say narrator: You stand in the lane with the Talon on your back and the loaf in your hands, and the three words on your tongue like a coin you cannot spend: the Loaf, the Tally, the Pin.
+say narrator: You stand in the lane with the Talon on your back and the loaf in your hands, and the three words on your tongue like a coin you cannot spend: the Dole, the Tally, the Pin.
 say narrator: Eleven days. Quarter Day. A paper with someone else's name on it, and a life that was never quite yours.
 say narrator: There is a harvest festival in Nether Shilling tomorrow. Alys will want you there. Gib will want to talk. Pickett has not yet been found in the beans.
 card

@@ -7,7 +7,7 @@
 | | Place | Warm / grim | Companion beat | Reveal / relic |
 |---|---|---|---|---|
 | **Prologue** | Nether Shilling | warm, then cut off | Odren's three nights | The surrender. His lie. |
-| **Act 1** | Hundred of Pannage | genuinely warm, heroic | Pickett and Gib join; Alys follows | **Assize Loaf** (Hearth relic). First small wrongnesses. |
+| **Act 1** | Hundred of Pannage | genuinely warm, heroic | Pickett and Gib join; Alys follows | **the Dole** (Hearth relic). First small wrongnesses. |
 | **Act 2** | Soke of Salterns | uneasy | **Ysabel** joins; first meal-sharing scenes | First **whisper-light**. The tide-tally. |
 | **Act 3** | Hogget Fells | grim | Gib's secret (spare Talon) | **Layer 1 breaks:** the masked men were Reckoners. |
 | **Act 4** | Liberty of Slagmouth | exhausted | Sergeant Hobday deserts | **Great Tally** (Crown relic). First sight of **Greyvin**: a fight you cannot win. |
@@ -82,7 +82,7 @@ Scores are weighted so no one action decides it. At the **Pin**, a **ledger** sc
 
 ## Planted truths (all pay off on replay)
 - The **backward whispers**: seven fragments, each readable only reversed.
-- The **relic inscriptions** are warnings: *WHAT FEEDS YOU IS FED UPON* (Loaf), the Great Tally's notches, *ONE PIN, ONE LIFE, EVERY TIME* (Pin).
+- The **relic inscriptions** are warnings: *WHAT FEEDS YOU IS FED UPON* (the Dole), the Great Tally's notches, *ONE PIN, ONE LIFE, EVERY TIME* (Pin).
 - **Statues** with the hero's face in every town.
 - **Odren's nine letters**, found one by one across Acts 1 to 6.
 - **Hearth-house receipts** that every child carries.
