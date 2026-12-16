@@ -54,4 +54,29 @@ Each is unmarked and unlisted. The player finds it by following a rumour, readin
 - "Infinite" is a **flag**, not a number. With the Stone, the sheet shows the infinity sign, every hit the hero takes is ignored, and every hit the hero deals kills.
 - The Grain roll uses its own dice outside the Tally's drop table, so no stone can bias it.
 - Grain counts and the Stone are stored in the save, so a wipe loses them.
-- At the stated rate a Grain is about a one-in-a-billion find, so eight of them are effectively a legend that nobody will earn by play. This is deliberate. If you'd prefer it to be reachable, we could add a single hidden location that gives one Grain.
+- At the stated rate a Grain is about a one-in-a-billion find, so a Grain from a kill is a legend nobody will earn. The only way to get one is the hidden place below, which is the author's decision (one Grain per 24 hours of play).
+
+## The Hush Cellar (the only guaranteed source of Grains)
+*(Proposed by Claude from the author's rule: "insanely hidden, one Grain per 24 hours of play, not counting time offline". For approval.)*
+
+**Where.** Under **Odren's house in Nether Shilling**, the kitchen cellar where the first fight happens. The player can walk back at any point after the prologue. Nothing on the map or in any journal mentions it.
+
+**Why there.** Odren spent his life quietly cultivating something. A living creature, over a long, patient life, can condense the Unnamed God's power. In nineteen years of keeping the hero hidden he grew **a Grain a day** and never knew what it was. The hero carries the same slow gift.
+
+**How to open it** (no prompt tells you any of this):
+1. **Count the cellar steps.** The stair has twelve. The game says so in a throwaway line in the prologue ("twelve, the way it always is"). Odren's unsent letter mentions "the cold step, which I count and you never do".
+2. **Go down in his coat, or carry the fragment.** Both are prologue choices (`took_the_coat`, `kept_the_fragment`). Someone who took neither cannot find the way: the thirteenth step is only there for someone who carries something of his.
+3. **Stand on the twelfth step and press "Wait"** (a hidden action, only offered there) **three times in a row**. The thirteenth step appears. Below it is a low stone basin, dry, in a room the size of a coffin.
+4. A side hint for people who find hidden things the normal way: the **Lantern-Seed** shows the door at once.
+
+**The rule.** A counter, `play_seconds`, is saved with the game. It is the total time the player has really played.
+- **One Grain is owed for every 24 hours of play** (86,400 seconds). So the first is owed at hour 24, the eighth at hour 192.
+- The basin shows how many Grains are waiting. Taking them is a free action.
+- **Offline time never counts.** The counter only grows while the game is running and the player is giving input.
+- **Idle time is capped:** any gap between two inputs counts for **at most 2 minutes**, so leaving the game open overnight does not earn a Grain.
+- The save is bound to the device and cannot be rolled back, so the counter cannot be cheated by restoring an older save. A wipe resets it.
+
+**Order of play.** At the 8-hour pace, the first Grain is owed after three full playthroughs' worth of time, and the Stone of Creation (eight Grains) after about **192 hours of play**. This is a long game, deliberately. The drop-rate route stays too, for the ones who want to gamble.
+
+**Implementation.** Needs the world map (Act 1 onward), the inventory screen, a Grain counter in the save and a `grains` pseudo-flag in the story script. Scheduled with Act 1, because the first return to Nether Shilling is in that act.
+
