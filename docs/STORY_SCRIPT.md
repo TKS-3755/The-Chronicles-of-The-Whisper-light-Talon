@@ -10,7 +10,7 @@ enemy grain_rat "Grain-rat" sprite=rat hp=10 attack=4 xp=6 gold=0 flee=1
 flag odren_bond asked_statue                numbers the story remembers (whole numbers, 0 or more)
 ```
 
-`speaker col "$"` is the hero: a `$` anywhere in a line of text is replaced by the name the player chose (up to eight letters, default Col).
+`speaker col "$"` is the hero: a `$` anywhere in a line of text is replaced by the name the player chose (up to eight letters, default Colet).
 
 ## Steps
 

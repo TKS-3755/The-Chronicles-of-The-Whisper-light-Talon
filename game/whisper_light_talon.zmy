@@ -109,6 +109,14 @@ make sprite_portrait_reckoner a global number
 make sprite_title_whisper a global number
 make sprite_title_talon a global number
 make sprite_statue_small a global number
+make sprite_mawkin a global number
+make sprite_tench a global number
+make sprite_portrait_pickett a global number
+make sprite_portrait_tench a global number
+make sprite_stall a global number
+make sprite_bean_poles a global number
+make sprite_bunting a global number
+make sprite_haystack a global number
 make glyph_light_shade a global number
 make glyph_medium_shade a global number
 make glyph_dark_shade a global number
@@ -132,6 +140,7 @@ make glyph_slash a global number
 make glyph_backslash a global number
 make glyph_underscore a global number
 make glyph_colon a global number
+make glyph_v a global number
 make op_stage a global number
 make op_say a global number
 make op_ask a global number
@@ -159,6 +168,10 @@ make scene_forge a global number
 make scene_lane a global number
 make scene_cellar a global number
 make scene_dark a global number
+make scene_bean_field a global number
+make scene_market a global number
+make scene_woods a global number
+make scene_fair_dusk a global number
 make flag_odren_bond a global number
 make flag_asked_statue a global number
 make flag_asked_age a global number
@@ -179,6 +192,29 @@ make flag_pressed_alys a global number
 make flag_helped_gib a global number
 make flag_spar_won a global number
 make flag_told_odren_know a global number
+make flag_bond_gib a global number
+make flag_bond_pickett a global number
+make flag_bond_alys a global number
+make flag_a1_visits a global number
+make flag_a1_beans a global number
+make flag_a1_forge a global number
+make flag_a1_hearth a global number
+make flag_has_dole a global number
+make flag_pickett_joined a global number
+make flag_gib_joined a global number
+make flag_gave_pickett_bread a global number
+make flag_carry_receipt a global number
+make flag_kept_pickett_safe a global number
+make flag_fair_visits a global number
+make flag_fair_board a global number
+make flag_fair_cheese a global number
+make flag_fair_foot a global number
+make flag_fair_ram a global number
+make flag_fair_rats a global number
+make flag_fair_pears a global number
+make flag_tench_petition a global number
+make flag_cheese_who a global number
+make flag_hound_won a global number
 make speaker_name_narrator a global number
 make speaker_name_col a global number
 make speaker_name_odren a global number
@@ -186,8 +222,15 @@ make speaker_name_alys a global number
 make speaker_name_gib a global number
 make speaker_name_dorcas a global number
 make speaker_name_reckoner a global number
+make speaker_name_pickett a global number
+make speaker_name_tench a global number
+make speaker_name_fenner a global number
+make speaker_name_cobbold a global number
 make enemy_name_odren_spar a global number
 make enemy_name_grain_rat a global number
+make enemy_name_mill_rat a global number
+make enemy_name_hushhound a global number
+make enemy_name_reckoner_man a global number
 make piece_star a global number
 make piece_swings a global number
 make piece_tolls a global number
@@ -256,19 +299,19 @@ make save_slot_total a global number
 Create arrays named canvas_glyph and canvas_colour, with 8000 slots
 Create an array named terminal_size_pair
 Create arrays named wrapped_lines and word_list
-Create arrays named sprite_first_row_list, sprite_height_list, sprite_width_list and sprite_colour_list, with 48 slots
+Create arrays named sprite_first_row_list, sprite_height_list, sprite_width_list and sprite_colour_list, with 56 slots
 Create an array named glyph_override_list with 122 slots
 Create an array named ansi_code_list with 10 slots
 Create an array named glyph_list
 Create an array named art_row_list
 Create an array named piece_list
-Create arrays named story_op_list, story_a_list, story_b_list, story_c_list and story_d_list, with 332 slots
-Create arrays named choice_label_list and choice_target_list, with 29 slots
-Create an array named story_flag_list with 20 slots
-Create arrays named enemy_health_list, enemy_attack_list, enemy_experience_list, enemy_gold_list, enemy_can_flee_list and enemy_sprite_list, with 2 slots
+Create arrays named story_op_list, story_a_list, story_b_list, story_c_list and story_d_list, with 770 slots
+Create arrays named choice_label_list and choice_target_list, with 72 slots
+Create an array named story_flag_list with 43 slots
+Create arrays named enemy_health_list, enemy_attack_list, enemy_experience_list, enemy_gold_list, enemy_can_flee_list and enemy_sprite_list, with 5 slots
 Create an array named hero_name_list with 8 slots
-Create an array named speaker_portrait_list with 7 slots
-Create an array named load_value_list with 53 slots
+Create an array named speaker_portrait_list with 11 slots
+Create an array named load_value_list with 76 slots
 
 (Colours are numbers: 0 plain, 1 grey, 2 green, 3 brown, 4 blue, 5 bright white, 6 red, 7 cyan, 8 magenta, 9 bright yellow.)
 set ansi_code_list to 39, 90, 32, 33, 34, 97, 31, 36, 35, 93
@@ -276,10 +319,10 @@ set ansi_code_list to 39, 90, 32, 33, 34, 97, 31, 36, 35, 93
 set glyph_list to [" ", "!", "\"", "#", "$", "%", "&", "'", "(", ")", "*", "+", ",", "-", ".", "/", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", ";", "<", "=", ">", "?", "@", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "[", "\\", "]", "^", "_", "`", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "\{", "|", "\}", "~", "░", "▒", "▓", "█", "╔", "═", "╗", "║", "╚", "╝", "▼", "·", "♥", "◆", "┌", "┐", "└", "┘", "▄", "─", "│", "┬", "├", "┼", "┤", "┴", "▀"]
 set glyph_override_list to 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 (The sprite table: where each picture starts in art_row_list, how tall and wide it is, and its colour.)
-set sprite_first_row_list to 0, 15, 29, 36, 43, 56, 64, 76, 79, 88, 89, 95, 99, 103, 106, 109, 113, 115, 122, 128, 134, 140, 145, 150, 154, 168, 182, 195, 209, 223, 236, 245, 252, 258, 266, 271, 278, 287, 294, 301, 308, 313, 318, 323, 328, 333, 335, 337
-set sprite_height_list to 15, 14, 7, 7, 13, 8, 12, 3, 9, 1, 6, 4, 4, 3, 3, 4, 2, 7, 6, 6, 6, 5, 5, 4, 14, 14, 13, 14, 14, 13, 9, 7, 6, 8, 5, 7, 9, 7, 7, 7, 5, 5, 5, 5, 5, 2, 2, 5
-set sprite_width_list to 22, 18, 24, 27, 23, 24, 14, 12, 8, 6, 14, 7, 20, 5, 4, 4, 7, 9, 10, 6, 6, 11, 11, 6, 24, 22, 20, 23, 22, 25, 13, 18, 24, 11, 7, 5, 19, 14, 13, 13, 11, 11, 9, 10, 10, 53, 24, 11
-set sprite_colour_list to 5, 3, 1, 3, 1, 3, 1, 2, 1, 5, 2, 2, 3, 3, 9, 3, 1, 3, 4, 6, 3, 5, 3, 9, 1, 3, 2, 8, 8, 5, 1, 7, 3, 1, 9, 9, 3, 1, 3, 3, 1, 3, 2, 8, 8, 5, 9, 5
+set sprite_first_row_list to 0, 15, 29, 36, 43, 56, 64, 76, 79, 88, 89, 95, 99, 103, 106, 109, 113, 115, 122, 128, 134, 140, 145, 150, 154, 168, 182, 195, 209, 223, 236, 245, 252, 258, 266, 271, 278, 287, 294, 301, 308, 313, 318, 323, 328, 333, 335, 337, 342, 355, 368, 373, 378, 384, 388, 389
+set sprite_height_list to 15, 14, 7, 7, 13, 8, 12, 3, 9, 1, 6, 4, 4, 3, 3, 4, 2, 7, 6, 6, 6, 5, 5, 4, 14, 14, 13, 14, 14, 13, 9, 7, 6, 8, 5, 7, 9, 7, 7, 7, 5, 5, 5, 5, 5, 2, 2, 5, 13, 13, 5, 5, 6, 4, 1, 4
+set sprite_width_list to 22, 18, 24, 27, 23, 24, 14, 12, 8, 6, 14, 7, 20, 5, 4, 4, 7, 9, 10, 6, 6, 11, 11, 6, 24, 22, 20, 23, 22, 25, 13, 18, 24, 11, 7, 5, 19, 14, 13, 13, 11, 11, 9, 10, 10, 53, 24, 11, 18, 24, 8, 10, 17, 13, 15, 12
+set sprite_colour_list to 5, 3, 1, 3, 1, 3, 1, 2, 1, 5, 2, 2, 3, 3, 9, 3, 1, 3, 4, 6, 3, 5, 3, 9, 1, 3, 2, 8, 8, 5, 1, 7, 3, 1, 9, 9, 3, 1, 3, 3, 1, 3, 2, 8, 8, 5, 9, 5, 9, 6, 9, 6, 3, 2, 6, 3
 set sprite_hero to 0
 set sprite_villager to 1
 set sprite_rat to 2
@@ -328,6 +371,14 @@ set sprite_portrait_reckoner to 44
 set sprite_title_whisper to 45
 set sprite_title_talon to 46
 set sprite_statue_small to 47
+set sprite_mawkin to 48
+set sprite_tench to 49
+set sprite_portrait_pickett to 50
+set sprite_portrait_tench to 51
+set sprite_stall to 52
+set sprite_bean_poles to 53
+set sprite_bunting to 54
+set sprite_haystack to 55
 set glyph_light_shade to 95
 set glyph_medium_shade to 96
 set glyph_dark_shade to 97
@@ -351,6 +402,7 @@ set glyph_slash to 15
 set glyph_backslash to 60
 set glyph_underscore to 63
 set glyph_colon to 26
+set glyph_v to 86
 set op_stage to 0
 set op_say to 1
 set op_ask to 2
@@ -378,6 +430,10 @@ set scene_forge to 7
 set scene_lane to 8
 set scene_cellar to 9
 set scene_dark to 10
+set scene_bean_field to 11
+set scene_market to 12
+set scene_woods to 13
+set scene_fair_dusk to 14
 set flag_odren_bond to 0
 set flag_asked_statue to 1
 set flag_asked_age to 2
@@ -398,6 +454,29 @@ set flag_pressed_alys to 16
 set flag_helped_gib to 17
 set flag_spar_won to 18
 set flag_told_odren_know to 19
+set flag_bond_gib to 20
+set flag_bond_pickett to 21
+set flag_bond_alys to 22
+set flag_a1_visits to 23
+set flag_a1_beans to 24
+set flag_a1_forge to 25
+set flag_a1_hearth to 26
+set flag_has_dole to 27
+set flag_pickett_joined to 28
+set flag_gib_joined to 29
+set flag_gave_pickett_bread to 30
+set flag_carry_receipt to 31
+set flag_kept_pickett_safe to 32
+set flag_fair_visits to 33
+set flag_fair_board to 34
+set flag_fair_cheese to 35
+set flag_fair_foot to 36
+set flag_fair_ram to 37
+set flag_fair_rats to 38
+set flag_fair_pears to 39
+set flag_tench_petition to 40
+set flag_cheese_who to 41
+set flag_hound_won to 42
 set speaker_name_narrator to 0
 set speaker_name_col to 1
 set speaker_name_odren to 2
@@ -405,73 +484,80 @@ set speaker_name_alys to 3
 set speaker_name_gib to 4
 set speaker_name_dorcas to 5
 set speaker_name_reckoner to 6
-set enemy_name_odren_spar to 7
-set enemy_name_grain_rat to 8
-set piece_star to 9
-set piece_swings to 10
-set piece_tolls to 11
-set piece_drinks to 12
-set piece_no_breath to 13
-set piece_no_cordial to 14
-set piece_cannot_run to 15
-set piece_run_failed to 16
-set piece_hits to 17
-set piece_is_beaten to 18
-set piece_blocks to 19
-set piece_period to 20
-set piece_invalid to 21
-set piece_battle_menu to 22
-set piece_hero_name to 23
-set piece_level_label to 24
-set piece_hp_label to 25
-set piece_breath_label to 26
-set piece_slash to 27
-set piece_you_earn to 28
-set piece_experience_label to 29
-set piece_coin_label to 30
-set piece_level_up to 31
-set piece_sheet_title to 32
-set piece_health_label to 33
-set piece_breath_long to 34
-set piece_attack_label to 35
-set piece_defense_label to 36
-set piece_coin_long to 37
-set piece_exp_label to 38
-set piece_cordial_x to 39
-set piece_time_played to 40
-set piece_hours_label to 41
-set piece_minutes_label to 42
-set piece_single_save_note_1 to 43
-set piece_single_save_note_2 to 44
-set piece_key_prompt to 45
-set piece_open_bracket to 46
-set piece_close_bracket to 47
-set piece_choice_hint to 48
-set piece_title_1 to 49
-set piece_title_2 to 50
-set piece_colour_prompt to 51
-set piece_colour_menu to 52
-set piece_name_hint to 53
-set piece_menu_new_story to 54
-set piece_menu_new to 55
-set piece_menu_found to 56
-set piece_menu_found_2 to 57
-set piece_menu_continue to 58
-set piece_menu_bad_1 to 59
-set piece_menu_bad_2 to 60
-set piece_menu_bad to 61
-set piece_wipe_warning_1 to 62
-set piece_wipe_warning_2 to 63
-set piece_wipe_warning_3 to 64
-set piece_the_end_1 to 65
-set piece_the_end_2 to 66
+set speaker_name_pickett to 7
+set speaker_name_tench to 8
+set speaker_name_fenner to 9
+set speaker_name_cobbold to 10
+set enemy_name_odren_spar to 11
+set enemy_name_grain_rat to 12
+set enemy_name_mill_rat to 13
+set enemy_name_hushhound to 14
+set enemy_name_reckoner_man to 15
+set piece_star to 16
+set piece_swings to 17
+set piece_tolls to 18
+set piece_drinks to 19
+set piece_no_breath to 20
+set piece_no_cordial to 21
+set piece_cannot_run to 22
+set piece_run_failed to 23
+set piece_hits to 24
+set piece_is_beaten to 25
+set piece_blocks to 26
+set piece_period to 27
+set piece_invalid to 28
+set piece_battle_menu to 29
+set piece_hero_name to 30
+set piece_level_label to 31
+set piece_hp_label to 32
+set piece_breath_label to 33
+set piece_slash to 34
+set piece_you_earn to 35
+set piece_experience_label to 36
+set piece_coin_label to 37
+set piece_level_up to 38
+set piece_sheet_title to 39
+set piece_health_label to 40
+set piece_breath_long to 41
+set piece_attack_label to 42
+set piece_defense_label to 43
+set piece_coin_long to 44
+set piece_exp_label to 45
+set piece_cordial_x to 46
+set piece_time_played to 47
+set piece_hours_label to 48
+set piece_minutes_label to 49
+set piece_single_save_note_1 to 50
+set piece_single_save_note_2 to 51
+set piece_key_prompt to 52
+set piece_open_bracket to 53
+set piece_close_bracket to 54
+set piece_choice_hint to 55
+set piece_title_1 to 56
+set piece_title_2 to 57
+set piece_colour_prompt to 58
+set piece_colour_menu to 59
+set piece_name_hint to 60
+set piece_menu_new_story to 61
+set piece_menu_new to 62
+set piece_menu_found to 63
+set piece_menu_found_2 to 64
+set piece_menu_continue to 65
+set piece_menu_bad_1 to 66
+set piece_menu_bad_2 to 67
+set piece_menu_bad to 68
+set piece_wipe_warning_1 to 69
+set piece_wipe_warning_2 to 70
+set piece_wipe_warning_3 to 71
+set piece_the_end_1 to 72
+set piece_the_end_2 to 73
 set speaker_name_piece_first to 0
-set enemy_name_piece_first to 7
+set enemy_name_piece_first to 11
 set extra_glyph_first to 95
 set extra_glyph_last to 121
-set flag_total to 20
-set save_slot_total to 53
-set art_row_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+set flag_total to 43
+set save_slot_total to 76
+set art_row_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
 (sprite: hero)
 set item 0 of art_row_list to "     _.-==-._"
 set item 1 of art_row_list to "    /▒▒▒▒▒▒▒▒\\"
@@ -862,7 +948,66 @@ set item 338 of art_row_list to "  /▒ o o▒\\"
 set item 339 of art_row_list to "  |▒ .. ▒|"
 set item 340 of art_row_list to " _|▒▒▒▒▒▒|_"
 set item 341 of art_row_list to "|__TALON__|"
-set piece_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+(sprite: mawkin)
+set item 342 of art_row_list to "       ___"
+set item 343 of art_row_list to "      /   \\"
+set item 344 of art_row_list to "   __/_____\\__"
+set item 345 of art_row_list to "      | oo |"
+set item 346 of art_row_list to "      | \\/ |  "
+set item 347 of art_row_list to "   ,--'-..-'--."
+set item 348 of art_row_list to "  /|  |    |  |\\"
+set item 349 of art_row_list to " / |  | ▒▒ |  | \\"
+set item 350 of art_row_list to "(__|  | ▒▒ |  |__)"
+set item 351 of art_row_list to "      | ▒▒ |"
+set item 352 of art_row_list to "      |_  _|"
+set item 353 of art_row_list to "        ||"
+set item 354 of art_row_list to "        ||"
+(sprite: tench)
+set item 355 of art_row_list to "      _.---._"
+set item 356 of art_row_list to "     /▒▒▒▒▒▒▒\\"
+set item 357 of art_row_list to "     |  (oo) |"
+set item 358 of art_row_list to "     |   \\/  |"
+set item 359 of art_row_list to "      \\  == /"
+set item 360 of art_row_list to "    .-'-.__.-'-."
+set item 361 of art_row_list to "   / ▓▓▓|▒▒|▓▓▓ \\"
+set item 362 of art_row_list to "  | ▓▓▓ |▒▒| ▓▓▓ |   |"
+set item 363 of art_row_list to "   \\_▓▓ |▒▒| ▓▓_/   |"
+set item 364 of art_row_list to "      |▒▒▒▒|        |"
+set item 365 of art_row_list to "      |    |     ---+---"
+set item 366 of art_row_list to "     _|    |_"
+set item 367 of art_row_list to "    (__)  (__)"
+(sprite: portrait_pickett)
+set item 368 of art_row_list to "   ___"
+set item 369 of art_row_list to "  /   \\"
+set item 370 of art_row_list to " /_____\\"
+set item 371 of art_row_list to " | o o |"
+set item 372 of art_row_list to "  \\ ~ /"
+(sprite: portrait_tench)
+set item 373 of art_row_list to " _.---._"
+set item 374 of art_row_list to "/▒▒▒▒▒▒▒\\"
+set item 375 of art_row_list to "| (o  o) |"
+set item 376 of art_row_list to "|  .\\/.  |"
+set item 377 of art_row_list to " \\ ==== /"
+(sprite: stall)
+set item 378 of art_row_list to " ,-==========-."
+set item 379 of art_row_list to " |▒▒|▒▒|▒▒|▒▒|▒▒|"
+set item 380 of art_row_list to " '----------'"
+set item 381 of art_row_list to "  | ░░ ░░ ░░ |"
+set item 382 of art_row_list to "  |_░░_░░_░░_|"
+set item 383 of art_row_list to "  |__________|"
+(sprite: bean_poles)
+set item 384 of art_row_list to " \\ | /  \\ | /"
+set item 385 of art_row_list to "  \\|/    \\|/"
+set item 386 of art_row_list to "   |      |"
+set item 387 of art_row_list to "   |      |"
+(sprite: bunting)
+set item 388 of art_row_list to "v v v v v v v v"
+(sprite: haystack)
+set item 389 of art_row_list to "    ,--."
+set item 390 of art_row_list to "  ,'░░░░'."
+set item 391 of art_row_list to " /░░░░░░░░\\"
+set item 392 of art_row_list to "|░░░░░░░░░░|"
+set piece_list to ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
 set item 0 of piece_list to "[ ... ]"
 set item 1 of piece_list to "[ $ ]"
 set item 2 of piece_list to "[ ODREN ]"
@@ -870,338 +1015,668 @@ set item 3 of piece_list to "[ ALYS ]"
 set item 4 of piece_list to "[ GIB ]"
 set item 5 of piece_list to "[ DORCAS PYLE ]"
 set item 6 of piece_list to "[ MASKED MAN ]"
-set item 7 of piece_list to "Odren"
-set item 8 of piece_list to "Grain-rat"
-set item 9 of piece_list to "* "
-set item 10 of piece_list to "* You swing for "
-set item 11 of piece_list to "* Your toll rattles it for "
-set item 12 of piece_list to "* You drink cordial. Health is now "
-set item 13 of piece_list to "* You are too winded to toll."
-set item 14 of piece_list to "* No cordial left."
-set item 15 of piece_list to "* There is no running from this one."
-set item 16 of piece_list to "* You cannot get away!"
-set item 17 of piece_list to " hits you for "
-set item 18 of piece_list to " is beaten."
-set item 19 of piece_list to " blocks the way."
-set item 20 of piece_list to "."
-set item 21 of piece_list to "* (Pick one of the choices below.)"
-set item 22 of piece_list to "[A] Swing    [E] Toll (4 breath)    [H] Cordial x"
-set item 23 of piece_list to "$"
-set item 24 of piece_list to "  L"
-set item 25 of piece_list to "HP "
-set item 26 of piece_list to "BR "
-set item 27 of piece_list to "/"
-set item 28 of piece_list to "* You earn "
-set item 29 of piece_list to " experience and "
-set item 30 of piece_list to " coin."
-set item 31 of piece_list to "* LEVEL UP! You are now level "
-set item 32 of piece_list to "THE SHEET"
-set item 33 of piece_list to "Health   "
-set item 34 of piece_list to "Breath   "
-set item 35 of piece_list to "Attack   "
-set item 36 of piece_list to "Defense  "
-set item 37 of piece_list to "Coin     "
-set item 38 of piece_list to "Exp      "
-set item 39 of piece_list to "Cordial x"
-set item 40 of piece_list to "Time played  "
-set item 41 of piece_list to " h "
-set item 42 of piece_list to " min"
-set item 43 of piece_list to "There is one save on this device and it is written before every step."
-set item 44 of piece_list to "There is no way to take a choice back. To start over, wipe the save from the title screen."
-set item 45 of piece_list to "(Enter to go back)"
-set item 46 of piece_list to "["
-set item 47 of piece_list to "] "
-set item 48 of piece_list to "(Type the number, then Enter.   I: sheet.   Q: quit, the game is saved.)"
-set item 49 of piece_list to "T H E   C H R O N I C L E S   O F"
-set item 50 of piece_list to "T H E   S U N D E R E D   S K Y"
-set item 51 of piece_list to "Does your terminal show colour?  Y for colour, N for plain."
-set item 52 of piece_list to "[Y] Colour    [N] Plain"
-set item 53 of piece_list to "(Up to eight letters, then Enter.   Enter alone: Colet.)"
-set item 54 of piece_list to "There is no saved game on this device."
-set item 55 of piece_list to "[N] Begin a new story    [Q] Quit"
-set item 56 of piece_list to "A saved story is on this device. It saves itself before every step."
-set item 57 of piece_list to "There is one slot only. To see another ending you must wipe it."
-set item 58 of piece_list to "[C] Continue    [W] Wipe the save and begin again    [Q] Quit"
-set item 59 of piece_list to "The save on this device cannot be used: it is damaged, from another machine,"
-set item 60 of piece_list to "or an older copy has been put back over a newer one."
-set item 61 of piece_list to "[W] Wipe it and begin again    [Q] Quit"
-set item 62 of piece_list to "WIPE THE SAVE?  Your story, your choices and your ending will be gone for good."
-set item 63 of piece_list to "Type the word WIPE (capital letters) and press Enter to confirm."
-set item 64 of piece_list to "Anything else cancels."
-set item 65 of piece_list to "The story so far is finished. Thank you for playing."
-set item 66 of piece_list to "(To read it again, wipe the save from the title screen.)"
-set item 67 of piece_list to "THE CHRONICLES OF"
-set item 68 of piece_list to "THE WHISPER-LIGHT TALON"
-set item 69 of piece_list to "THE SUNDERED SKY"
-set item 70 of piece_list to "PROLOGUE"
-set item 71 of piece_list to "THREE NIGHTS"
-set item 72 of piece_list to "Nether Shilling, in the Hundred of Pannage."
-set item 73 of piece_list to "Eleven days before Quarter Day."
-set item 74 of piece_list to "Supper at Odren's table is the same every night: barley, the heel of a loaf, and a silence the old man calls digestion."
-set item 75 of piece_list to "He is a long, grey man with a stoop he apologises for by never sitting down properly. He has raised you since before you could talk. In nineteen years he has not once raised his voice."
-set item 76 of piece_list to "Before the tallymen come, you and I will settle one small thing. A name for the house. A hearth-name, spoken and never written."
-set item 77 of piece_list to "They keep a Roll in this village, and you are not on it. I mean to keep it so. When a stranger asks what to call you, I would like to have an answer ready."
-set item 78 of piece_list to "What will you have Odren call you?"
-set item 79 of piece_list to "$. Good. A name you picked sits better than one handed down. Pask after it, if anyone wants a second half. There is a Pask in every hundred."
-set item 80 of piece_list to "Now. Eat. The barley is not improved by being looked at."
-set item 81 of piece_list to "It's grey."
-set item 82 of piece_list to "It is barley. Barley is grey, and honest, and cheap. Of the three you may pick two."
-set item 83 of piece_list to "Under the spoon-scrape and the stove-tick there is another sound: the scratch of a pen on the dresser, where a letter lies half written under an upturned bowl. He has covered it every night this week."
-set item 84 of piece_list to "You have questions. Odren is eating, which means he is listening."
-set item 85 of piece_list to "Ask about the statue in the square"
-set item 86 of piece_list to "Ask how old he is"
-set item 87 of piece_list to "Say the tallymen are early this year"
-set item 88 of piece_list to "Finish your supper and say nothing"
-set item 89 of piece_list to "The statue in the square. The one with my face. Everybody says it."
-set item 90 of piece_list to "Everybody says a great many things in a place with one well."
-set item 91 of piece_list to "Gib says the mason must have known my father."
-set item 92 of piece_list to "Odren's spoon stops halfway to his mouth. It stays there for a count of four. It goes on."
-set item 93 of piece_list to "The mason has been dead longer than this house has stood. Eat your barley."
-set item 94 of piece_list to "He did not look at you when he said it."
-set item 95 of piece_list to "Let it drop"
-set item 96 of piece_list to "Press him"
-set item 97 of piece_list to "You let it drop. His shoulders come down a finger's width. He passes you the salt without being asked, which is how he says thank you."
-set item 98 of piece_list to "Who was it a statue of, then? It has a name on it."
-set item 99 of piece_list to "It has a title on it. Titles are for statues. People have names, and the name you want is not in the Hundred."
-set item 100 of piece_list to "The door to that room closes quietly and from the inside."
-set item 101 of piece_list to "The statue is a statue. Ask me about the barley."
-set item 102 of piece_list to "How old are you, anyway? Hobb at the mill says you were old when he was a boy."
-set item 103 of piece_list to "Older than the barley and younger than the bread. Hobb at the mill says a great deal for a man who waters his flour."
-set item 104 of piece_list to "That's not a number."
-set item 105 of piece_list to "It is the only one you are getting at table."
-set item 106 of piece_list to "He almost smiles. The almost lasts longer than the smile would have."
-set item 107 of piece_list to "Still older than the barley."
-set item 108 of piece_list to "The tallymen were at Hinton Marrick before the pear-blossom was off. They're never early. Hobb says they're early."
-set item 109 of piece_list to "This time the spoon does not stop. It stops being a spoon at all: Odren puts it down very gently, like something that might go off."
-set item 110 of piece_list to "Early."
-set item 111 of piece_list to "A fortnight, Hobb says."
-set item 112 of piece_list to "Did Hobb say whether they were counting heads, or counting houses?"
-set item 113 of piece_list to "...Why?"
-set item 114 of piece_list to "No reason. Eat."
-set item 115 of piece_list to "He does not eat. You notice that he does not eat, and he notices that you notice, and neither of you says a word about it."
-set item 116 of piece_list to "Early or late, the tithe is the tithe. Eat."
-set item 117 of piece_list to "I'll wash up."
-set item 118 of piece_list to "You will not. You will go to bed. The hens do not respect grief, and they will not respect a lie-in either."
-set item 119 of piece_list to "Grief? Who's died?"
-set item 120 of piece_list to "Nobody has died. It is a figure of speech. Bed."
-set item 121 of piece_list to "You climb to the loft. Below you a chair scrapes, a bowl is lifted from a page, and a pen begins to write. It writes for a quarter-hour. It stops. It begins again."
-set item 122 of piece_list to "Somewhere past midnight the stove ticks as it cools, and you fall asleep to the sound of an old man trying to say something and not saying it."
-set item 123 of piece_list to "Morning. Odren's list is on the table in his small square hand. One: eggs. Two: the loaf from the hearth-house. Three: the iron hook to Gib to be re-set. Four: turnips from the cellar. Five, struck out: something you cannot read."
-set item 124 of piece_list to "There is no hurry. There is, you notice, no hurry about anything this morning. He has done the washing-up himself."
-set item 125 of piece_list to "Where first?"
-set item 126 of piece_list to "The hearth-house (the loaf)"
-set item 127 of piece_list to "The forge (the hook)"
-set item 128 of piece_list to "The cellar (the turnips)"
-set item 129 of piece_list to "The square"
-set item 130 of piece_list to "Col! Your loaf's in the second rack, and it is not for eating on the way home. Odren hasn't the teeth for a crust you've pulled at."
-set item 131 of piece_list to "It's never lasted to the gate before."
-set item 132 of piece_list to "Then I count that a good record."
-set item 133 of piece_list to "She is square and floury and fifty, and she keeps the Roll for Nether Shilling in a book bound in oilcloth on the end of the counter. She is writing in it now: a new name, a new birth, a child's mother waiting with her hands wrapped in her apron."
-set item 134 of piece_list to "Enrolled and stamped, my duck. She'll be warm every winter of her life. Off you go."
-set item 135 of piece_list to "The mother thanks her three times. Alys writes the date, blots it, closes the book."
-set item 136 of piece_list to "What's the book, exactly? Everyone gets put in it."
-set item 137 of piece_list to "Everyone gets Entered. It's the hearth's blessing on a child. A name, and the oven stays lit."
-set item 138 of piece_list to "I was Entered here, I suppose."
-set item 139 of piece_list to "Alys's hand is on the oilcloth. It does not leave the oilcloth."
-set item 140 of piece_list to "Surely. Surely you were. Mind the loaf, it's hot."
-set item 141 of piece_list to "She answered a question you hadn't quite asked."
-set item 142 of piece_list to "Ask what she means"
-set item 143 of piece_list to "Take the loaf and thank her"
-set item 144 of piece_list to "Surely? Alys, either I was or I wasn't."
-set item 145 of piece_list to "Odren walked into this hearth-house nineteen years ago with a squalling child under his coat and asked for a pennyworth of milk and nothing else. Nothing. He's not asked me for another thing since."
-set item 146 of piece_list to "Whatever else I've done, and I have done a few things, I've never made that man sorry he asked for so little. Take your loaf."
-set item 147 of piece_list to "It is not an answer. It is a very kind person declining to give one."
-set item 148 of piece_list to "Thank you, Alys."
-set item 149 of piece_list to "Go on with you."
-set item 150 of piece_list to "The loaf is warm and heavy. On the crust, pressed in before the bake, is a small round stamp: nine rays and a dot. You have seen it every day of your life and never once read it."
-set item 151 of piece_list to "You've had your loaf, my duck. Go and be useful."
-set item 152 of piece_list to "There he is! The Honourable Statue of Nether Shilling, come to see how real people work."
-set item 153 of piece_list to "I've brought the hook."
-set item 154 of piece_list to "You've brought a hook that's been bent by a man who thinks tools are for hanging things on. Give it here."
-set item 155 of piece_list to "Gib is twenty-two and built like a door. He is the farrier's son, your cousin by some arrangement of aunts that has never been properly explained, and he has the loudest laugh in the Hundred."
-set item 156 of piece_list to "Gib is working the bellows one-handed. He is slower than he looks."
-set item 157 of piece_list to "Take the bellows for him"
-set item 158 of piece_list to "Lean on the doorpost and talk"
-set item 159 of piece_list to "You work the bellows. The coals swell from orange to white, and Gib, who has never accepted help in his life without making a joke of it, says nothing at all, and that is how you know he is grateful."
-set item 160 of piece_list to "Same time tomorrow, then."
-set item 161 of piece_list to "Your old man came by yesterday. Stood there a full quarter-hour. Asked me to hold the mare's head while he looked at her feet."
-set item 162 of piece_list to "And?"
-set item 163 of piece_list to "He didn't look at her feet. He looked at my hands. Like a man pricing a cabbage. Then he nodded and said \"Good,\" and went off."
-set item 164 of piece_list to "That's Odren."
-set item 165 of piece_list to "That's Odren. I'm not saying it was odd. I'm saying it was odd."
-set item 166 of piece_list to "Hook's done. Tell him it's a decent hook, now. Tell him it's a hook a man could be proud of."
-set item 167 of piece_list to "The hook is straight and black and warm in your hand. For a moment, with the forge-light on it, it looks almost like something else."
-set item 168 of piece_list to "Go on. I've the hook done, and my father's looking."
-set item 169 of piece_list to "The cellar steps are steep and wet, and the turnips are in the third bin from the foot. You count the bins aloud, because that is how you were taught not to be afraid."
-set item 170 of piece_list to "Something in the third bin is not a turnip. It rises with a rustle and a smell, and it has a great many opinions about the hour."
-set item 171 of piece_list to "The grain-rat goes over in a heap of spoiled husks. You bag the turnips with a hand that shakes a little and is not ashamed."
-set item 172 of piece_list to "You wake on the cellar steps with a stiff neck. A bag of turnips sits beside you, and a dead rat is on the top step. Odren has been down. He says nothing at all about it, then or later."
-set item 173 of piece_list to "You back up the steps with the rat's complaints at your heels and shut the cellar door on it. The turnips can wait. They have been waiting longer than you."
-set item 174 of piece_list to "The turnips are already in the sack by the door."
-set item 175 of piece_list to "The square is nine cobbles and a well, and a statue on a plinth in the middle that someone has swept this morning."
-set item 176 of piece_list to "It is a figure in a long coat with a blade held point-down in front, both hands on the pommel. The stone face is worn at the nose and chin where children have touched it for luck. It is, you have been told since you could be told things, your face."
-set item 177 of piece_list to "Well, you do look surprised."
-set item 178 of piece_list to "Carved on the plinth, in the careful capitals of a craftsman paid by the letter: THE TALON HELD. THE TALON HOLDS."
-set item 179 of piece_list to "A girl of six comes up beside you and touches the stone nose and then, looking up at you, touches yours. She runs off giggling."
-set item 180 of piece_list to "You look at the stone for a long time. It looks back as it has always done, with an expression you could swear you have worn yourself."
-set item 181 of piece_list to "The stone face looks back. You decide you will not be doing this again today."
-set item 182 of piece_list to "By the time the turnips are in the pot, the light in the window has gone the colour of old tea."
-set item 183 of piece_list to "You went to the square today."
-set item 184 of piece_list to "How did you know?"
-set item 185 of piece_list to "Because you are holding your chin. You do that when you are trying not to be somebody else."
-set item 186 of piece_list to "He does not eat. For a while he does not do anything. The stove ticks."
-set item 187 of piece_list to "I am going to tell you something tonight."
-set item 188 of piece_list to "He says it the way a man puts down a heavy parcel: carefully, at the first level surface."
-set item 189 of piece_list to "It concerns the Covenant. What do they teach you at the hearth-house? Say it as Alys says it."
-set item 190 of piece_list to "That the Three keep the world sealed. The Crown, the Blade and the Hearth. That every child is Entered, every field is tithed, and the Blade stands ready."
-set item 191 of piece_list to "Sealed."
-set item 192 of piece_list to "It is not quite a laugh. It is the shape a laugh leaves on a face when the laugh has gone out of it."
-set item 193 of piece_list to "Sit. No: sit properly. Child, the word they use is not the word. The word is ... the word is a pipe, and you have been ... you are ..."
-set item 194 of piece_list to "He stops. His mouth is still open on the next word. He closes it."
-set item 195 of piece_list to "There is an oath. It is not a clever one. It is only the kind that holds because a man keeps it."
-set item 196 of piece_list to "He is gripping the edge of the table. It does not look like temper."
-set item 197 of piece_list to "Tell him he doesn't have to"
-set item 198 of piece_list to "Say you're listening, as long as it takes"
-set item 199 of piece_list to "You don't have to. Whatever it is. It can wait."
-set item 200 of piece_list to "Relief goes across his face and is gone so fast you might have imagined it, and behind it comes something that looks very like shame."
-set item 201 of piece_list to "Yes. It can wait. You are a kind child."
-set item 202 of piece_list to "I'm listening. I'll sit here until the stove goes out."
-set item 203 of piece_list to "I know you will. That is the trouble with you: you always would."
-set item 204 of piece_list to "He tries again. The sound he makes is the sound of a man lifting a weight he has dropped nineteen years ago and finding it has become part of the floor."
-set item 205 of piece_list to "Nearer two hundred and fifty, if you wanted to know. I have been counting. It has not helped."
-set item 206 of piece_list to "Two hundred and fifty what?"
-set item 207 of piece_list to "Yes. Quite. Go to bed, child."
-set item 208 of piece_list to "Go up. I will see to the stove."
-set item 209 of piece_list to "In the loft you lie with your face to the rafters. Below, a chair scrapes, and a drawer opens, and a page crackles."
-set item 210 of piece_list to "The loft hatch is a hand's width open. Light comes up in a bar."
-set item 211 of piece_list to "Slip to the hatch and listen"
-set item 212 of piece_list to "Turn over and shut your eyes"
-set item 213 of piece_list to "Odren is reading, aloud, to the stove, which is the only audience he has ever trusted."
-set item 214 of piece_list to "\"My dear child. If you are reading this then I am a coward twice over, once for writing it and once for not being here to say it. They told you the Covenant is a seal. It is not a seal. It was never ...\""
-set item 215 of piece_list to "The page goes into the stove. You hear the paper curl and the small tick of ink taking light."
-set item 216 of piece_list to "Forgive me, Alys. I made you lie for nineteen years, and you did it so well that I let myself believe it was only a kindness."
-set item 217 of piece_list to "Then he says your name. Only your name, once, as one says the name of a thing one is trying to remember by heart. You do not know what to do with that, so you do nothing, and are ashamed of it for a long time after."
-set item 218 of piece_list to "You turn over and shut your eyes. You do not hear the stove take whatever he feeds it. You will wish, later, that you had."
-set item 219 of piece_list to "Sleep comes late, and in the grey before dawn you wake once to a sound you cannot place: a very old man crying with his mouth closed."
-set item 220 of piece_list to "The third day is the most ordinary day of your life. It rains for an hour and stops. The hens complain. Odren is cheerful, which should have frightened you more than anything else in the nineteen years."
-set item 221 of piece_list to "Come out to the yard. I have something for you. I should have given it to you at fourteen, and I was afraid you'd cut yourself."
-set item 222 of piece_list to "It is a long bundle wrapped in oilcloth, tied with a farrier's knot. He does not give it to you. He sets it across your hands as if you were a small altar."
-set item 223 of piece_list to "It is yours. It has always been yours. It was never mine to keep, only to hold until you could."
-set item 224 of piece_list to "The oilcloth falls away. The blade is long and plain, with a grey sheen like the inside of a shell. When your fingers close on the grip it is warm. It is warm the way a hand is warm."
-set item 225 of piece_list to "It's ... humming."
-set item 226 of piece_list to "It does that. Do not draw it in the Hundred. Do not tell Alys I gave it to you; she will cry, and then she will tell me what I did wrong, and she will be right."
-set item 227 of piece_list to "Come. A little practice. I will not hurt you. I will be very disappointing, which is worse."
-set item 228 of piece_list to "Better than I did at your age. Better than I did last Tuesday."
-set item 229 of piece_list to "He leans on the pole and breathes like a bellows with a split in it. You have never seen him lose to anything before, and you cannot tell whether he has lost."
-set item 230 of piece_list to "Again. Weight on the back foot. The blade is not a stick, child; it is a sentence. Say it all the way to the end."
-set item 231 of piece_list to "Tonight I will cook. You may sit there and look unsuspicious."
-set item 232 of piece_list to "The supper is good. It is better than good, and he must have been saving the onions since spring."
-set item 233 of piece_list to "Odren watches you eat as if the watching were a kind of meal."
-set item 234 of piece_list to "Tell him he's the only family you have"
-set item 235 of piece_list to "Say you know there's something he couldn't say"
-set item 236 of piece_list to "Say nothing; eat the onions"
-set item 237 of piece_list to "You know you're all I've got."
-set item 238 of piece_list to "I know it. I've known it every day of the nineteen years. Thank you for saying it aloud. It is a hard thing to say. I have not managed it once."
-set item 239 of piece_list to "Whatever it was last night. The thing you couldn't say. I know there was one. It's all right."
-set item 240 of piece_list to "It is not all right. But I thank you for wanting it to be."
-set item 241 of piece_list to "You eat the onions. He watches. Neither of you says a thing, and it is the loudest meal you have ever eaten."
-set item 242 of piece_list to "Whatever you hear tonight, you are to stay in the loft. Promise me."
-set item 243 of piece_list to "He has not asked you for a promise since you were nine."
-set item 244 of piece_list to "Promise"
-set item 245 of piece_list to "Say you can't promise that"
-set item 246 of piece_list to "I promise."
-set item 247 of piece_list to "Good. You will not keep it. But I thank you for the promise, regardless."
-set item 248 of piece_list to "I can't promise that. Not unless you tell me why."
-set item 249 of piece_list to "No. I thought you wouldn't. That is a thing I did right."
-set item 250 of piece_list to "You do not sleep. At some hour past the middle of the night the hens begin to complain, then stop, all at once, as hens do not."
-set item 251 of piece_list to "The back door opens. It is not a creak. Someone has oiled it. You know who, and you know when, and you lie in the dark with all of it."
-set item 252 of piece_list to "Through the loft's small round window you see the yard in blue light. The mare is saddled and tied at the back gate. The gate is open. The path behind it is white in the moon."
-set item 253 of piece_list to "At the front of the house, nine figures stand in the lane in a line. Eight are masked. One is not, and holds a lantern, and has a paper in her other hand."
-set item 254 of piece_list to "You promised. You stay where you are, for exactly as long as it takes you to hear what happens next."
-set item 255 of piece_list to "You come down anyway. A gloved hand takes your collar at the foot of the stair and does not let go, though you have not yet decided to struggle."
-set item 256 of piece_list to "Quiet, now. Quiet. Nobody will hurt you."
-set item 257 of piece_list to "Mr Wace."
-set item 258 of piece_list to "Odren is standing in the middle of the yard in his good coat. It is the one you have seen him wear to funerals."
-set item 259 of piece_list to "Pyle. I thought it would be the Bursar's boy. I'm glad it's someone who reads what she's carrying."
-set item 260 of piece_list to "Reckoner Dorcas Pyle, of the Order's Quarter Office. I have a paper with your name on it, and I'm sorry for the hour."
-set item 261 of piece_list to "Nine letters in nineteen years. All posted at Shepsey. All read. All filed."
-set item 262 of piece_list to "That was tolerated. Filed. A tenth is something else. A man does not buy a quire and ask the price of a courier for no reason, and a man does not keep a stove burning in a warm week for no reason either. A Bursar has judged that you mean to tell."
-set item 263 of piece_list to "I meant to. I did not. I could not. The oath held, God help me."
-set item 264 of piece_list to "Intent is the whole of the Order's jurisdiction, Mr Wace. I am sorry."
-set item 265 of piece_list to "You see the mare. You see the gate."
-set item 266 of piece_list to "I see the mare. I see the gate. I am bound to say I counted on neither."
-set item 267 of piece_list to "You may count on neither. If I ride, you will have to find the child to ask where I went. If I walk to the front, you will not."
-set item 268 of piece_list to "He says it as if it were arithmetic. In a way it is."
-set item 269 of piece_list to "Odren, ride. Go. Odren--"
-set item 270 of piece_list to "Be quiet, child. Be quiet and be warm. I will be done in a moment."
-set item 271 of piece_list to "He turns his back on the open gate and walks to the front of the yard with his hands held out in front of him, wrists together, like a man waiting to be tied."
-set item 272 of piece_list to "Your hands, Mr Wace. There will be no need."
-set item 273 of piece_list to "She cannot meet his eye. Her mouth is a line. Behind her, one of the masked men moves, not fast, with the unhurried competence of a man who does this every quarter."
-set item 274 of piece_list to "It takes less time than it takes to say. There is no sound but the hens."
-set item 275 of piece_list to "The hand at your collar lets go. You do not remember crossing the yard."
-set item 276 of piece_list to "Odren. Odren, look at me."
-set item 277 of piece_list to "He is on his side in the dirt with his good coat under him. His eyes are open and are looking at something a long way off. When they find you they are very clear."
-set item 278 of piece_list to "Find the three relics. The Dole. The Tally. The Pin that waits at Shutwell."
-set item 279 of piece_list to "Reforge the seal."
-set item 280 of piece_list to "He says it with the care of a man reading a line he has rehearsed for years. His eyes are saying something else. You will spend a long time trying to read it."
-set item 281 of piece_list to "Then he is not looking at anything."
-set item 282 of piece_list to "Child."
-set item 283 of piece_list to "Don't call me that."
-set item 284 of piece_list to "The Order does not hold children to the sins of their guardians. You were never on my paper. You will be sent for on Quarter Day. Until then, mind the hearth, and do not do anything clever."
-set item 285 of piece_list to "She folds the paper. She puts it away. She walks out of the gate that was never his way out, and eight masked people go with her."
-set item 286 of piece_list to "For a long time nobody is in the yard but you, the hens, and the man who raised you."
-set item 287 of piece_list to "Gib comes at first light with a spade and a face the colour of tallow. He does not ask what happened. The whole village heard the hens."
-set item 288 of piece_list to "Where, then?"
-set item 289 of piece_list to "Where does he lie?"
-set item 290 of piece_list to "Under the pear tree he planted"
-set item 291 of piece_list to "By the well, where he sat in the evenings"
-set item 292 of piece_list to "You dig under the pear tree. It has never ripened a pear in nineteen years. Odren said it was spite. You say nothing about the tree. Gib says nothing about the tree. It is, between you, a kind of vow."
-set item 293 of piece_list to "You dig by the well, where he sat on the coping with a bowl in his lap and watched the light change. The ground is soft and wet and gives easily, as if it had been expecting him."
-set item 294 of piece_list to "He was a hard old stick. I'd have liked him better if he'd ever said a word to me that wasn't about a horse."
-set item 295 of piece_list to "He said things."
-set item 296 of piece_list to "Did he?"
-set item 297 of piece_list to "Not in words."
-set item 298 of piece_list to "Gib puts the spade down and puts an arm round your shoulders, which is the only thing a person can do at such a time, and he is not good at it, and it is the best thing anyone has done for you."
-set item 299 of piece_list to "Inside, the kitchen is cold. The stove has gone out. It is the first time in your life you have seen it dark."
-set item 300 of piece_list to "You rake the ash to light it, because the house must be warm, and your hand closes on a scrap at the back that the fire did not take: a curl of paper the size of a palm, brown at the edges."
-set item 301 of piece_list to "It is in his small square hand. The first half of every line is gone."
-set item 302 of piece_list to "...ever let them tell you it is a seal."
-set item 303 of piece_list to "It was never a seal. Ask who is paid, and in what coin."
-set item 304 of piece_list to "You are not on the Roll. I made sure of that. It is the only kindness"
-set item 305 of piece_list to "I was ever able to do you, and it was the cruellest, because"
-set item 306 of piece_list to "The paper is warm from the ash. Is it a thing to keep?"
-set item 307 of piece_list to "Keep it"
-set item 308 of piece_list to "Put it back in the fire"
-set item 309 of piece_list to "You fold it twice and put it inside your shirt, over the place where the breath catches."
-set item 310 of piece_list to "You put it back. It takes at once, as if it had been waiting. You will not be able to tell anyone what it said, and you will not be able to stop remembering."
-set item 311 of piece_list to "His old oilskin coat hangs on the peg, heavy with the last rain."
-set item 312 of piece_list to "Take the coat"
-set item 313 of piece_list to "Leave it where he hung it"
-set item 314 of piece_list to "It is too long in the sleeve and smells of onions and tar and pipe-smoke. You turn the cuffs back twice. Something stiff is sewn into the lining under the left arm. You do not look. Not yet."
-set item 315 of piece_list to "You leave it where he hung it. The peg looks smaller without a coat on it, and so do you."
-set item 316 of piece_list to "You stand in the lane with the Talon on your back and the loaf in your hands, and the three words on your tongue like a coin you cannot spend: the Dole, the Tally, the Pin."
-set item 317 of piece_list to "Eleven days. Quarter Day. A paper with someone else's name on it, and a life that was never quite yours."
-set item 318 of piece_list to "There is a harvest festival in Nether Shilling tomorrow. Alys will want you there. Gib will want to talk. Pickett has not yet been found in the beans."
-set item 319 of piece_list to "END OF THE PROLOGUE"
-set item 320 of piece_list to "ACT ONE: THE HUNDRED OF PANNAGE"
-set item 321 of piece_list to "is not written yet."
-set item 322 of piece_list to "Thank you for playing the first part."
-set item 323 of piece_list to "THE STORY SO FAR IS ENDED."
-set item 324 of piece_list to "To read it again, wipe the save from the title screen."
-set story_op_list to 0, 10, 10, 0, 1, 1, 1, 1, 15, 1, 1, 1, 1, 1, 2, 6, 4, 1, 1, 1, 1, 1, 2, 5, 1, 3, 1, 1, 1, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 5, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 3, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 6, 2, 6, 4, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, 1, 1, 3, 1, 1, 3, 1, 5, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 2, 4, 1, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 5, 3, 1, 3, 6, 0, 1, 1, 9, 4, 1, 5, 0, 3, 4, 11, 1, 5, 0, 3, 1, 0, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 1, 1, 3, 1, 3, 0, 1, 6, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 3, 5, 1, 1, 1, 1, 1, 1, 3, 1, 0, 1, 2, 4, 0, 1, 1, 1, 1, 1, 0, 3, 1, 3, 1, 0, 1, 1, 1, 1, 1, 13, 1, 1, 1, 0, 9, 4, 0, 5, 1, 1, 3, 11, 0, 1, 3, 0, 3, 1, 1, 2, 5, 1, 1, 3, 5, 4, 1, 1, 3, 1, 3, 1, 2, 4, 1, 1, 3, 4, 1, 1, 3, 0, 1, 1, 0, 1, 1, 6, 1, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 4, 1, 3, 4, 1, 3, 1, 1, 1, 1, 1, 0, 1, 1, 1, 10, 2, 4, 1, 3, 4, 1, 3, 2, 4, 13, 1, 3, 1, 3, 0, 1, 1, 1, 10, 10, 12
-set story_a_list to 10, 67, 70, 1, 0, 0, 2, 2, 78, 2, 2, 1, 2, 0, 84, 1, 1, 1, 2, 1, 0, 2, 94, 0, 0, 14, 1, 2, 0, 14, 2, 14, 2, 2, 1, 2, 1, 2, 0, 0, 14, 2, 14, 3, 3, 1, 0, 2, 1, 2, 1, 2, 0, 14, 2, 14, 1, 2, 1, 2, 0, 10, 0, 2, 0, 0, 8, 125, 5, 5, 6, 3, 1, 3, 0, 3, 0, 1, 3, 1, 0, 3, 141, 16, 1, 3, 3, 0, 92, 1, 3, 92, 0, 8, 66, 3, 66, 6, 6, 7, 4, 1, 4, 0, 156, 17, 0, 4, 115, 4, 1, 4, 1, 4, 115, 4, 0, 8, 66, 4, 66, 9, 9, 0, 0, 1, 9, 0, 8, 2, 66, 9, 0, 0, 8, 2, 66, 0, 2, 66, 0, 66, 7, 7, 5, 0, 0, 1, 0, 0, 0, 66, 0, 66, 1, 0, 7, 162, 2, 1, 2, 162, 0, 2, 0, 2, 1, 2, 0, 2, 0, 2, 196, 1, 0, 2, 185, 0, 1, 2, 0, 2, 1, 2, 185, 2, 10, 0, 210, 11, 1, 0, 2, 0, 2, 0, 10, 200, 0, 200, 0, 3, 0, 2, 0, 2, 0, 2, 1, 2, 2, 0, 0, 18, 3, 0, 2, 0, 225, 0, 3, 2, 223, 0, 212, 2, 0, 233, 0, 1, 2, 239, 0, 19, 1, 2, 239, 0, 239, 2, 243, 12, 1, 2, 249, 12, 1, 2, 249, 10, 0, 0, 4, 0, 0, 12, 0, 258, 4, 0, 6, 5, 0, 2, 5, 2, 5, 2, 5, 2, 5, 2, 0, 1, 2, 0, 5, 0, 0, 0, 1, 0, 2, 2, 0, 0, 5, 1, 5, 0, 0, 2, 0, 4, 289, 14, 0, 301, 14, 0, 301, 4, 1, 4, 1, 0, 1, 0, 0, 0, 302, 306, 15, 0, 318, 15, 0, 318, 311, 13, 3, 0, 325, 0, 325, 8, 0, 0, 0, 319, 323, 330
-set story_b_list to 0, 3, 4, 1, 74, 75, 76, 77, 0, 79, 80, 81, 82, 83, 4, 1, 1, 89, 90, 91, 92, 93, 2, 1, 97, 0, 98, 99, 100, 0, 101, 0, 1, 1, 102, 103, 104, 105, 106, 1, 0, 107, 0, 1, 1, 108, 109, 110, 111, 112, 113, 114, 115, 0, 116, 0, 117, 118, 119, 120, 121, 0, 122, 1, 123, 124, 3, 4, 1, 1, 1, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 2, 1, 144, 145, 146, 147, 0, 148, 149, 0, 150, 1, 0, 151, 0, 1, 1, 1, 152, 153, 154, 155, 2, 1, 159, 160, 0, 161, 162, 163, 164, 165, 0, 166, 167, 1, 0, 168, 0, 1, 1, 169, 170, 126, 1, 171, 1, 1, 0, 1, 0, 172, 1, 1, 0, 173, 1, 0, 174, 0, 1, 1, 1, 175, 176, 177, 178, 179, 180, 0, 181, 0, 1, 182, 1, 0, 183, 184, 185, 0, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 2, 199, 200, 201, 0, 1, 202, 203, 204, 205, 206, 207, 0, 208, 0, 209, 2, 1, 0, 213, 214, 215, 216, 217, 0, 0, 218, 0, 219, 1, 220, 221, 222, 223, 224, 3, 225, 226, 227, 1, 213, 1, 1, 1, 228, 229, 0, 0, 1, 230, 0, 1, 0, 231, 232, 3, 2, 237, 238, 0, 2, 1, 239, 240, 0, 241, 0, 242, 2, 1, 246, 247, 0, 2, 248, 249, 0, 0, 250, 251, 1, 252, 253, 2, 254, 0, 1, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 1, 287, 288, 2, 1, 292, 0, 2, 293, 0, 294, 295, 296, 297, 298, 1, 299, 300, 301, 4, 2, 1, 309, 0, 2, 310, 0, 2, 1, 2, 314, 0, 315, 0, 1, 316, 317, 318, 4, 2, 0
-set story_c_list to 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 154, 6, 95, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 0, 27, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 140, 0, 0, 0, 131, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 152, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 158, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 219, 0, 25, 0, 0, 0, 0, 0, 25, 0, 0, 25, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 258, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-set story_d_list to 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 212, 0, 46, 0, 0, 0, 0, 0, 46, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-set choice_label_list to 85, 86, 87, 88, 95, 96, 126, 127, 128, 129, 142, 143, 157, 158, 197, 198, 211, 212, 234, 235, 236, 244, 245, 290, 291, 307, 308, 312, 313
-set choice_target_list to 15, 32, 43, 56, 23, 26, 68, 97, 121, 142, 83, 89, 105, 109, 173, 177, 189, 198, 228, 232, 237, 241, 245, 295, 298, 312, 315, 319, 323
-set speaker_portrait_list to 23, 21, 40, 41, 42, 43, 44
-set enemy_health_list to 22, 10
-set enemy_attack_list to 3, 4
-set enemy_experience_list to 8, 6
-set enemy_gold_list to 0, 0
-set enemy_can_flee_list to 0, 1
-set enemy_sprite_list to 24, 2
+set item 7 of piece_list to "[ PICKETT ]"
+set item 8 of piece_list to "[ CORPORAL TENCH ]"
+set item 9 of piece_list to "[ HOB FENNER ]"
+set item 10 of piece_list to "[ HEW COBBOLD ]"
+set item 11 of piece_list to "Odren"
+set item 12 of piece_list to "Grain-rat"
+set item 13 of piece_list to "Mill-rat"
+set item 14 of piece_list to "Hushhound"
+set item 15 of piece_list to "Masked man"
+set item 16 of piece_list to "* "
+set item 17 of piece_list to "* You swing for "
+set item 18 of piece_list to "* Your toll rattles it for "
+set item 19 of piece_list to "* You drink cordial. Health is now "
+set item 20 of piece_list to "* You are too winded to toll."
+set item 21 of piece_list to "* No cordial left."
+set item 22 of piece_list to "* There is no running from this one."
+set item 23 of piece_list to "* You cannot get away!"
+set item 24 of piece_list to " hits you for "
+set item 25 of piece_list to " is beaten."
+set item 26 of piece_list to " blocks the way."
+set item 27 of piece_list to "."
+set item 28 of piece_list to "* (Pick one of the choices below.)"
+set item 29 of piece_list to "[A] Swing    [E] Toll (4 breath)    [H] Cordial x"
+set item 30 of piece_list to "$"
+set item 31 of piece_list to "  L"
+set item 32 of piece_list to "HP "
+set item 33 of piece_list to "BR "
+set item 34 of piece_list to "/"
+set item 35 of piece_list to "* You earn "
+set item 36 of piece_list to " experience and "
+set item 37 of piece_list to " coin."
+set item 38 of piece_list to "* LEVEL UP! You are now level "
+set item 39 of piece_list to "THE SHEET"
+set item 40 of piece_list to "Health   "
+set item 41 of piece_list to "Breath   "
+set item 42 of piece_list to "Attack   "
+set item 43 of piece_list to "Defense  "
+set item 44 of piece_list to "Coin     "
+set item 45 of piece_list to "Exp      "
+set item 46 of piece_list to "Cordial x"
+set item 47 of piece_list to "Time played  "
+set item 48 of piece_list to " h "
+set item 49 of piece_list to " min"
+set item 50 of piece_list to "There is one save on this device and it is written before every step."
+set item 51 of piece_list to "There is no way to take a choice back. To start over, wipe the save from the title screen."
+set item 52 of piece_list to "(Enter to go back)"
+set item 53 of piece_list to "["
+set item 54 of piece_list to "] "
+set item 55 of piece_list to "(Type the number, then Enter.   I: sheet.   Q: quit, the game is saved.)"
+set item 56 of piece_list to "T H E   C H R O N I C L E S   O F"
+set item 57 of piece_list to "T H E   S U N D E R E D   S K Y"
+set item 58 of piece_list to "Does your terminal show colour?  Y for colour, N for plain."
+set item 59 of piece_list to "[Y] Colour    [N] Plain"
+set item 60 of piece_list to "(Up to eight letters, then Enter.   Enter alone: Colet.)"
+set item 61 of piece_list to "There is no saved game on this device."
+set item 62 of piece_list to "[N] Begin a new story    [Q] Quit"
+set item 63 of piece_list to "A saved story is on this device. It saves itself before every step."
+set item 64 of piece_list to "There is one slot only. To see another ending you must wipe it."
+set item 65 of piece_list to "[C] Continue    [W] Wipe the save and begin again    [Q] Quit"
+set item 66 of piece_list to "The save on this device cannot be used: it is damaged, from another machine,"
+set item 67 of piece_list to "or an older copy has been put back over a newer one."
+set item 68 of piece_list to "[W] Wipe it and begin again    [Q] Quit"
+set item 69 of piece_list to "WIPE THE SAVE?  Your story, your choices and your ending will be gone for good."
+set item 70 of piece_list to "Type the word WIPE (capital letters) and press Enter to confirm."
+set item 71 of piece_list to "Anything else cancels."
+set item 72 of piece_list to "The story so far is finished. Thank you for playing."
+set item 73 of piece_list to "(To read it again, wipe the save from the title screen.)"
+set item 74 of piece_list to "THE CHRONICLES OF"
+set item 75 of piece_list to "THE WHISPER-LIGHT TALON"
+set item 76 of piece_list to "THE SUNDERED SKY"
+set item 77 of piece_list to "PROLOGUE"
+set item 78 of piece_list to "THREE NIGHTS"
+set item 79 of piece_list to "Nether Shilling, in the Hundred of Pannage."
+set item 80 of piece_list to "Eleven days before Quarter Day."
+set item 81 of piece_list to "Supper at Odren's table is the same every night: barley, the heel of a loaf, and a silence the old man calls digestion."
+set item 82 of piece_list to "He is a long, grey man with a stoop he apologises for by never sitting down properly. He has raised you since before you could talk. In nineteen years he has not once raised his voice."
+set item 83 of piece_list to "Before the tallymen come, you and I will settle one small thing. A name for the house. A hearth-name, spoken and never written."
+set item 84 of piece_list to "They keep a Roll in this village, and you are not on it. I mean to keep it so. When a stranger asks what to call you, I would like to have an answer ready."
+set item 85 of piece_list to "What will you have Odren call you?"
+set item 86 of piece_list to "$. Good. A name you picked sits better than one handed down. Pask after it, if anyone wants a second half. There is a Pask in every hundred."
+set item 87 of piece_list to "Now. Eat. The barley is not improved by being looked at."
+set item 88 of piece_list to "It's grey."
+set item 89 of piece_list to "It is barley. Barley is grey, and honest, and cheap. Of the three you may pick two."
+set item 90 of piece_list to "Under the spoon-scrape and the stove-tick there is another sound: the scratch of a pen on the dresser, where a letter lies half written under an upturned bowl. He has covered it every night this week."
+set item 91 of piece_list to "You have questions. Odren is eating, which means he is listening."
+set item 92 of piece_list to "Ask about the statue in the square"
+set item 93 of piece_list to "Ask how old he is"
+set item 94 of piece_list to "Say the tallymen are early this year"
+set item 95 of piece_list to "Finish your supper and say nothing"
+set item 96 of piece_list to "The statue in the square. The one with my face. Everybody says it."
+set item 97 of piece_list to "Everybody says a great many things in a place with one well."
+set item 98 of piece_list to "Gib says the mason must have known my father."
+set item 99 of piece_list to "Odren's spoon stops halfway to his mouth. It stays there for a count of four. It goes on."
+set item 100 of piece_list to "The mason has been dead longer than this house has stood. Eat your barley."
+set item 101 of piece_list to "He did not look at you when he said it."
+set item 102 of piece_list to "Let it drop"
+set item 103 of piece_list to "Press him"
+set item 104 of piece_list to "You let it drop. His shoulders come down a finger's width. He passes you the salt without being asked, which is how he says thank you."
+set item 105 of piece_list to "Who was it a statue of, then? It has a name on it."
+set item 106 of piece_list to "It has a title on it. Titles are for statues. People have names, and the name you want is not in the Hundred."
+set item 107 of piece_list to "The door to that room closes quietly and from the inside."
+set item 108 of piece_list to "The statue is a statue. Ask me about the barley."
+set item 109 of piece_list to "How old are you, anyway? Hobb at the mill says you were old when he was a boy."
+set item 110 of piece_list to "Older than the barley and younger than the bread. Hobb at the mill says a great deal for a man who waters his flour."
+set item 111 of piece_list to "That's not a number."
+set item 112 of piece_list to "It is the only one you are getting at table."
+set item 113 of piece_list to "He almost smiles. The almost lasts longer than the smile would have."
+set item 114 of piece_list to "Still older than the barley."
+set item 115 of piece_list to "The tallymen were at Hinton Marrick before the pear-blossom was off. They're never early. Hobb says they're early."
+set item 116 of piece_list to "This time the spoon does not stop. It stops being a spoon at all: Odren puts it down very gently, like something that might go off."
+set item 117 of piece_list to "Early."
+set item 118 of piece_list to "A fortnight, Hobb says."
+set item 119 of piece_list to "Did Hobb say whether they were counting heads, or counting houses?"
+set item 120 of piece_list to "...Why?"
+set item 121 of piece_list to "No reason. Eat."
+set item 122 of piece_list to "He does not eat. You notice that he does not eat, and he notices that you notice, and neither of you says a word about it."
+set item 123 of piece_list to "Early or late, the tithe is the tithe. Eat."
+set item 124 of piece_list to "I'll wash up."
+set item 125 of piece_list to "You will not. You will go to bed. The hens do not respect grief, and they will not respect a lie-in either."
+set item 126 of piece_list to "Grief? Who's died?"
+set item 127 of piece_list to "Nobody has died. It is a figure of speech. Bed."
+set item 128 of piece_list to "You climb to the loft. Below you a chair scrapes, a bowl is lifted from a page, and a pen begins to write. It writes for a quarter-hour. It stops. It begins again."
+set item 129 of piece_list to "Somewhere past midnight the stove ticks as it cools, and you fall asleep to the sound of an old man trying to say something and not saying it."
+set item 130 of piece_list to "Morning. Odren's list is on the table in his small square hand. One: eggs. Two: the loaf from the hearth-house. Three: the iron hook to Gib to be re-set. Four: turnips from the cellar. Five, struck out: something you cannot read."
+set item 131 of piece_list to "There is no hurry. There is, you notice, no hurry about anything this morning. He has done the washing-up himself."
+set item 132 of piece_list to "Where first?"
+set item 133 of piece_list to "The hearth-house (the loaf)"
+set item 134 of piece_list to "The forge (the hook)"
+set item 135 of piece_list to "The cellar (the turnips)"
+set item 136 of piece_list to "The square"
+set item 137 of piece_list to "Col! Your loaf's in the second rack, and it is not for eating on the way home. Odren hasn't the teeth for a crust you've pulled at."
+set item 138 of piece_list to "It's never lasted to the gate before."
+set item 139 of piece_list to "Then I count that a good record."
+set item 140 of piece_list to "She is square and floury and past sixty, and she keeps the Roll for Nether Shilling in a book bound in oilcloth on the end of the counter. She is writing in it now: a new name, a new birth, a child's mother waiting with her hands wrapped in her apron."
+set item 141 of piece_list to "Enrolled and stamped, my duck. She'll be warm every winter of her life. Off you go."
+set item 142 of piece_list to "The mother thanks her three times. Alys writes the date, blots it, closes the book."
+set item 143 of piece_list to "What's the book, exactly? Everyone gets put in it."
+set item 144 of piece_list to "Everyone gets Entered. It's the hearth's blessing on a child. A name, and the oven stays lit."
+set item 145 of piece_list to "I was Entered here, I suppose."
+set item 146 of piece_list to "Alys's hand is on the oilcloth. It does not leave the oilcloth."
+set item 147 of piece_list to "Surely. Surely you were. Mind the loaf, it's hot."
+set item 148 of piece_list to "She answered a question you hadn't quite asked."
+set item 149 of piece_list to "Ask what she means"
+set item 150 of piece_list to "Take the loaf and thank her"
+set item 151 of piece_list to "Surely? Alys, either I was or I wasn't."
+set item 152 of piece_list to "Odren walked into this hearth-house nineteen years ago with a squalling child under his coat and asked for a pennyworth of milk and nothing else. Nothing. He's not asked me for another thing since."
+set item 153 of piece_list to "Whatever else I've done, and I have done a few things, I've never made that man sorry he asked for so little. Take your loaf."
+set item 154 of piece_list to "It is not an answer. It is a very kind person declining to give one."
+set item 155 of piece_list to "Thank you, Alys."
+set item 156 of piece_list to "Go on with you."
+set item 157 of piece_list to "The loaf is warm and heavy. On the crust, pressed in before the bake, is a small round stamp: nine rays and a dot. You have seen it every day of your life and never once read it."
+set item 158 of piece_list to "You've had your loaf, my duck. Go and be useful."
+set item 159 of piece_list to "There he is! The Honourable Statue of Nether Shilling, come to see how real people work."
+set item 160 of piece_list to "I've brought the hook."
+set item 161 of piece_list to "You've brought a hook that's been bent by a man who thinks tools are for hanging things on. Give it here."
+set item 162 of piece_list to "Gib is twenty-two and built like a door. He is the farrier's son, your cousin by some arrangement of aunts that has never been properly explained, and he has the loudest laugh in the Hundred."
+set item 163 of piece_list to "Gib is working the bellows one-handed. He is slower than he looks."
+set item 164 of piece_list to "Take the bellows for him"
+set item 165 of piece_list to "Lean on the doorpost and talk"
+set item 166 of piece_list to "You work the bellows. The coals swell from orange to white, and Gib, who has never accepted help in his life without making a joke of it, says nothing at all, and that is how you know he is grateful."
+set item 167 of piece_list to "Same time tomorrow, then."
+set item 168 of piece_list to "Your old man came by yesterday. Stood there a full quarter-hour. Asked me to hold the mare's head while he looked at her feet."
+set item 169 of piece_list to "And?"
+set item 170 of piece_list to "He didn't look at her feet. He looked at my hands. Like a man pricing a cabbage. Then he nodded and said \"Good,\" and went off."
+set item 171 of piece_list to "That's Odren."
+set item 172 of piece_list to "That's Odren. I'm not saying it was odd. I'm saying it was odd."
+set item 173 of piece_list to "Hook's done. Tell him it's a decent hook, now. Tell him it's a hook a man could be proud of."
+set item 174 of piece_list to "The hook is straight and black and warm in your hand. For a moment, with the forge-light on it, it looks almost like something else."
+set item 175 of piece_list to "Go on. I've the hook done, and my father's looking."
+set item 176 of piece_list to "The cellar steps are steep and wet, and the turnips are in the third bin from the foot. You count the bins aloud, because that is how you were taught not to be afraid."
+set item 177 of piece_list to "Something in the third bin is not a turnip. It rises with a rustle and a smell, and it has a great many opinions about the hour."
+set item 178 of piece_list to "The grain-rat goes over in a heap of spoiled husks. You bag the turnips with a hand that shakes a little and is not ashamed."
+set item 179 of piece_list to "You wake on the cellar steps with a stiff neck. A bag of turnips sits beside you, and a dead rat is on the top step. Odren has been down. He says nothing at all about it, then or later."
+set item 180 of piece_list to "You back up the steps with the rat's complaints at your heels and shut the cellar door on it. The turnips can wait. They have been waiting longer than you."
+set item 181 of piece_list to "The turnips are already in the sack by the door."
+set item 182 of piece_list to "The square is nine cobbles and a well, and a statue on a plinth in the middle that someone has swept this morning."
+set item 183 of piece_list to "It is a figure in a long coat with a blade held point-down in front, both hands on the pommel. The stone face is worn at the nose and chin where children have touched it for luck. It is, you have been told since you could be told things, your face."
+set item 184 of piece_list to "Well, you do look surprised."
+set item 185 of piece_list to "Carved on the plinth, in the careful capitals of a craftsman paid by the letter: THE TALON HELD. THE TALON HOLDS."
+set item 186 of piece_list to "A girl of six comes up beside you and touches the stone nose and then, looking up at you, touches yours. She runs off giggling."
+set item 187 of piece_list to "You look at the stone for a long time. It looks back as it has always done, with an expression you could swear you have worn yourself."
+set item 188 of piece_list to "The stone face looks back. You decide you will not be doing this again today."
+set item 189 of piece_list to "By the time the turnips are in the pot, the light in the window has gone the colour of old tea."
+set item 190 of piece_list to "You went to the square today."
+set item 191 of piece_list to "How did you know?"
+set item 192 of piece_list to "Because you are holding your chin. You do that when you are trying not to be somebody else."
+set item 193 of piece_list to "He does not eat. For a while he does not do anything. The stove ticks."
+set item 194 of piece_list to "I am going to tell you something tonight."
+set item 195 of piece_list to "He says it the way a man puts down a heavy parcel: carefully, at the first level surface."
+set item 196 of piece_list to "It concerns the Covenant. What do they teach you at the hearth-house? Say it as Alys says it."
+set item 197 of piece_list to "That the Three keep the world sealed. The Crown, the Blade and the Hearth. That every child is Entered, every field is tithed, and the Blade stands ready."
+set item 198 of piece_list to "Sealed."
+set item 199 of piece_list to "It is not quite a laugh. It is the shape a laugh leaves on a face when the laugh has gone out of it."
+set item 200 of piece_list to "Sit. No: sit properly. Child, the word they use is not the word. The word is ... the word is a pipe, and you have been ... you are ..."
+set item 201 of piece_list to "He stops. His mouth is still open on the next word. He closes it."
+set item 202 of piece_list to "There is an oath. It is not a clever one. It is only the kind that holds because a man keeps it."
+set item 203 of piece_list to "He is gripping the edge of the table. It does not look like temper."
+set item 204 of piece_list to "Tell him he doesn't have to"
+set item 205 of piece_list to "Say you're listening, as long as it takes"
+set item 206 of piece_list to "You don't have to. Whatever it is. It can wait."
+set item 207 of piece_list to "Relief goes across his face and is gone so fast you might have imagined it, and behind it comes something that looks very like shame."
+set item 208 of piece_list to "Yes. It can wait. You are a kind child."
+set item 209 of piece_list to "I'm listening. I'll sit here until the stove goes out."
+set item 210 of piece_list to "I know you will. That is the trouble with you: you always would."
+set item 211 of piece_list to "He tries again. The sound he makes is the sound of a man lifting a weight he has dropped nineteen years ago and finding it has become part of the floor."
+set item 212 of piece_list to "Nearer two hundred and fifty, if you wanted to know. I have been counting. It has not helped."
+set item 213 of piece_list to "Two hundred and fifty what?"
+set item 214 of piece_list to "Yes. Quite. Go to bed, child."
+set item 215 of piece_list to "Go up. I will see to the stove."
+set item 216 of piece_list to "In the loft you lie with your face to the rafters. Below, a chair scrapes, and a drawer opens, and a page crackles."
+set item 217 of piece_list to "The loft hatch is a hand's width open. Light comes up in a bar."
+set item 218 of piece_list to "Slip to the hatch and listen"
+set item 219 of piece_list to "Turn over and shut your eyes"
+set item 220 of piece_list to "Odren is reading, aloud, to the stove, which is the only audience he has ever trusted."
+set item 221 of piece_list to "\"My dear child. If you are reading this then I am a coward twice over, once for writing it and once for not being here to say it. They told you the Covenant is a seal. It is not a seal. It was never ...\""
+set item 222 of piece_list to "The page goes into the stove. You hear the paper curl and the small tick of ink taking light."
+set item 223 of piece_list to "Forgive me, Alys. I made you lie for nineteen years, and you did it so well that I let myself believe it was only a kindness."
+set item 224 of piece_list to "Then he says your name. Only your name, once, as one says the name of a thing one is trying to remember by heart. You do not know what to do with that, so you do nothing, and are ashamed of it for a long time after."
+set item 225 of piece_list to "You turn over and shut your eyes. You do not hear the stove take whatever he feeds it. You will wish, later, that you had."
+set item 226 of piece_list to "Sleep comes late, and in the grey before dawn you wake once to a sound you cannot place: a very old man crying with his mouth closed."
+set item 227 of piece_list to "The third day is the most ordinary day of your life. It rains for an hour and stops. The hens complain. Odren is cheerful, which should have frightened you more than anything else in the nineteen years."
+set item 228 of piece_list to "Come out to the yard. I have something for you. I should have given it to you at fourteen, and I was afraid you'd cut yourself."
+set item 229 of piece_list to "It is a long bundle wrapped in oilcloth, tied with a farrier's knot. He does not give it to you. He sets it across your hands as if you were a small altar."
+set item 230 of piece_list to "It is yours. It has always been yours. It was never mine to keep, only to hold until you could."
+set item 231 of piece_list to "The oilcloth falls away. The blade is long and plain, with a grey sheen like the inside of a shell. When your fingers close on the grip it is warm. It is warm the way a hand is warm."
+set item 232 of piece_list to "It's ... humming."
+set item 233 of piece_list to "It does that. Do not draw it in the Hundred. Do not tell Alys I gave it to you; she will cry, and then she will tell me what I did wrong, and she will be right."
+set item 234 of piece_list to "Come. A little practice. I will not hurt you. I will be very disappointing, which is worse."
+set item 235 of piece_list to "Better than I did at your age. Better than I did last Tuesday."
+set item 236 of piece_list to "He leans on the pole and breathes like a bellows with a split in it. You have never seen him lose to anything before, and you cannot tell whether he has lost."
+set item 237 of piece_list to "Again. Weight on the back foot. The blade is not a stick, child; it is a sentence. Say it all the way to the end."
+set item 238 of piece_list to "Tonight I will cook. You may sit there and look unsuspicious."
+set item 239 of piece_list to "The supper is good. It is better than good, and he must have been saving the onions since spring."
+set item 240 of piece_list to "Odren watches you eat as if the watching were a kind of meal."
+set item 241 of piece_list to "Tell him he's the only family you have"
+set item 242 of piece_list to "Say you know there's something he couldn't say"
+set item 243 of piece_list to "Say nothing; eat the onions"
+set item 244 of piece_list to "You know you're all I've got."
+set item 245 of piece_list to "I know it. I've known it every day of the nineteen years. Thank you for saying it aloud. It is a hard thing to say. I have not managed it once."
+set item 246 of piece_list to "Whatever it was last night. The thing you couldn't say. I know there was one. It's all right."
+set item 247 of piece_list to "It is not all right. But I thank you for wanting it to be."
+set item 248 of piece_list to "You eat the onions. He watches. Neither of you says a thing, and it is the loudest meal you have ever eaten."
+set item 249 of piece_list to "Whatever you hear tonight, you are to stay in the loft. Promise me."
+set item 250 of piece_list to "He has not asked you for a promise since you were nine."
+set item 251 of piece_list to "Promise"
+set item 252 of piece_list to "Say you can't promise that"
+set item 253 of piece_list to "I promise."
+set item 254 of piece_list to "Good. You will not keep it. But I thank you for the promise, regardless."
+set item 255 of piece_list to "I can't promise that. Not unless you tell me why."
+set item 256 of piece_list to "No. I thought you wouldn't. That is a thing I did right."
+set item 257 of piece_list to "You do not sleep. At some hour past the middle of the night the hens begin to complain, then stop, all at once, as hens do not."
+set item 258 of piece_list to "The back door opens. It is not a creak. Someone has oiled it. You know who, and you know when, and you lie in the dark with all of it."
+set item 259 of piece_list to "Through the loft's small round window you see the yard in blue light. The mare is saddled and tied at the back gate. The gate is open. The path behind it is white in the moon."
+set item 260 of piece_list to "At the front of the house, nine figures stand in the lane in a line. Eight are masked. One is not, and holds a lantern, and has a paper in her other hand."
+set item 261 of piece_list to "You promised. You stay where you are, for exactly as long as it takes you to hear what happens next."
+set item 262 of piece_list to "You come down anyway. A gloved hand takes your collar at the foot of the stair and does not let go, though you have not yet decided to struggle."
+set item 263 of piece_list to "Quiet, now. Quiet. Nobody will hurt you."
+set item 264 of piece_list to "Mr Wace."
+set item 265 of piece_list to "Odren is standing in the middle of the yard in his good coat. It is the one you have seen him wear to funerals."
+set item 266 of piece_list to "Pyle. I thought it would be the Bursar's boy. I'm glad it's someone who reads what she's carrying."
+set item 267 of piece_list to "Reckoner Dorcas Pyle, of the Order's Quarter Office. I have a paper with your name on it, and I'm sorry for the hour."
+set item 268 of piece_list to "Nine letters in nineteen years. All posted at Shepsey. All read. All filed."
+set item 269 of piece_list to "That was tolerated. Filed. A tenth is something else. A man does not buy a quire and ask the price of a courier for no reason, and a man does not keep a stove burning in a warm week for no reason either. A Bursar has judged that you mean to tell."
+set item 270 of piece_list to "I meant to. I did not. I could not. The oath held, God help me."
+set item 271 of piece_list to "Intent is the whole of the Order's jurisdiction, Mr Wace. I am sorry."
+set item 272 of piece_list to "You see the mare. You see the gate."
+set item 273 of piece_list to "I see the mare. I see the gate. I am bound to say I counted on neither."
+set item 274 of piece_list to "You may count on neither. If I ride, you will have to find the child to ask where I went. If I walk to the front, you will not."
+set item 275 of piece_list to "He says it as if it were arithmetic. In a way it is."
+set item 276 of piece_list to "Odren, ride. Go. Odren--"
+set item 277 of piece_list to "Be quiet, child. Be quiet and be warm. I will be done in a moment."
+set item 278 of piece_list to "He turns his back on the open gate and walks to the front of the yard with his hands held out in front of him, wrists together, like a man waiting to be tied."
+set item 279 of piece_list to "Your hands, Mr Wace. There will be no need."
+set item 280 of piece_list to "She cannot meet his eye. Her mouth is a line. Behind her, one of the masked men moves, not fast, with the unhurried competence of a man who does this every quarter."
+set item 281 of piece_list to "It takes less time than it takes to say. There is no sound but the hens."
+set item 282 of piece_list to "The hand at your collar lets go. You do not remember crossing the yard."
+set item 283 of piece_list to "Odren. Odren, look at me."
+set item 284 of piece_list to "He is on his side in the dirt with his good coat under him. His eyes are open and are looking at something a long way off. When they find you they are very clear."
+set item 285 of piece_list to "Find the three relics. The Dole. The Tally. The Pin that waits at Shutwell."
+set item 286 of piece_list to "Reforge the seal."
+set item 287 of piece_list to "He says it with the care of a man reading a line he has rehearsed for years. His eyes are saying something else. You will spend a long time trying to read it."
+set item 288 of piece_list to "Then he is not looking at anything."
+set item 289 of piece_list to "Child."
+set item 290 of piece_list to "Don't call me that."
+set item 291 of piece_list to "The Order does not hold children to the sins of their guardians. You were never on my paper. You will be sent for on Quarter Day. Until then, mind the hearth, and do not do anything clever."
+set item 292 of piece_list to "She folds the paper. She puts it away. She walks out of the gate that was never his way out, and eight masked people go with her."
+set item 293 of piece_list to "For a long time nobody is in the yard but you, the hens, and the man who raised you."
+set item 294 of piece_list to "Gib comes at first light with a spade and a face the colour of tallow. He does not ask what happened. The whole village heard the hens."
+set item 295 of piece_list to "Where, then?"
+set item 296 of piece_list to "Where does he lie?"
+set item 297 of piece_list to "Under the pear tree he planted"
+set item 298 of piece_list to "By the well, where he sat in the evenings"
+set item 299 of piece_list to "You dig under the pear tree. It has never ripened a pear in nineteen years. Odren said it was spite. You say nothing about the tree. Gib says nothing about the tree. It is, between you, a kind of vow."
+set item 300 of piece_list to "You dig by the well, where he sat on the coping with a bowl in his lap and watched the light change. The ground is soft and wet and gives easily, as if it had been expecting him."
+set item 301 of piece_list to "He was a hard old stick. I'd have liked him better if he'd ever said a word to me that wasn't about a horse."
+set item 302 of piece_list to "He said things."
+set item 303 of piece_list to "Did he?"
+set item 304 of piece_list to "Not in words."
+set item 305 of piece_list to "Gib puts the spade down and puts an arm round your shoulders, which is the only thing a person can do at such a time, and he is not good at it, and it is the best thing anyone has done for you."
+set item 306 of piece_list to "Inside, the kitchen is cold. The stove has gone out. It is the first time in your life you have seen it dark."
+set item 307 of piece_list to "You rake the ash to light it, because the house must be warm, and your hand closes on a scrap at the back that the fire did not take: a curl of paper the size of a palm, brown at the edges."
+set item 308 of piece_list to "It is in his small square hand. The first half of every line is gone."
+set item 309 of piece_list to "...ever let them tell you it is a seal."
+set item 310 of piece_list to "It was never a seal. Ask who is paid, and in what coin."
+set item 311 of piece_list to "You are not on the Roll. I made sure of that. It is the only kindness"
+set item 312 of piece_list to "I was ever able to do you, and it was the cruellest, because"
+set item 313 of piece_list to "The paper is warm from the ash. Is it a thing to keep?"
+set item 314 of piece_list to "Keep it"
+set item 315 of piece_list to "Put it back in the fire"
+set item 316 of piece_list to "You fold it twice and put it inside your shirt, over the place where the breath catches."
+set item 317 of piece_list to "You put it back. It takes at once, as if it had been waiting. You will not be able to tell anyone what it said, and you will not be able to stop remembering."
+set item 318 of piece_list to "His old oilskin coat hangs on the peg, heavy with the last rain."
+set item 319 of piece_list to "Take the coat"
+set item 320 of piece_list to "Leave it where he hung it"
+set item 321 of piece_list to "It is too long in the sleeve and smells of onions and tar and pipe-smoke. You turn the cuffs back twice. Something stiff is sewn into the lining under the left arm. You do not look. Not yet."
+set item 322 of piece_list to "You leave it where he hung it. The peg looks smaller without a coat on it, and so do you."
+set item 323 of piece_list to "You stand in the lane with the Talon on your back and the loaf in your hands, and the three words on your tongue like a coin you cannot spend: the Dole, the Tally, the Pin."
+set item 324 of piece_list to "Eleven days. Quarter Day. A paper with someone else's name on it, and a life that was never quite yours."
+set item 325 of piece_list to "There is a harvest festival in Nether Shilling tomorrow. Alys will want you there. Gib will want to talk. Pickett has not yet been found in the beans."
+set item 326 of piece_list to "THE STORY SO FAR IS ENDED."
+set item 327 of piece_list to "To read it again, wipe the save from the title screen."
+set item 328 of piece_list to "ACT ONE"
+set item 329 of piece_list to "THE HUNDRED OF PANNAGE"
+set item 330 of piece_list to "The eve of the Harvest Fair."
+set item 331 of piece_list to "The Hundred of Pannage keeps pigs in its woods and apples in its lanes, and on the eve of the Harvest Fair every gatepost in Nether Shilling wears a ribbon."
+set item 332 of piece_list to "The bunting is up. It is last year's bunting, mended. Somebody has hung it with great care and no spare thread."
+set item 333 of piece_list to "The bees in the Cobbolds' hedge ought to be quiet by now. They are loud. They are the wrong sort of loud, a late loud, as if the summer had not been told it was over."
+set item 334 of piece_list to "And the pears on Harl's tree are still green and hard as door-knobs. In a good year they would be ripe a week ago."
+set item 335 of piece_list to "Nobody mentions either. It is the sort of village where you do not remark on things going wrong, in case they hear you."
+set item 336 of piece_list to "The village is busy and you are not needed anywhere. Where?"
+set item 337 of piece_list to "Hew Cobbold's bean-field (he wants a hand)"
+set item 338 of piece_list to "The forge, to see Gib"
+set item 339 of piece_list to "The hearth-house. Alys said to come"
+set item 340 of piece_list to "There you are. Odren's lad. Odren's, er. I was sorry to hear. Truly."
+set item 341 of piece_list to "Thank you, Hew. You wanted something moved?"
+set item 342 of piece_list to "The scarecrow. Come and look at it. I put it up at planting time, same as every year, and it has not moved. It has not moved at all, that's the trouble. It was a good deal further down the row in spring."
+set item 343 of piece_list to "He leads you between the bean-rows. At the end of the last row a figure stands on a post: sack-cloth head, a hat with a split brim, arms out along a crosspole. The wind is blowing. The arms are not moving with it."
+set item 344 of piece_list to "It's looking at me. I'll not say how I know. I have asked it to stop and it said, very politely, that it would."
+set item 345 of piece_list to "Good morning. Mind the step."
+set item 346 of piece_list to "The voice comes from the sack. It is dry and soft, like someone speaking from the far end of a barn. Nobody near you moves."
+set item 347 of piece_list to "A scarecrow said good morning."
+set item 348 of piece_list to "Answer it politely"
+set item 349 of piece_list to "Take Hew's side. It has to go"
+set item 350 of piece_list to "Say nothing and back away slowly"
+set item 351 of piece_list to "Good morning."
+set item 352 of piece_list to "Thank you. It is a lovely day for it."
+set item 353 of piece_list to "You find that you are smiling, which is not the reaction anyone else in the field is having."
+set item 354 of piece_list to "You back away one step. The sack-cloth head turns to follow you, slowly, the way a sunflower does."
+set item 355 of piece_list to "Please do not be frightened. I was told to stand still. I have been standing still. It is very long."
+set item 356 of piece_list to "...Good morning."
+set item 357 of piece_list to "Good morning. Thank you."
+set item 358 of piece_list to "Hew's right. It talks. It has to be dealt with."
+set item 359 of piece_list to "Please. I would rather not. I have not done anything. I have stood."
+set item 360 of piece_list to "There. Hear that? That's no scarecrow."
+set item 361 of piece_list to "He is holding a billhook and he is not holding it well. He is a man who has been frightened for a week and wishes to have been right about it."
+set item 362 of piece_list to "Pickett has not moved. It sounds very tired."
+set item 363 of piece_list to "Stand between Hew and the post"
+set item 364 of piece_list to "Let Hew do it"
+set item 365 of piece_list to "You step aside. Hew lifts the hook. The scarecrow does not flinch; it does not have the knack."
+set item 366 of piece_list to "Thank you for the loaf you were carrying. I could smell it from here."
+set item 367 of piece_list to "Hew lowers the hook. His hands are shaking. He is a good man, in the way of a man who has never been asked to be anything else, and he cannot do it."
+set item 368 of piece_list to "Take it. Take the thing away, Odren's lad. I'll not have it burned and I'll not have it stay."
+set item 369 of piece_list to "Put it down, Hew. It has been polite to you the whole time."
+set item 370 of piece_list to "It's not a person!"
+set item 371 of piece_list to "It said good morning. Nobody else said good morning to you today."
+set item 372 of piece_list to "He looks at the hook. He looks at the post. He puts the hook down in the dirt, slowly, as if it might go off."
+set item 373 of piece_list to "Take it, then. Take it away from my beans. I'll not have it burned and I'll not have it stay."
+set item 374 of piece_list to "I do not know what I am. I woke up in the spring. Something fell out of the sky onto the post. It was very warm. Then I knew words."
+set item 375 of piece_list to "What words do you know?"
+set item 376 of piece_list to "Good morning. Mind the step. Lovely weather. Is that your dog. I am sorry for your loss. People say them going past. I keep them."
+set item 377 of piece_list to "It says it as one tells a list of treasures."
+set item 378 of piece_list to "Hew called me a picket. It is the pole. I have decided that is my name. Pickett. It has two of the letters. I asked someone to spell it for me."
+set item 379 of piece_list to "It has a name and nowhere to go."
+set item 380 of piece_list to "Give it the heel of your loaf"
+set item 381 of piece_list to "Ask if it would like to come with you"
+set item 382 of piece_list to "Tell it you cannot take it anywhere"
+set item 383 of piece_list to "You break the heel off Alys's loaf and hold it up. A hand of rag and straw comes down off the pole, very slowly, and takes it. The straw fingers are warm."
+set item 384 of piece_list to "Thank you for the loaf. I am keeping the crumb."
+set item 385 of piece_list to "It does not eat. It puts the crust inside its coat, against the sacking where a heart would be, and pats it."
+set item 386 of piece_list to "I am sorry. I cannot take a scarecrow on the road."
+set item 387 of piece_list to "That is quite all right. Thank you. I will stand."
+set item 388 of piece_list to "It puts its arms back along the crosspole. It does it so carefully that you feel it, a long way down, like a stair that is not there."
+set item 389 of piece_list to "You walk four steps away. You stop. You turn around."
+set item 390 of piece_list to "Pickett. Do you know any stories?"
+set item 391 of piece_list to "No. Not one. I would very much like to hear one."
+set item 392 of piece_list to "You come back."
+set item 393 of piece_list to "I am going to Hinton Marrick tomorrow, for the Fair. I would like it if you came."
+set item 394 of piece_list to "I would like it. I have never been further than the end of the row."
+set item 395 of piece_list to "It climbs down off the crosspole one limb at a time, like a person getting out of a long bath. It is taller than you expected. It stands in the bean-row with its split hat and looks at everything."
+set item 396 of piece_list to "Mind. It'll not eat the beans."
+set item 397 of piece_list to "I would not."
+set item 398 of piece_list to "Hew Cobbold watches you leave with his billhook hanging. He shouts after you that he would be obliged if you would not mention where you got it."
+set item 399 of piece_list to "Pickett is waiting at the gate where you left it. It is watching a bee go past, with the attention of a man reading a letter."
+set item 400 of piece_list to "You hear the forge from the lane: a hammer, a shout, the long sizzle of iron going into water, and somebody singing to a horse."
+set item 401 of piece_list to "There he is! Well. There you are. Hang on, Daisy, I'm talking. You've heard, then. Everyone's heard."
+set item 402 of piece_list to "Gib Tarrant is twenty-two, a head taller than his father and built like a barn door that has learned to grin. He has soot on one cheek and a horseshoe in each hand. The horse he is singing to is not impressed by the song."
+set item 403 of piece_list to "Odren. I'm sorry. He was a good one. He gave me a penny every Candlemas for nineteen years and never once told my father."
+set item 404 of piece_list to "I did not know that."
+set item 405 of piece_list to "Course not. It was a secret. That was the point of the penny."
+set item 406 of piece_list to "He puts the shoes down. He wipes his hands on his apron with great care, a man buying time."
+set item 407 of piece_list to "What are you going to do?"
+set item 408 of piece_list to "Gib asks it flatly, without the grin."
+set item 409 of piece_list to "Tell him the truth: Odren sent me away"
+set item 410 of piece_list to "Say you don't know yet"
+set item 411 of piece_list to "Deflect. Ask about Daisy's shoes"
+set item 412 of piece_list to "He told me to find three things and put something right. I do not know what. I will not be coming back to the village for a good while."
+set item 413 of piece_list to "Three things. Not a very helpful number."
+set item 414 of piece_list to "It is the number I have."
+set item 415 of piece_list to "Mm."
+set item 416 of piece_list to "He looks at the horse, the anvil, the bunting through the door. He looks at all of it as if for the last time."
+set item 417 of piece_list to "I do not know yet. Something is expected of me and I have not been told what."
+set item 418 of piece_list to "That's a worse place to be than knowing."
+set item 419 of piece_list to "It is."
+set item 420 of piece_list to "Is Daisy's off-fore loose?"
+set item 421 of piece_list to "Don't. I'll tell you if she's got a loose shoe. I'm asking if you're all right."
+set item 422 of piece_list to "There is nowhere to put the next sentence. You look at the horse for a time. Gib lets you."
+set item 423 of piece_list to "I've never been further than Hinton Marrick."
+set item 424 of piece_list to "I know."
+set item 425 of piece_list to "I've been to Hinton Marrick eleven times. It has a bridge. That is all I can tell you about the world."
+set item 426 of piece_list to "Gib."
+set item 427 of piece_list to "I'm not scared. I'm just standing very close to the door."
+set item 428 of piece_list to "He has already decided. He wants to be told he can."
+set item 429 of piece_list to "Tell him to stay. It will be dangerous"
+set item 430 of piece_list to "Tell him he can come, if he wants"
+set item 431 of piece_list to "Say nothing, and just wait"
+set item 432 of piece_list to "Stay. It is dangerous, and I do not know the half of it. Your father needs you."
+set item 433 of piece_list to "My father needs a second pair of hands and has a third in the shed, which is mine, and I'm not what he needs. I wasn't asking, you know."
+set item 434 of piece_list to "I know."
+set item 435 of piece_list to "Good. We understand each other."
+set item 436 of piece_list to "Come, then. If you want to."
+set item 437 of piece_list to "I thought you'd never ask. I have asked myself eleven times and had it in the neck every time."
+set item 438 of piece_list to "You say nothing. He holds your look for a count of three, then four, and then the grin comes back, slowly, like a tide."
+set item 439 of piece_list to "Right. Right! I'll get my bag. I'll be at the gate at dawn."
+set item 440 of piece_list to "He is already looking for his good boots. Daisy puts her head over the half-door and watches him go with a long, pale look. He kisses her on the nose. She tolerates it."
+set item 441 of piece_list to "Gate. Dawn. Don't be late, and don't be early either, I'll not be dressed."
+set item 442 of piece_list to "Gib is packing and unpacking the same bag. He holds up two shirts and asks which is more heroic. They are the same shirt."
+set item 443 of piece_list to "Not yet, my duck. Come at dusk, once you've seen to your own people. Go on, see Gib and Hew about whatever they want, and then come back and be quiet."
+set item 444 of piece_list to "It is dusk on the eve of the Fair. The hearth-house is closed and the lamps are lit, and the whole village smells of baking: bread, plum, nutmeg, a sweet burnt thing in a pan."
+set item 445 of piece_list to "Shut the door. Not the latch, the bolt. Now sit, and do not touch anything hot, and listen."
+set item 446 of piece_list to "She has a cloth over her arm, and under it something that she is carrying like a sleeping child. Her face has a look you have never seen on it: the look of a woman who has been working up to a sentence for nineteen years."
+set item 447 of piece_list to "Odren did not come to me for much. I told you that. But he came once more, eleven days ago. He asked me to take something out of the oven for you when the time came, and not to ask him why."
+set item 448 of piece_list to "The oven."
+set item 449 of piece_list to "The mother-oven. Forty years I have baked on that floor. Nothing ever goes stale on it, and no loaf ever burned, and none of my hens ever went off lay in a hard winter. I thought it was my good hands."
+set item 450 of piece_list to "She turns back the cloth."
+set item 451 of piece_list to "It is a flat stone, a little bigger than your hand, the colour of a lit window. It is warm. It is not warm as a stone warmed by an oven is warm. It is warm from the inside, like a loaf, like a held hand. On its face is a stamp: nine rays and a dot. You have eaten its print every day of your life."
+set item 452 of piece_list to "The stamp on the crust. It's not mine. I only copy it."
+set item 453 of piece_list to "You are looking at a piece of something very old."
+set item 454 of piece_list to "Take it"
+set item 455 of piece_list to "Turn it over first"
+set item 456 of piece_list to "Ask Alys what it is"
+set item 457 of piece_list to "Alys. What is it?"
+set item 458 of piece_list to "I do not know, my duck. I know that it is warm and that I have been afraid of it for forty years and I have kept the best bread in the Hundred."
+set item 459 of piece_list to "I know that it is the sort of thing that people come for."
+set item 460 of piece_list to "You turn it over. On the back, cut small and very old into the stone, there is a line of letters. They run the wrong way. You have to hold it to the lamp and read it as you would read a word in a window."
+set item 461 of piece_list to "WHAT FEEDS YOU IS FED UPON."
+set item 462 of piece_list to "I never had the letters for that. I only had the thought that it was a warning."
+set item 463 of piece_list to "Of what?"
+set item 464 of piece_list to "I'd tell you, if I knew, and I'd tell you a good deal else."
+set item 465 of piece_list to "The stone is in your hands. For the first time in your life, you are not hungry. The thing that has always sat just under your ribs, the little cold hunger you thought was a part of being awake, has gone quiet, like a dog that has been fed."
+set item 466 of piece_list to "You do not know that this is a piece of a dead god. You know only that it is warm, and that you would not let it go for anything."
+set item 467 of piece_list to "There. It's off my floor, and I'll tell the village the oven wants a new brick, and nobody will believe me and nobody will ask. Wrap it. It does not like the cold."
+set item 468 of piece_list to "She hands you a square of oilcloth. You wrap the stone like a bun and put it inside your shirt, where it stays warm against you for the rest of the night."
+set item 469 of piece_list to "Alys has one more thing. She is holding it out."
+set item 470 of piece_list to "Take the folded paper"
+set item 471 of piece_list to "Ask what it is first"
+set item 472 of piece_list to "An enrolment receipt. The Cobbolds' baby, born at the Michaelmas, entered and stamped. It goes to the Hearth Office in Hinton Marrick for the Fair. I'd give it to the carter, but he'd lose it."
+set item 473 of piece_list to "Is it important?"
+set item 474 of piece_list to "It is a child's name on a piece of paper that says she'll be warm. That is as important as paper gets."
+set item 475 of piece_list to "You put it in your coat. It is very light."
+set item 476 of piece_list to "Eat something. Sleep. Don't let that stone out of your sight, and don't let anyone ask what you've got in your shirt."
+set item 477 of piece_list to "She hugs you, quickly and hard, once, as though she did it only because she had run out of other ways. Her apron smells of flour and woodsmoke. It is the smell of every home you have ever had."
+set item 478 of piece_list to "Go to your Fair. And, my duck. If anyone ever asks me, I never saw a stone."
+set item 479 of piece_list to "You sleep in the loft above the hearth-house, with the oven ticking below you and the stone warm against your ribs. You dream of nothing, for the first time in a week."
+set item 480 of piece_list to "Dawn. The gate. Gib is there before you, in a clean shirt, with a bag the size of a calf and an expression that says he has been there since midnight."
+set item 481 of piece_list to "I'm early. Don't say anything. I couldn't sleep."
+set item 482 of piece_list to "The lane is empty of scarecrows. You hear the road wake up, and nothing speaks to you from the hedge."
+set item 483 of piece_list to "Good morning. Mind the step."
+set item 484 of piece_list to "...Is that Hew's scarecrow."
+set item 485 of piece_list to "It is Pickett. He is coming."
+set item 486 of piece_list to "Right. Right. And it talks."
+set item 487 of piece_list to "I am sorry for your loss. I am keeping the crumb. Lovely weather for it."
+set item 488 of piece_list to "Oh, that is lovely. That is dreadful. I like it. Does it do the whole of the road?"
+set item 489 of piece_list to "Hinton Marrick is eleven miles by the old drove road, through apple-orchards and beech-wood and past a great many places where pigs have been."
+set item 490 of piece_list to "Tell us a story, then. Go on. It's eleven miles."
+set item 491 of piece_list to "What kind of story?"
+set item 492 of piece_list to "Any kind. Pickett wants one. Don't you, Pickett."
+set item 493 of piece_list to "Very much. Thank you."
+set item 494 of piece_list to "Gib wants a story. Pickett wants one very much."
+set item 495 of piece_list to "Tell the one about the cat who owned a mill"
+set item 496 of piece_list to "Tell them about Odren, the real Odren"
+set item 497 of piece_list to "Tell the one about the hungry stone"
+set item 498 of piece_list to "It is a silly story. A cat inherits a mill from a miller who did not know the cat could read. The cat grinds nothing but is paid in butter. It is a poor story and you tell it badly, and Gib laughs until he has to hold the gate."
+set item 499 of piece_list to "Thank you. I will remember it. Mill. Cat. Butter."
+set item 500 of piece_list to "You tell them the true thing: that he ate the heel of every loaf, that he covered his letters with a bowl, that he could not tell a joke and never stopped trying."
+set item 501 of piece_list to "You do not tell them how he died. They are quiet. It is a good quiet. Gib gives you the last of his bread without looking at you, which is what one does."
+set item 502 of piece_list to "Thank you. I will keep him. Not his name. The heel."
+set item 503 of piece_list to "You invent it as you go: a stone in a village oven that is hungry for something it cannot name. The stone is warm against your ribs. You do not say that it is there. Nobody asks how you knew the ending."
+set item 504 of piece_list to "What happens to the stone?"
+set item 505 of piece_list to "I haven't decided."
+set item 506 of piece_list to "I hope it is fed."
+set item 507 of piece_list to "Nobody says anything for a while."
+set item 508 of piece_list to "By noon you can smell Hinton Marrick before you can see it: frying, horses, cider, wet wool, sixty kinds of cheese."
+set item 509 of piece_list to "The Harvest Fair fills the whole of the market-square and spills into the lanes: stalls under striped awnings, horses in the shafts of carts, a bear on a chain that is not a bear but a man in a skin and quite unhappy about it."
+set item 510 of piece_list to "It has a bridge! I told you. It's right there, look."
+set item 511 of piece_list to "Banners of the Hundred hang from every window. Over the market cross a great banner of the Crown hangs, nine rays and a dot, in a gold that has faded to custard."
+set item 512 of piece_list to "Right. Eat first. Then everything."
+set item 513 of piece_list to "The Fair. A hundred things to do. You have time for some."
+set item 514 of piece_list to "Read the quest board by the cross"
+set item 515 of piece_list to "Watch the cheese-roll (Hob Fenner's stall)"
+set item 516 of piece_list to "The wagon of old soldiers in the corner"
+set item 517 of piece_list to "Stay until the lamps are lit"
+set item 518 of piece_list to "Not yet. I haven't had the pie. You don't leave a fair before the pie."
+set item 519 of piece_list to "The quest board by the cross is a plank on two posts, with a number of notices pinned to it in layers, like a shed of old paint. Most are for strayed pigs."
+set item 520 of piece_list to "Three are in the clerk's careful hand and have a coin-mark at the bottom."
+set item 521 of piece_list to "Three notices still have a coin-mark. Take one?"
+set item 522 of piece_list to "RATS in Marrick Mill. A bounty on every tail"
+set item 523 of piece_list to "A RAM that won't leave Tallow Hill. Please fetch"
+set item 524 of piece_list to "PEARS. Harl's pears are not ripe. Is this natural?"
+set item 525 of piece_list to "That is enough. Back to the Fair"
+set item 526 of piece_list to "Marrick Mill is a tall, tired building at the edge of the town with the wheel stopped and the pond gone green. The miller, a thin man named Aldous, meets you at the door with a broom and an apology."
+set item 527 of piece_list to "\"They're big,\" he says. \"Bigger than they were. I don't like it. They look at you.\""
+set item 528 of piece_list to "In the dim of the grain-floor something stirs, and keeps stirring, and comes up out of the sacks the size of a terrier."
+set item 529 of piece_list to "The rat lies still. The miller counts the tail twice, pays you out of a tin, and says very quietly that this is the third that size this month."
+set item 530 of piece_list to "The rat drives you out of the mill door in a flurry of flour. Gib hauls you up by the collar, cheerful and appalled. The miller sighs and says it was a good try."
+set item 531 of piece_list to "You leave the mill at a speed you do not intend to describe. The miller is not surprised."
+set item 532 of piece_list to "Tallow Hill is a green lump outside the town with a stone wall round it and a single ram standing on top. It is a good ram, thick-fleeced, with a bronze bell on a leather collar. It does not graze. It stands, looking south."
+set item 533 of piece_list to "The shepherd, a girl of twelve, says it has stood there for six weeks. \"He won't go home. I've asked him. I've carried him down and he walks back up.\""
+set item 534 of piece_list to "When you walk up the hill, the ram turns and looks at you. It has the kind of look a dog gives you when it hears a car coming a long way off."
+set item 535 of piece_list to "You try to coax it. It does not move. The bell does not ring. You have the strange feeling that if you were to take hold of the bell, something would be taken from the world as well as the ram."
+set item 536 of piece_list to "You leave it alone. The girl is disappointed. You give her a coin for her trouble. It is a very small coin."
+set item 537 of piece_list to "Harl's orchard is outside the town. He takes you down the rows himself, a worried, whiskery old man with a wheelbarrow of windfalls, all of them green."
+set item 538 of piece_list to "\"Every year of my life they're ripe by Michaelmas. Every year. I've put a sprig of rue on the trunk. Nothing.\""
+set item 539 of piece_list to "You taste one. It is as hard and sour as a stone, and then, as you chew, as it goes down, you feel the whole orchard hold its breath."
+set item 540 of piece_list to "Harl says nobody has been to look. He says the Hundred's Reeve says the pear tax has been paid and there can be no complaint. You say you will tell someone. You do not know whom."
+set item 541 of piece_list to "Someone has already taken that notice. There is a pin in the board, and a clean square."
+set item 542 of piece_list to "When you come back to the cross, Gib is on his third pie and the board is shorter by one notice."
+set item 543 of piece_list to "The board is picked clean of anything you want. A new notice has already been pinned over the pears: DEAR SIR, THE CROWN THANKS YOU FOR YOUR PATIENCE."
+set item 544 of piece_list to "ROLL, ROLL, ROLL! Eight pounds of Hinton Marrick's best, down the Cheeseward at noon, and the first man or woman to catch it keeps it! A prize of six coin and a pie! Who'll roll?"
+set item 545 of piece_list to "The Cheeseward is a green hill behind the town, steep enough to be rude. A great cartwheel of cheese sits at the top in a sling. A long line of the foolish and the hopeful is jostling for a place."
+set item 546 of piece_list to "You! Odren's, er. You with the sword. Will you roll for Nether Shilling?"
+set item 547 of piece_list to "Oh, we will, we will. Put me down. I'm quick. I'm very fast. I'm a farrier's son."
+set item 548 of piece_list to "Who should run after the cheese?"
+set item 549 of piece_list to "You run it yourself"
+set item 550 of piece_list to "Let Gib. He is dying to"
+set item 551 of piece_list to "Ask Pickett. It's very patient"
+set item 552 of piece_list to "You run. Of course you run. The cheese goes, and for a moment it is beautiful: eight pounds of rolling rind, a golden wheel taking the hill in great, bouncing, thoughtless leaps."
+set item 553 of piece_list to "You put on speed. You go head over heels twice, take a boy's knee in the ribs, and arrive at the bottom face down in a patch of nettles, a full second behind a woman in a skirt who has the cheese and a look of pure serenity."
+set item 554 of piece_list to "Bad luck, lad. Next year! Here's a pie for your trouble."
+set item 555 of piece_list to "Gib goes down that hill like a landslide with a song on. He loses his boots at the second bounce, his hat at the third and his dignity at the fourth. He ends up under the cheese, on his back, whooping, with his arms around it like a man who has caught a wife."
+set item 556 of piece_list to "First! Six coin and a pie to the young fool from Nether Shilling!"
+set item 557 of piece_list to "I'M A HERO. Tell my father. Tell everybody. I'm a hero of the Hundred of Pannage and I have a cheese."
+set item 558 of piece_list to "Pickett stands at the top of the hill, very upright, with its hat on straight, and listens to the shouting with great interest. The bell rings."
+set item 559 of piece_list to "It does not run. It walks. It walks all the way down the Cheeseward, not fast, saying good morning to everybody it passes, and the cheese, which has had a bad day, stops against its shin."
+set item 560 of piece_list to "...Well. It's caught. I'll not say it's not caught. That's the rule. Six coin and a pie, and I'd like to hear no complaints."
+set item 561 of piece_list to "Thank you. Is it a prize? I would like to share it."
+set item 562 of piece_list to "It gives the cheese to a small boy at the foot of the hill, who is overcome. The boy's mother is not sure whether to thank it or to take him home."
+set item 563 of piece_list to "The whole market is laughing and the sun is out. For a quarter of an hour you forget what you are carrying. Nobody knows what you are carrying. You are three people eating pie in a field."
+set item 564 of piece_list to "Next year, lad. Come back next year!"
+set item 565 of piece_list to "In the shade at the corner of the square stands a carrier's wagon with the tilt up and six men sitting on the tailboard, eating bread without hurrying. They have a faded uniform in common, red once, and a way of sitting that says they have done this for a very long time."
+set item 566 of piece_list to "Mind the step. Corporal Tench, of the Ninepenny Foot. Sit down if you've a mind. We don't bite. We can't afford to."
+set item 567 of piece_list to "He is fifty or so, lean as a rake, with the old soldier's habit of looking at your boots first and your face second."
+set item 568 of piece_list to "You'll have the look of someone who can write. Or someone with a sword, which is as good. We're on our way home on a furlough nobody has paid for."
+set item 569 of piece_list to "Corporal Tench has a long face and a short ration."
+set item 570 of piece_list to "Ask about the Foot"
+set item 571 of piece_list to "Ask what he wants"
+set item 572 of piece_list to "Offer him your pie"
+set item 573 of piece_list to "Have my pie. I have had enough."
+set item 574 of piece_list to "That is the best offer I have had this week, and I've had the colonel's. Thank you."
+set item 575 of piece_list to "He splits it six ways with a knife and a respect for exactness that no cook ever managed."
+set item 576 of piece_list to "We're the Ninepenny Foot. The Crown's infantry. Ninepence a day and a share of the marrow-warm bread, which is to say bread that's warm, which is the sort of bread that costs us ninepence a day."
+set item 577 of piece_list to "We've been in Slagmouth four winters. Do you know what it is to be cold in a barracks and be told the stoves are throttled? For the good of the pipe?"
+set item 578 of piece_list to "What pipe?"
+set item 579 of piece_list to "That's what I said. Nobody will tell me what pipe."
+set item 580 of piece_list to "The truth of it is, we're owed. Eleven months, the six of us. A sergeant wrote it down once, and it went to the Paymaster, and he lost it, and the Paymaster's clerk, a bloodless man, said it was in the Tally. I'd like to know what that means."
+set item 581 of piece_list to "You've the look of a lad who'll go where we can't. If you're ever in Slagmouth, in the Liberty, ask for the paymaster's hut, and have a word. About the pay. Just a word. A word from someone who hasn't got a number."
+set item 582 of piece_list to "He is not asking for charity. He is asking for a word."
+set item 583 of piece_list to "Promise to have a word"
+set item 584 of piece_list to "Say you cannot promise what you cannot keep"
+set item 585 of piece_list to "He writes your name in the margin of a little greasy book, with the date, and then crosses it out and writes it again, as if to be sure."
+set item 586 of piece_list to "Good lad. That's one honest promise in this Fair. I'll hold you to it."
+set item 587 of piece_list to "You feel the promise settle on your shoulders like a coat, a small, plain, entirely real weight. You are not sure it will be easy to carry."
+set item 588 of piece_list to "I cannot promise that. I do not know where I will be."
+set item 589 of piece_list to "No. Fair's fair. I'd rather a man said so."
+set item 590 of piece_list to "He gives you a grim sort of nod, one that has an apology in it, for having asked."
+set item 591 of piece_list to "The men in the wagon watch you go. One of them lifts a hand, and then puts it down, as if lifting it were too expensive."
+set item 592 of piece_list to "Mind the step. Remember me to someone with a bigger voice."
+set item 593 of piece_list to "The sun goes down on the Harvest Fair. The stalls light their lanterns, one by one, until the whole square is a bowl of small gold flames. Somewhere a fiddler starts up. Somebody begins a dance."
+set item 594 of piece_list to "Do you know I've not thought about anything in three hours? Isn't that a wonderful thing?"
+set item 595 of piece_list to "It is the best evening of your life. You are fully aware of it, and aware of how the awareness feels, the way one is aware of a tooth that has stopped aching."
+set item 596 of piece_list to "And then the music stops. It does not stop as music stops, with a bar and a pause. It stops as if someone had put a hand over every instrument at once."
+set item 597 of piece_list to "There is no sound. The fiddler is still sawing. His mouth is open. You can see the bow moving. Nothing comes out."
+set item 598 of piece_list to "...I've gone deaf."
+set item 599 of piece_list to "A silence is moving through the square, from the north, and it has a shape. It comes between the stalls at the height of a child's chest, white-eyed, long in the muzzle, soundless as a snowfall."
+set item 600 of piece_list to "A dog. It is not a dog. Its paws leave no print. Where it passes, the lantern flames shiver and go out, one after another, like a held breath."
+set item 601 of piece_list to "Hello. I am sorry. You are very quiet."
+set item 602 of piece_list to "It says this to the hound with total kindness. The hound turns its pale eyes to the scarecrow and stands very still, and for a moment you think nothing will happen."
+set item 603 of piece_list to "The hound lowers its head. It has no sound to make, so it makes the shape of one: a snarl with no air in it. And it comes."
+set item 604 of piece_list to "The hound falls. It does not howl. It lies in the dust of the square, and its pale eyes go dark, and the silence lifts all at once, with a roar of noise like surf breaking: people screaming, glasses dropping, the fiddler's bow on the string."
+set item 605 of piece_list to "Where it lay, there is only a smear of something like ash, and a single rime of frost on the cobbles that goes at once. Nothing else. A good dog would have left a body."
+set item 606 of piece_list to "What. WHAT was that."
+set item 607 of piece_list to "I do not know."
+set item 608 of piece_list to "You do. You have the face. The face of a person who is going to tell me later."
+set item 609 of piece_list to "He is right. You do. You will. You do not tell him now."
+set item 610 of piece_list to "The silence closes in. The hound has you down, and for a long moment there is nothing, a roaring in the blood and no sound, and the white eyes over you, patient."
+set item 611 of piece_list to "And then Gib hits it with a ham. A whole ham, off a stall, with both hands. The hound falls over. It gets up. Pickett, or Gib, or the whole of the fair, drives it into the dark."
+set item 612 of piece_list to "When it is over you cannot say who did what. People are shouting, and one man is on his knees thanking the saints for his hearing. You sit in the dust and laugh until it hurts."
+set item 613 of piece_list to "It is when the crowd has begun to breathe again that you notice the men at the edge of the square."
+set item 614 of piece_list to "Eight of them. They wear grey coats, and the grey is not the grey of the town but a dead flat grey like fog on a window. Their faces are covered, each by a plain mask of pale cloth with the eyes cut out."
+set item 615 of piece_list to "They are not shouting. They are not hurrying. They are walking into the market in a line, and the people are making room for them without knowing why."
+set item 616 of piece_list to "Bring the one with the sword. There's no name to ask for. There is no name on the Roll. Bring the one who has been carrying a hearth-stone in their shirt."
+set item 617 of piece_list to "...Run."
+set item 618 of piece_list to "Gib."
+set item 619 of piece_list to "Run. Now. Run, and I'll come after."
+set item 620 of piece_list to "He has put himself between you and the line of grey coats, with a poker he took from nowhere. He looks very young. He is not scared, he said. He is only standing very close to the door."
+set item 621 of piece_list to "The Reckoners have not drawn a weapon. They don't need to."
+set item 622 of piece_list to "Stand and fight beside Gib"
+set item 623 of piece_list to "Take Gib by the arm and run"
+set item 624 of piece_list to "You take Gib by the collar and you run. For a moment he resists, and then he doesn't. You go through the crowd at the back of the square like a pair of boys with a stolen cake."
+set item 625 of piece_list to "Behind you the line of grey coats is still walking. They do not hurry. They never hurry. It is the most frightening thing you have ever seen."
+set item 626 of piece_list to "You draw the Talon. It does not feel like a blade, or not like any blade you have held. It feels like something lent."
+set item 627 of piece_list to "A pity. It would have been cleaner."
+set item 628 of piece_list to "The first of the grey coats goes down on his knees. The others do not stop. The one on his knees looks up at you through the eye-holes, and says quite kindly:"
+set item 629 of piece_list to "That's one. There are seven."
+set item 630 of piece_list to "You do not wait to be told twice. Gib has you by the sleeve. You run."
+set item 631 of piece_list to "You are on your back, and the sky is a very long way up. A grey hand takes the Talon from you, looks at it, and hands it back, as one returns a coin to a child."
+set item 632 of piece_list to "Not yet. The Quarter Day, they said. We only came for the stone. That is not for us to ask of you."
+set item 633 of piece_list to "And then Gib hits him with a stool. And then there is a great deal of running."
+set item 634 of piece_list to "You do not remember choosing to run. You remember the sound of your own boots. You remember Gib's face."
+set item 635 of piece_list to "You run until the town is only a glow behind the trees and the music is gone. The Pannage woods are old, wide-trunked beech and oak, with pig-tracks between them. You stop in a hollow beside a fallen tree and your lungs hang out of you like a dog's tongue."
+set item 636 of piece_list to "I told you I wasn't scared. I'd like to retract that."
+set item 637 of piece_list to "It is only the two of you. You listen for a long time, and nobody follows."
+set item 638 of piece_list to "Good evening. I have found you. I walked. It was a very long way."
+set item 639 of piece_list to "You WALKED. Through all of that."
+set item 640 of piece_list to "Nobody stopped me. I do not think they could see me. I was holding very still."
+set item 641 of piece_list to "It sits down by the fallen tree. It takes the crust of bread out of its coat and checks that it is there. It is."
+set item 642 of piece_list to "You take the Dole out of your shirt. It is warm in your hands, and in the dark it gives off the faintest light, like the last of an oven. All three of you look at it."
+set item 643 of piece_list to "That's what they wanted."
+set item 644 of piece_list to "Yes."
+set item 645 of piece_list to "Odren's three things."
+set item 646 of piece_list to "The first of them."
+set item 647 of piece_list to "Then there are two more, and they'll be after us for both. Well. At least I know what I'm standing next to."
+set item 648 of piece_list to "In the coat's lining, under your left arm, the stiff thing you did not look at is still there. You touch it again. It crackles. You are not ready. It can wait one more night."
+set item 649 of piece_list to "The Hundred of Pannage lies behind you. In front is the long way south and east, to a place where the sea is a field and the field is a debt."
+set item 650 of piece_list to "END OF ACT ONE"
+set item 651 of piece_list to "THE HUNDRED OF PANNAGE"
+set item 652 of piece_list to "ACT TWO: THE SOKE OF SALTERNS"
+set item 653 of piece_list to "is not written yet."
+set item 654 of piece_list to "Thank you for playing."
+set story_op_list to 0, 10, 10, 0, 1, 1, 1, 1, 15, 1, 1, 1, 1, 1, 2, 6, 4, 1, 1, 1, 1, 1, 2, 5, 1, 3, 1, 1, 1, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 5, 3, 1, 3, 6, 4, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 3, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 6, 2, 6, 4, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, 1, 1, 3, 1, 1, 3, 1, 5, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 2, 4, 1, 1, 3, 1, 1, 1, 1, 1, 3, 1, 1, 5, 3, 1, 3, 6, 0, 1, 1, 9, 4, 1, 5, 0, 3, 4, 11, 1, 5, 0, 3, 1, 0, 3, 1, 3, 6, 4, 0, 1, 1, 1, 1, 1, 1, 3, 1, 3, 0, 1, 6, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 3, 5, 1, 1, 1, 1, 1, 1, 3, 1, 0, 1, 2, 4, 0, 1, 1, 1, 1, 1, 0, 3, 1, 3, 1, 0, 1, 1, 1, 1, 1, 13, 1, 1, 1, 0, 9, 4, 0, 5, 1, 1, 3, 11, 0, 1, 3, 0, 3, 1, 1, 2, 5, 1, 1, 3, 5, 4, 1, 1, 3, 1, 3, 1, 2, 4, 1, 1, 3, 4, 1, 1, 3, 0, 1, 1, 0, 1, 1, 6, 1, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 2, 4, 1, 3, 4, 1, 3, 1, 1, 1, 1, 1, 0, 1, 1, 1, 10, 2, 4, 1, 3, 4, 1, 3, 2, 4, 13, 1, 3, 1, 3, 0, 1, 1, 1, 3, 10, 12, 10, 0, 1, 1, 1, 1, 1, 6, 2, 6, 4, 5, 0, 1, 1, 1, 1, 1, 0, 1, 1, 2, 1, 1, 1, 3, 1, 1, 1, 1, 3, 1, 1, 1, 1, 2, 1, 1, 1, 1, 3, 5, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 2, 4, 5, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 4, 5, 1, 3, 1, 3, 6, 4, 5, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 5, 1, 1, 1, 1, 1, 3, 5, 1, 1, 1, 3, 1, 1, 1, 3, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 3, 5, 1, 1, 3, 5, 1, 1, 3, 4, 5, 1, 1, 3, 1, 3, 7, 4, 5, 3, 0, 1, 3, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 3, 1, 1, 1, 1, 1, 3, 4, 1, 1, 1, 1, 2, 1, 1, 1, 3, 4, 1, 1, 5, 1, 1, 11, 1, 3, 0, 1, 1, 6, 1, 3, 0, 1, 1, 1, 1, 1, 1, 5, 5, 3, 1, 1, 1, 1, 1, 2, 5, 5, 1, 1, 3, 5, 5, 1, 1, 1, 3, 5, 5, 1, 1, 1, 1, 1, 3, 1, 0, 1, 1, 1, 1, 6, 2, 6, 1, 3, 6, 4, 5, 1, 1, 2, 6, 4, 0, 1, 1, 1, 9, 1, 14, 0, 3, 1, 11, 0, 3, 1, 0, 3, 6, 4, 0, 1, 1, 1, 1, 1, 14, 0, 3, 6, 4, 1, 1, 1, 1, 3, 1, 3, 1, 3, 1, 3, 6, 4, 5, 0, 1, 1, 1, 1, 2, 4, 1, 1, 1, 14, 5, 3, 4, 5, 1, 1, 14, 1, 3, 4, 5, 1, 1, 1, 14, 1, 1, 3, 1, 3, 1, 3, 6, 4, 5, 0, 1, 1, 1, 1, 2, 14, 1, 1, 1, 3, 1, 1, 1, 1, 3, 1, 1, 2, 4, 1, 1, 1, 3, 1, 1, 1, 3, 1, 3, 1, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 6, 3, 0, 1, 1, 3, 1, 9, 4, 1, 1, 1, 1, 1, 1, 3, 1, 1, 11, 1, 3, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 5, 1, 1, 3, 5, 1, 1, 9, 1, 1, 1, 3, 1, 1, 1, 11, 3, 1, 3, 0, 1, 1, 6, 1, 3, 0, 1, 1, 1, 1, 5, 3, 1, 1, 1, 1, 1, 1, 6, 3, 1, 3, 1, 10, 3
+set story_a_list to 10, 74, 77, 1, 0, 0, 2, 2, 85, 2, 2, 1, 2, 0, 91, 1, 1, 1, 2, 1, 0, 2, 101, 0, 0, 14, 1, 2, 0, 14, 2, 14, 2, 2, 1, 2, 1, 2, 0, 0, 14, 2, 14, 3, 3, 1, 0, 2, 1, 2, 1, 2, 0, 14, 2, 14, 1, 2, 1, 2, 0, 10, 0, 2, 0, 0, 8, 132, 5, 5, 6, 3, 1, 3, 0, 3, 0, 1, 3, 1, 0, 3, 148, 16, 1, 3, 3, 0, 92, 1, 3, 92, 0, 8, 66, 3, 66, 6, 6, 7, 4, 1, 4, 0, 163, 17, 0, 4, 115, 4, 1, 4, 1, 4, 115, 4, 0, 8, 66, 4, 66, 9, 9, 0, 0, 1, 9, 0, 8, 2, 66, 9, 0, 0, 8, 2, 66, 0, 2, 66, 0, 66, 7, 7, 5, 0, 0, 1, 0, 0, 0, 66, 0, 66, 1, 0, 7, 162, 2, 1, 2, 162, 0, 2, 0, 2, 1, 2, 0, 2, 0, 2, 203, 1, 0, 2, 185, 0, 1, 2, 0, 2, 1, 2, 185, 2, 10, 0, 217, 11, 1, 0, 2, 0, 2, 0, 10, 200, 0, 200, 0, 3, 0, 2, 0, 2, 0, 2, 1, 2, 2, 0, 0, 18, 3, 0, 2, 0, 225, 0, 3, 2, 223, 0, 212, 2, 0, 240, 0, 1, 2, 239, 0, 19, 1, 2, 239, 0, 239, 2, 250, 12, 1, 2, 249, 12, 1, 2, 249, 10, 0, 0, 4, 0, 0, 12, 0, 258, 4, 0, 6, 5, 0, 2, 5, 2, 5, 2, 5, 2, 5, 2, 0, 1, 2, 0, 5, 0, 0, 0, 1, 0, 2, 2, 0, 0, 5, 1, 5, 0, 0, 2, 0, 4, 296, 14, 0, 301, 14, 0, 301, 4, 1, 4, 1, 0, 1, 0, 0, 0, 309, 313, 15, 0, 318, 15, 0, 318, 318, 13, 3, 0, 325, 0, 325, 8, 0, 0, 0, 332, 326, 330, 328, 8, 0, 0, 0, 0, 0, 23, 336, 24, 24, 23, 11, 10, 1, 10, 0, 10, 11, 7, 0, 347, 1, 7, 0, 380, 0, 7, 1, 7, 380, 1, 7, 10, 0, 362, 0, 7, 0, 10, 380, 21, 1, 10, 1, 0, 10, 380, 7, 1, 7, 0, 7, 379, 30, 21, 0, 7, 0, 400, 1, 7, 0, 0, 1, 7, 0, 400, 1, 7, 0, 10, 7, 28, 21, 0, 339, 0, 339, 25, 25, 23, 7, 0, 4, 0, 4, 1, 4, 0, 4, 408, 20, 1, 4, 1, 4, 0, 440, 20, 1, 4, 1, 440, 1, 4, 0, 440, 4, 1, 4, 1, 4, 428, 1, 4, 1, 4, 459, 20, 1, 4, 459, 20, 0, 4, 459, 29, 20, 0, 4, 339, 0, 339, 23, 26, 23, 474, 6, 3, 339, 474, 6, 0, 3, 0, 3, 1, 3, 0, 0, 3, 453, 1, 3, 3, 489, 0, 0, 3, 1, 3, 495, 27, 0, 0, 3, 0, 469, 3, 1, 3, 505, 31, 0, 3, 22, 0, 3, 0, 0, 514, 8, 0, 4, 28, 0, 530, 8, 7, 4, 1, 4, 7, 4, 21, 20, 530, 0, 4, 1, 4, 7, 494, 21, 20, 0, 7, 555, 21, 20, 0, 0, 7, 555, 21, 20, 0, 4, 1, 7, 0, 555, 0, 12, 0, 4, 0, 4, 33, 513, 33, 4, 561, 34, 34, 33, 0, 0, 521, 38, 38, 9, 0, 0, 0, 2, 0, 1, 12, 610, 0, 0, 12, 610, 0, 12, 610, 37, 37, 13, 0, 0, 0, 0, 0, 1, 12, 610, 39, 39, 0, 0, 0, 0, 610, 0, 571, 0, 571, 0, 561, 35, 35, 33, 12, 9, 0, 9, 4, 548, 41, 0, 0, 9, 1, 20, 646, 41, 20, 0, 9, 1, 4, 646, 41, 21, 0, 0, 9, 1, 7, 0, 646, 0, 561, 9, 561, 36, 36, 33, 12, 0, 8, 0, 8, 569, 1, 1, 8, 0, 669, 8, 8, 1, 8, 669, 8, 8, 582, 40, 0, 8, 0, 681, 1, 8, 0, 681, 0, 561, 8, 561, 14, 0, 4, 0, 0, 0, 4, 0, 0, 28, 700, 14, 7, 0, 700, 0, 3, 42, 0, 0, 4, 1, 4, 0, 715, 0, 0, 0, 0, 715, 14, 0, 0, 0, 6, 4, 1, 4, 0, 621, 20, 0, 0, 744, 20, 0, 6, 4, 0, 6, 0, 744, 0, 6, 0, 0, 744, 0, 744, 13, 0, 4, 28, 0, 757, 13, 7, 4, 7, 0, 21, 757, 0, 4, 1, 4, 1, 4, 13, 767, 0, 767, 0, 650, 330
+set story_b_list to 0, 3, 4, 1, 81, 82, 83, 84, 0, 86, 87, 88, 89, 90, 4, 1, 1, 96, 97, 98, 99, 100, 2, 1, 104, 0, 105, 106, 107, 0, 108, 0, 1, 1, 109, 110, 111, 112, 113, 1, 0, 114, 0, 1, 1, 115, 116, 117, 118, 119, 120, 121, 122, 0, 123, 0, 124, 125, 126, 127, 128, 0, 129, 1, 130, 131, 3, 4, 1, 1, 1, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 2, 1, 151, 152, 153, 154, 0, 155, 156, 0, 157, 1, 0, 158, 0, 1, 1, 1, 159, 160, 161, 162, 2, 1, 166, 167, 0, 168, 169, 170, 171, 172, 0, 173, 174, 1, 0, 175, 0, 1, 1, 176, 177, 126, 1, 178, 1, 1, 0, 1, 0, 179, 1, 1, 0, 180, 1, 0, 181, 0, 1, 1, 1, 182, 183, 184, 185, 186, 187, 0, 188, 0, 1, 189, 1, 0, 190, 191, 192, 0, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 2, 206, 207, 208, 0, 1, 209, 210, 211, 212, 213, 214, 0, 215, 0, 216, 2, 1, 0, 220, 221, 222, 223, 224, 0, 0, 225, 0, 226, 1, 227, 228, 229, 230, 231, 3, 232, 233, 234, 1, 213, 1, 1, 1, 235, 236, 0, 0, 1, 237, 0, 1, 0, 238, 239, 3, 2, 244, 245, 0, 2, 1, 246, 247, 0, 248, 0, 249, 2, 1, 253, 254, 0, 2, 255, 256, 0, 0, 257, 258, 1, 259, 260, 2, 261, 0, 1, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 1, 294, 295, 2, 1, 299, 0, 2, 300, 0, 301, 302, 303, 304, 305, 1, 306, 307, 308, 4, 2, 1, 316, 0, 2, 317, 0, 2, 1, 2, 321, 0, 322, 0, 1, 323, 324, 325, 0, 2, 0, 3, 1, 331, 332, 333, 334, 335, 3, 3, 1, 1, 1, 1, 340, 341, 342, 343, 344, 1, 345, 346, 3, 351, 352, 353, 0, 354, 355, 356, 357, 0, 358, 359, 360, 361, 2, 365, 366, 367, 368, 0, 2, 369, 370, 371, 372, 373, 0, 374, 375, 376, 377, 378, 3, 1, 1, 383, 384, 385, 0, 386, 387, 388, 389, 390, 391, 392, 0, 393, 394, 395, 396, 397, 1, 2, 398, 0, 399, 0, 1, 1, 1, 1, 400, 401, 402, 403, 404, 405, 406, 407, 3, 2, 412, 413, 414, 415, 416, 0, 1, 417, 418, 419, 0, 420, 421, 422, 0, 423, 424, 425, 426, 427, 3, 432, 433, 434, 435, 0, 1, 436, 437, 0, 1, 438, 439, 0, 1, 1, 440, 441, 0, 442, 0, 2, 1, 1, 0, 1, 443, 0, 0, 1, 444, 445, 446, 447, 448, 449, 450, 451, 452, 3, 457, 458, 459, 0, 460, 461, 462, 463, 464, 0, 1, 465, 466, 467, 468, 2, 472, 473, 474, 0, 1, 475, 476, 2, 477, 478, 0, 479, 0, 1, 480, 481, 1, 482, 0, 49, 483, 484, 485, 486, 487, 488, 1, 1, 0, 489, 490, 491, 492, 493, 3, 1, 1, 498, 499, 0, 1, 1, 500, 501, 502, 0, 1, 1, 503, 504, 505, 506, 507, 0, 508, 1, 509, 510, 511, 512, 3, 4, 2, 518, 0, 1, 1, 1, 519, 520, 4, 1, 1, 1, 526, 527, 528, 579, 529, 4, 1, 0, 530, 0, 1, 0, 531, 1, 0, 1, 1, 1, 532, 533, 534, 535, 536, -1, 1, 0, 1, 1, 537, 538, 539, 540, 0, 541, 0, 542, 0, 543, 0, 1, 1, 1, 1, 544, 545, 546, 547, 3, 1, 552, 553, 554, 1, 1, 0, 2, 2, 555, 556, 6, 557, 0, 3, 2, 558, 559, 560, 6, 561, 562, 0, 563, 0, 564, 0, 1, 1, 1, 1, 565, 566, 567, 568, 3, -1, 573, 574, 575, 0, 576, 577, 578, 579, 0, 580, 581, 2, 1, 585, 586, 587, 0, 588, 589, 590, 0, 591, 0, 592, 0, 1, 593, 594, 595, 596, 597, 598, 599, 600, 1, 0, 1, 601, 602, 0, 603, 702, 1, 604, 605, 606, 607, 608, 609, 0, 610, 611, 0, 612, 0, 1, 613, 614, 615, 616, 617, 618, 619, 620, 2, 1, 624, 625, 0, 1, 626, 627, 733, 628, 629, 630, 0, 631, 632, 633, 0, 0, 634, 0, 1, 635, 636, 1, 637, 0, 49, 638, 639, 640, 641, 1, 0, 642, 643, 644, 645, 646, 647, 1, 0, 648, 0, 649, 5, 0
+set story_c_list to 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 154, 6, 95, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 0, 27, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 140, 0, 0, 0, 131, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 152, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 158, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 219, 0, 25, 0, 0, 0, 0, 0, 25, 0, 0, 25, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 258, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 473, 29, 409, 0, 0, 2, 0, 0, 0, 0, 0, 49, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 464, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 470, 0, 0, 0, 26, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 520, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 685, 54, 685, 0, 0, 612, 0, 0, 0, 0, 58, 608, 0, 0, 0, 0, 0, 583, 0, 0, 27, 0, 0, 0, 27, 0, 0, 27, 0, 608, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 608, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 648, 0, 0, 2, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 683, 0, 0, 50, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 696, 0, 49, 0, 0, 0, 0, 710, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 70, 0, 0, 0, 0, 0, 0, 0, 737, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 750, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 765, 0, 0, 0, 0, 0, 0
+set story_d_list to 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 212, 0, 46, 0, 0, 0, 0, 0, 46, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 587, 0, 0, 50, 0, 0, 0, 50, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 701, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 742, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+set choice_label_list to 92, 93, 94, 95, 102, 103, 133, 134, 135, 136, 149, 150, 164, 165, 204, 205, 218, 219, 241, 242, 243, 251, 252, 297, 298, 314, 315, 319, 320, 337, 338, 339, 348, 349, 350, 363, 364, 380, 381, 382, 409, 410, 411, 429, 430, 431, 454, 455, 456, 470, 471, 495, 496, 497, 514, 515, 516, 517, 522, 523, 524, 525, 549, 550, 551, 570, 571, 572, 583, 584, 622, 623
+set choice_target_list to 15, 32, 43, 56, 23, 26, 68, 97, 121, 142, 83, 89, 105, 109, 173, 177, 189, 198, 228, 232, 237, 241, 245, 295, 298, 312, 315, 319, 323, 341, 411, 466, 354, 363, 358, 373, 368, 386, 400, 392, 424, 431, 436, 446, 451, 455, 495, 489, 485, 505, 501, 536, 541, 547, 566, 614, 650, 563, 572, 590, 601, 561, 623, 630, 637, 664, 669, 659, 672, 677, 729, 725
+set speaker_portrait_list to 23, 21, 40, 41, 42, 43, 44, 50, 51, 22, 22
+set enemy_health_list to 22, 10, 14, 24, 28
+set enemy_attack_list to 3, 4, 5, 6, 7
+set enemy_experience_list to 8, 6, 9, 18, 24
+set enemy_gold_list to 0, 0, 3, 0, 0
+set enemy_can_flee_list to 0, 1, 1, 0, 0
+set enemy_sprite_list to 24, 2, 2, 3, 28
 
 (------------------------------------------------------------- small tools)
 define next_random_number:
@@ -1639,6 +2114,43 @@ define paint_scene with scene_number:
         call stand_far_away with sprite_barrel and across(4)
         call stand_far_away with sprite_barrel and across(24)
         call stand_far_away with sprite_shelf and across(64)
+    else if scene_number is scene_bean_field:
+        call scatter with glyph_period and 1 and 14 and 0 and sky_last - 2
+        call fill_rows with horizon and horizon and glyph_tilde and 7
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_bean_poles and across(4)
+        call stand_far_away with sprite_bean_poles and across(26)
+        call stand_far_away with sprite_bean_poles and across(48)
+        call stand_far_away with sprite_haystack and across(64)
+        call stand_far_away with sprite_tree_small and across(16)
+    else if scene_number is scene_market:
+        call scatter with glyph_period and 1 and 10 and 0 and sky_last - 2
+        call fill_rows with 1 and 1 and glyph_v and 6
+        call fill_rows with horizon and ground_last and glyph_medium_shade and 3
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_stall and across(4)
+        call stand_far_away with sprite_stall and across(30)
+        call stand_far_away with sprite_stall and across(56)
+        call stand_far_away with sprite_cottage and across(44)
+    else if scene_number is scene_woods:
+        call scatter with glyph_period and 1 and 8 and 0 and sky_last - 2
+        call fill_rows with horizon and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 2
+        call stand_far_away with sprite_tree and across(2)
+        call stand_far_away with sprite_tree and across(18)
+        call stand_far_away with sprite_tree_small and across(36)
+        call stand_far_away with sprite_tree and across(46)
+        call stand_far_away with sprite_tree and across(62)
+    else if scene_number is scene_fair_dusk:
+        call scatter with glyph_period and 1 and 20 and 0 and sky_last - 2
+        call scatter with glyph_star and 9 and 6 and 0 and sky_last - 2
+        call fill_rows with 1 and 1 and glyph_v and 6
+        call fill_rows with horizon and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call stand_far_away with sprite_stall and across(4)
+        call stand_far_away with sprite_stall and across(58)
+        call stand_far_away with sprite_lantern and across(34)
     else:
         call scatter with glyph_period and 1 and 12 and 0 and ground_last - 1
         call scatter with glyph_star and 9 and 2 and 0 and ground_last - 3

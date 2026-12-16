@@ -17,7 +17,7 @@ from ascii_rpg_art import SPRITES
 
 OUT = os.path.join(ROOT, "game", "whisper_light_talon.zmy")
 OPS = ["stage", "say", "ask", "goto", "set", "add", "ifge", "iflt", "ifeq", "fight", "card", "heal", "ending", "setg", "addg", "name"]
-SCENES = ["fen", "kitchen", "yard_day", "yard_dusk", "yard_night", "square", "hearth_house", "forge", "lane", "cellar", "dark"]
+SCENES = ["fen", "kitchen", "yard_day", "yard_dusk", "yard_night", "square", "hearth_house", "forge", "lane", "cellar", "dark", "bean_field", "market", "woods", "fair_dusk"]
 GLOBAL_NAMES = {"cordials": 0, "coin": 1, "weapon": 2, "coat": 3}
 SAVE_FIXED = 33          # numbers in the save before the story flags (see save_the_game in the template)
 
@@ -218,7 +218,7 @@ NAMED_GLYPHS = {"light_shade": "░", "medium_shade": "▒", "dark_shade": "▓"
                 "box_top_left": "╔", "box_across": "═", "box_top_right": "╗", "box_down": "║",
                 "box_bottom_left": "╚", "box_bottom_right": "╝", "down_triangle": "▼", "dot": "·",
                 "heart": "♥", "diamond": "◆", "tilde": "~", "equals": "=", "period": ".", "star": "*", "apostrophe": "'",
-                "slash": "/", "backslash": "\\", "underscore": "_", "colon": ":"}
+                "slash": "/", "backslash": "\\", "underscore": "_", "colon": ":", "v": "v"}
 ascii_glyphs = [chr(c) for c in range(33, 127)]                      # ids 1..94
 extras = []
 for ch in list(NAMED_GLYPHS.values()) + [c for _, rows in SPRITES.values() for r in rows for c in r] + [c for p in pieces for c in p]:

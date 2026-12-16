@@ -124,7 +124,7 @@ stage hearth_house col alys
 say alys: Col! Your loaf's in the second rack, and it is not for eating on the way home. Odren hasn't the teeth for a crust you've pulled at.
 say col: It's never lasted to the gate before.
 say alys: Then I count that a good record.
-say narrator: She is square and floury and fifty, and she keeps the Roll for Nether Shilling in a book bound in oilcloth on the end of the counter. She is writing in it now: a new name, a new birth, a child's mother waiting with her hands wrapped in her apron.
+say narrator: She is square and floury and past sixty, and she keeps the Roll for Nether Shilling in a book bound in oilcloth on the end of the counter. She is writing in it now: a new name, a new birth, a child's mother waiting with her hands wrapped in her apron.
 say alys: Enrolled and stamped, my duck. She'll be warm every winter of her life. Off you go.
 say narrator: The mother thanks her three times. Alys writes the date, blots it, closes the book.
 say col: What's the book, exactly? Everyone gets put in it.
@@ -481,12 +481,7 @@ stage lane col
 say narrator: You stand in the lane with the Talon on your back and the loaf in your hands, and the three words on your tongue like a coin you cannot spend: the Dole, the Tally, the Pin.
 say narrator: Eleven days. Quarter Day. A paper with someone else's name on it, and a life that was never quite yours.
 say narrator: There is a harvest festival in Nether Shilling tomorrow. Alys will want you there. Gib will want to talk. Pickett has not yet been found in the beans.
-card
-END OF THE PROLOGUE
-ACT ONE: THE HUNDRED OF PANNAGE
-is not written yet.
-Thank you for playing the first part.
-end
+goto a1_start
 label the_end
 card
 THE STORY SO FAR IS ENDED.

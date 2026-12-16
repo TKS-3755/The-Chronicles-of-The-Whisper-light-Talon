@@ -526,6 +526,43 @@ define paint_scene with scene_number:
         call stand_far_away with sprite_barrel and across(4)
         call stand_far_away with sprite_barrel and across(24)
         call stand_far_away with sprite_shelf and across(64)
+    else if scene_number is scene_bean_field:
+        call scatter with glyph_period and 1 and 14 and 0 and sky_last - 2
+        call fill_rows with horizon and horizon and glyph_tilde and 7
+        call fill_rows with ground_top and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_bean_poles and across(4)
+        call stand_far_away with sprite_bean_poles and across(26)
+        call stand_far_away with sprite_bean_poles and across(48)
+        call stand_far_away with sprite_haystack and across(64)
+        call stand_far_away with sprite_tree_small and across(16)
+    else if scene_number is scene_market:
+        call scatter with glyph_period and 1 and 10 and 0 and sky_last - 2
+        call fill_rows with 1 and 1 and glyph_v and 6
+        call fill_rows with horizon and ground_last and glyph_medium_shade and 3
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 3
+        call stand_far_away with sprite_stall and across(4)
+        call stand_far_away with sprite_stall and across(30)
+        call stand_far_away with sprite_stall and across(56)
+        call stand_far_away with sprite_cottage and across(44)
+    else if scene_number is scene_woods:
+        call scatter with glyph_period and 1 and 8 and 0 and sky_last - 2
+        call fill_rows with horizon and ground_last and glyph_light_shade and 2
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 2
+        call stand_far_away with sprite_tree and across(2)
+        call stand_far_away with sprite_tree and across(18)
+        call stand_far_away with sprite_tree_small and across(36)
+        call stand_far_away with sprite_tree and across(46)
+        call stand_far_away with sprite_tree and across(62)
+    else if scene_number is scene_fair_dusk:
+        call scatter with glyph_period and 1 and 20 and 0 and sky_last - 2
+        call scatter with glyph_star and 9 and 6 and 0 and sky_last - 2
+        call fill_rows with 1 and 1 and glyph_v and 6
+        call fill_rows with horizon and ground_last and glyph_medium_shade and 1
+        call fill_rows with bottom_row and bottom_row and glyph_dark_shade and 1
+        call stand_far_away with sprite_stall and across(4)
+        call stand_far_away with sprite_stall and across(58)
+        call stand_far_away with sprite_lantern and across(34)
     else:
         call scatter with glyph_period and 1 and 12 and 0 and ground_last - 1
         call scatter with glyph_star and 9 and 2 and 0 and ground_last - 3
