@@ -7,11 +7,17 @@ A big, story-driven role-playing game for the terminal, written in [Zoomy](https
 
 ## Run it
 
-You need the Zoomy compiler (version 8.5 or later). The game builds on Zoomy's **Python backend**, because it keeps its save in a file:
+You need the Zoomy compiler (version 8.6 or later). The game is built with Zoomy's **native** (x86-64 machine code) or **WebAssembly** backend. No Python runs when you play:
 
 ```
 git clone https://github.com/TKS-3755/zoomy
-python3 zoomy/zoomy.py game/whisper_light_talon.zmy --python --run
+python3 zoomy/zoomy.py game/whisper_light_talon.zmy --native -o talon
+./talon
+```
+
+WebAssembly: `--wasm -o talon.wasm`, then run it from the folder where the save should live (`WLT_HOME=. node zoomy/zoomy_wasm_host.js talon.wasm`; WASI only reaches relative paths, and the device lock is 0 there). It does not run in a browser page, since the game needs a terminal.
+
+```
 ```
 
 Controls: type a key and press Enter. Enter alone turns a dialogue page. A choice takes its number. In a fight: `a` swing, `e` toll, `h` cordial, `r` run. `i` shows your sheet when a choice is on screen. `q` quits.

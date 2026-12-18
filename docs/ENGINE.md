@@ -2,7 +2,7 @@
 
 `engine/talon.template.zmy` is the engine of *The Whisper-light Talon*: detailed multi-line ASCII scenes on top (the *look* of Stone Story RPG: shaded figures, layered scenery, no `#` walls or `@` heroes), and an Undertale-style dialogue box at the bottom (speaker tab, portrait, a page of text, a ▼ prompt). It is **turn-driven**, one key then Enter, not side-scrolling. The story is not in the engine: it is a script in `story/*.story` ([STORY_SCRIPT.md](STORY_SCRIPT.md)) that the engine plays step by step.
 
-Run it: `python3 zoomy.py game/whisper_light_talon.zmy --python --run`. The **Python backend** is required: the native compiler cannot read or write files, and the game keeps its save in one.
+Run it: `python3 zoomy.py game/whisper_light_talon.zmy --native -o talon && ./talon` (or `--wasm`, see README). Since Zoomy 8.6 the native and WebAssembly backends read and write files, read environment variables and ask for the terminal size, so no Python is needed. The tests build the native binary .
 
 > The `.zmy` is **generated**. Edit `engine/ascii_rpg_art.py` (pictures), `engine/talon.template.zmy` (the engine), `story/*.story` (the story) and `engine/build.py`, then run `python3 engine/build.py`. Why: pictures and text live in arrays, an array slot needs a number, and the script does the counting. `tests/smoke.py` fails if the generated file is stale.
 

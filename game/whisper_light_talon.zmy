@@ -1,13 +1,9 @@
 (THE CHRONICLES OF THE WHISPER-LIGHT TALON: THE SUNDERED SKY. A story-driven ASCII role-playing game written in Zoomy. The screen is a 76 by 24 canvas: the top 16 rows hold a scene of multi-line ASCII pictures (in the spirit of Stone Story RPG's art), the bottom 8 rows hold a dialogue box (in the spirit of Undertale).)
 (FOR EDUCATIONAL PURPOSES: the look of those two games is an inspiration only. This game uses none of their code, art, text, characters or names. All the art and story here are original.)
-(This file is generated. engine/build.py joins this template, the art in engine/ascii_rpg_art.py and the story scripts in story/*.story into game/whisper_light_talon.zmy. Edit those, then run the script. Run the game with:  python3 zoomy.py game/whisper_light_talon.zmy --python --run  (the Python backend is needed because the game keeps its save in a file).)
+(This file is generated. engine/build.py joins this template, the art in engine/ascii_rpg_art.py and the story scripts in story/*.story into game/whisper_light_talon.zmy. Edit those, then run the script. Run the game with:  python3 zoomy.py game/whisper_light_talon.zmy --native -o talon && ./talon  (native machine code; --wasm works too, run from the folder where the save should live).)
 (Controls: one key per turn, then Enter. Dialogue: Enter turns the page. Choices: the number. Battle: a swing, e toll, h cordial, r run. q quits (the game has already saved: it saves before every step).)
 (THE SAVE RULE: there is exactly one save per device, written automatically before every step of the story. There is no manual save and no second slot, so a choice cannot be taken back. To see another ending, wipe the save from the title screen.)
 
-use python's os
-use python's uuid
-use python's time
-use python's shutil
 
 make hero_health a global number
 make hero_health_maximum a global number
@@ -1717,16 +1713,25 @@ routine pause_for_a_key:
 routine choose_the_layout:
     Let numbers be called terminal_columns, terminal_rows and forced_number
     Let a text be called forced_text
-    set terminal_size_pair to shutil's get_terminal_size((76, 24))
-    set terminal_columns to item 0 of terminal_size_pair
-    set terminal_rows to item 1 of terminal_size_pair
-    set forced_text to os's environ's get("WLT_COLUMNS", "")
+    set terminal_columns to terminal width
+    set terminal_rows to terminal height
+    if terminal_columns is 0:
+        set forced_text to environment variable "COLUMNS"
+        set terminal_columns to 76
+        if (length of forced_text) is above 0:
+            set terminal_columns to the_number_in(forced_text)
+    if terminal_rows is 0:
+        set forced_text to environment variable "LINES"
+        set terminal_rows to 24
+        if (length of forced_text) is above 0:
+            set terminal_rows to the_number_in(forced_text)
+    set forced_text to environment variable "WLT_COLUMNS"
     if (length of forced_text) is above 0:
         set forced_number to 0
         for each letter in forced_text:
             set forced_number to (forced_number * 10) + ((character code of letter) - 48)
         set terminal_columns to forced_number
-    set forced_text to os's environ's get("WLT_ROWS", "")
+    set forced_text to environment variable "WLT_ROWS"
     if (length of forced_text) is above 0:
         set forced_number to 0
         for each letter in forced_text:
@@ -2194,20 +2199,41 @@ routine heal_the_hero:
 (Where the files live. WLT_HOME may point somewhere else (the tests use it).)
 routine find_the_save_files:
     Let a text be called home_folder
-    set home_folder to os's environ's get("WLT_HOME", os's path's expanduser("~"))
+    set home_folder to environment variable "WLT_HOME"
+    if (length of home_folder) is 0:
+        set home_folder to environment variable "HOME"
+    if (length of home_folder) is 0:
+        set home_folder to "."
     set save_path to home_folder + "/.whisper_light_talon_save"
     set ledger_path to home_folder + "/.whisper_light_talon_ledger"
 
-(A number that stands for this machine, so a save copied from another computer does not check out. A machine with no real network address gives a different random one each run, so then it is 0.)
+(A number that stands for this machine, so a save copied from another computer does not check out. It comes from /etc/machine-id; where that cannot be read (WebAssembly, or a machine without one) it is 0.)
 define find_the_device_number:
-    Let a number be called raw_address
-    set raw_address to uuid's getnode()
-    if (floor of (raw_address / 1099511627776)) mod 2 is 1:
-        give back 0
-    give back raw_address mod 1000003
+    Let a number be called machine_number
+    Let a text be called machine_text
+    set machine_number to 0
+    if file "/etc/machine-id" exists:
+        read file "/etc/machine-id" into machine_text
+        for each letter in machine_text:
+            if (character code of letter) is above 32:
+                set machine_number to ((machine_number * 131) + (character code of letter)) mod 1000003
+    give back machine_number
+
+define seconds_on_the_clock:
+    Let a number be called clock_milliseconds
+    read the clock into clock_milliseconds
+    give back floor of (clock_milliseconds / 1000)
+
+define the_number_in with digits_text:
+    Let a number be called found_number
+    set found_number to 0
+    for each letter in digits_text:
+        if ((character code of letter) is above 47) and ((character code of letter) is below 58):
+            set found_number to (found_number * 10) + ((character code of letter) - 48)
+    give back found_number
 
 define playtime_seconds:
-    give back playtime_before + (floor of (time's time())) - session_started
+    give back playtime_before + seconds_on_the_clock() - session_started
 
 routine save_the_game:
     Let a text be called payload_text
@@ -2319,8 +2345,8 @@ routine wipe_the_save:
 routine begin_a_new_game:
     Let a text be called seed_text
     Let numbers be called flag_index and name_index
-    set random_state to ((floor of (time's time())) mod 2147483646) + 1
-    set seed_text to os's environ's get("WLT_TEST_SEED", "")
+    set random_state to ((seconds_on_the_clock() * 7919) mod 2147483646) + 1
+    set seed_text to environment variable "WLT_TEST_SEED"
     if (length of seed_text) is above 0:
         set random_state to 0
         for each letter in seed_text:
@@ -2863,7 +2889,7 @@ routine start_or_continue:
 run choose_the_layout
 run find_the_save_files
 set device_number to find_the_device_number()
-set session_started to floor of (time's time())
+set session_started to seconds_on_the_clock()
 set the_story_has_ended to no
 set story_counter to 0
 set in_battle to 0
