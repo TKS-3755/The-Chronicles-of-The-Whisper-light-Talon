@@ -36,3 +36,11 @@ flag a1_visits a1_beans a1_forge a1_hearth
 flag has_dole pickett_joined gib_joined gave_pickett_bread carry_receipt kept_pickett_safe
 flag fair_visits fair_board fair_cheese fair_foot fair_ram fair_rats fair_pears
 flag tench_petition cheese_who hound_won
+
+# ---- wild things met on the road (the maps in world/ say where)
+enemy hedge_wolf "Hedge-wolf" sprite=hound hp=18 attack=5 xp=10 gold=0 flee=1
+enemy wild_boar "Wild boar" sprite=hound hp=26 attack=6 xp=16 gold=2 flee=1
+enemy crow_flock "Crow-flock" sprite=gull hp=8 attack=3 xp=5 gold=1 flee=1
+enemy road_thief "Road-thief" sprite=villager hp=20 attack=6 xp=12 gold=8 flee=1
+enemy ruin_wight "Barrow-wight" sprite=statue_small hp=34 attack=8 xp=28 gold=12 flee=0
+flag has_great_tally

@@ -1,0 +1,21 @@
+# Shops. Every shop also buys curios and (for half price) bread, poultice, cordial and tonic.
+shop dole_larder "DUNNOCK'S LARDER"
+  sell bread
+  sell poultice
+  sell tonic
+shop gib_forge "GIB'S FORGE"
+  sell hedge_knife
+  sell billhook
+  sell boar_spear
+shop pie_and_pot "THE PIE AND POT"
+  sell bread
+  sell cordial
+  sell tonic
+shop mercers_awning "THE MERCER'S AWNING"
+  sell jerkin
+  sell gambeson
+  sell ringmail
+shop pedlars_barrow "THE PEDLAR'S BARROW"
+  sell cordial
+  sell poultice
+  sell tonic

@@ -66,9 +66,8 @@ home = fresh_home()
 # play (random choices, fixed seed) until the first battle screen is on the stream
 import random
 rng = random.Random(7)
-stream = START + "".join("%d\na\n" % rng.randint(1, 4) for _ in range(400))
-frames, raw, rc = run(home, stream)
-T.check("the opening plays to its end without an error", "runtime error" not in raw and rc == 0, raw[-300:])
+bot = Bot(home, seed=7); result = bot.play(limit=6000); bot.close()
+T.check("the whole of Act One plays to its end without an error", bot.error is None and result == "ended", str(bot.error))
 T.check("the finished story keeps its save", os.path.exists(os.path.join(home, SAVE)))
 frames, raw, rc = run(home, "n\nc\n\nq\n")
 T.check("continuing a finished story shows the ending card", any("THE STORY SO FAR IS ENDED" in f for f in frames))

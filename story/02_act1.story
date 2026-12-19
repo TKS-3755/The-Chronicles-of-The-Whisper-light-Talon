@@ -14,14 +14,12 @@ say narrator: The bunting is up. It is last year's bunting, mended. Somebody has
 say narrator: The bees in the Cobbolds' hedge ought to be quiet by now. They are loud. They are the wrong sort of loud, a late loud, as if the summer had not been told it was over.
 say narrator: And the pears on Harl's tree are still green and hard as door-knobs. In a good year they would be ripe a week ago.
 say narrator: Nobody mentions either. It is the sort of village where you do not remark on things going wrong, in case they hear you.
+say narrator: You are free to walk about now. Type W, A, S or D and press Enter to take a step (WWDD takes four). Walk into a person or a doorway to talk to them. I opens your bag, M shows the map.
+say narrator: Three people want you today: Hew in the bean-field to the north-east, Gib at the forge, and Alys at the hearth-house. The wood to the west is not on anyone's list. That is the use of it.
 
 label a1_hub
 if a1_visits >= 3 goto a1_dusk_done
-ask "The village is busy and you are not needed anywhere. Where?"
-  option "Hew Cobbold's bean-field (he wants a hand)" -> a1_go_beans
-  option "The forge, to see Gib" -> a1_go_forge
-  option "The hearth-house. Alys said to come" -> a1_go_hearth
-end
+roam nether_shilling
 
 # ------------------------------------------------------------ the bean-field: Pickett
 label a1_go_beans
@@ -322,15 +320,11 @@ say narrator: The Harvest Fair fills the whole of the market-square and spills i
 say gib: It has a bridge! I told you. It's right there, look.
 say narrator: Banners of the Hundred hang from every window. Over the market cross a great banner of the Crown hangs, nine rays and a dot, in a gold that has faded to custard.
 say gib: Right. Eat first. Then everything.
+say narrator: The Fair is yours to walk. The board stands by the cross, the cheese-roll is south-east, the old soldiers' wagon is south-west, and the stalls along the street will sell you things. Walk into the lamplighter by the cross when you are ready for evening.
 
 label a1_fair_hub
 if fair_visits >= 3 goto a1_fair_end_ready
-ask "The Fair. A hundred things to do. You have time for some."
-  option "Read the quest board by the cross" -> a1_fair_board
-  option "Watch the cheese-roll (Hob Fenner's stall)" -> a1_fair_cheese
-  option "The wagon of old soldiers in the corner" -> a1_fair_foot
-  option "Stay until the lamps are lit" -> a1_fair_wait
-end
+roam hinton_marrick
 label a1_fair_wait
 if fair_visits >= 2 goto a1_fair_end_ready
 say gib: Not yet. I haven't had the pie. You don't leave a fair before the pie.

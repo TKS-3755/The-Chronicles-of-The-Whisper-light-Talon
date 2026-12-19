@@ -1,0 +1,16 @@
+# Items. The first must be cordial (bag slot 0). Money is pennies; 12 pennies make a shilling.
+# item ID "Name" KIND POWER PRICE      (curios are sold for their PRICE and cannot be bought)
+item cordial "Cordial" heal 20 12
+item bread "Bread loaf" heal 10 2
+item poultice "Poultice" heal 30 9
+item tonic "Breath-tonic" breath 6 8
+item hedge_knife "Hedge-knife" weapon 2 36
+item billhook "Billhook" weapon 4 84
+item boar_spear "Boar-spear" weapon 6 160
+item jerkin "Leather jerkin" coat 1 30
+item gambeson "Quilted gambeson" coat 2 72
+item ringmail "Ring-mail shirt" coat 4 170
+item hinge "Rusty hinge" curio 0 2
+item spoon "Pewter spoon" curio 0 6
+item silver_ring "Silver ring" curio 0 24
+item garnet "Cut garnet" curio 0 60

@@ -51,3 +51,8 @@ Every line of words is a **piece** in `piece_list`. `put_piece n` writes piece *
 * Colour uses ANSI codes written only when the colour changes; plain mode (answer N to the colour question) prints none.
 * Text goes through the piece list and numbers through `put_number`, so the same code would also build natively if the save were removed.
 * The pictures are a first pass; the engine is built so you can redraw them without touching any code.
+
+
+## The world layer
+
+See [WORLD_MAPS.md](WORLD_MAPS.md): tile maps, `roam`, wild encounters, chests, shops, the bag, pennies and shillings, and the world map. The save grew to 56 fixed fields (map, position, grains, steps, a 16-slot bag, a reserved Hush-Cellar clock, whether the hero is mid-roam).

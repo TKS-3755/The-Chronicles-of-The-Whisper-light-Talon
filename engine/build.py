@@ -14,12 +14,13 @@ Run:  python3 engine/build.py            (writes the .zmy)
 import glob, os, re, sys, textwrap
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from ascii_rpg_art import SPRITES
+import world as worldlib
 
 OUT = os.path.join(ROOT, "game", "whisper_light_talon.zmy")
-OPS = ["stage", "say", "ask", "goto", "set", "add", "ifge", "iflt", "ifeq", "fight", "card", "heal", "ending", "setg", "addg", "name"]
+OPS = ["stage", "say", "ask", "goto", "set", "add", "ifge", "iflt", "ifeq", "fight", "card", "heal", "ending", "setg", "addg", "name", "roam"]
 SCENES = ["fen", "kitchen", "yard_day", "yard_dusk", "yard_night", "square", "hearth_house", "forge", "lane", "cellar", "dark", "bean_field", "market", "woods", "fair_dusk"]
-GLOBAL_NAMES = {"cordials": 0, "coin": 1, "weapon": 2, "coat": 3}
-SAVE_FIXED = 33          # numbers in the save before the story flags (see save_the_game in the template)
+GLOBAL_NAMES = {"cordials": 0, "coin": 1, "weapon": 2, "coat": 3, "grains": 4}
+SAVE_FIXED = 56          # numbers in the save before the story flags (see save_the_game in the template)
 
 def esc(text):
     return text.replace("\\", "\\\\").replace('"', '\\"').replace("{", "\\{").replace("}", "\\}")
@@ -84,6 +85,7 @@ for s in speaker_order:
     if portrait not in SPRITES: fail("speaker " + s, "no portrait sprite %r" % portrait)
     piece("[ %s ]" % name, "speaker_name_" + s)
 for e in enemy_order: piece(enemies[e][0], "enemy_name_" + e)
+W = worldlib.load(ROOT, piece, flags, enemy_order)
 
 FIXED = {
  "star": "* ", "swings": "* You swing for ", "tolls": "* Your toll rattles it for ", "drinks": "* You drink cordial. Health is now ",
@@ -194,6 +196,10 @@ while cursor < len(all_lines):
         emit("heal")
     elif word == "name":
         emit("name", piece(line.split(None, 1)[1].strip().strip('"')))
+    elif word == "roam":
+        m = re.match(r"roam (\w+)(?: at (\d+) (\d+))?$", line)
+        if not m or m.group(1) not in W["maps"]: fail(where, "roam MAP [at X Y]   (maps: %s)" % ", ".join(W["map_order"]))
+        emit("roam", W["map_order"].index(m.group(1)), int(m.group(2)) if m.group(2) else -1, int(m.group(3)) if m.group(3) else -1)
     elif word == "ending":
         emit("ending", 0, fix_a=line.split()[1])
     else:
@@ -207,6 +213,7 @@ for index, op in enumerate(ops):
     for key, target in op["fix"].items():
         if target is None: continue
         op[key[-1]] = resolve(target, "step %d" % index)
+world_lines, world_consts = worldlib.tables(W, piece_names, flags, resolve, enemy_order)
 choice_targets = [resolve(t, w) for _, t, w in choices]
 choice_labels = [p for p, _, _ in choices]
 if not ops: sys.exit("the story is empty")
@@ -247,6 +254,8 @@ for name, idx in piece_names.items():
 for nm, key in (("speaker_name_piece_first", "speaker_name_" + speaker_order[0]), ("enemy_name_piece_first", "enemy_name_" + enemy_order[0])):
     decl.append("make %s a global number" % nm); sets.append("set %s to %d" % (nm, piece_names[key]))
 for nm, v in (("extra_glyph_first", EXTRA_FIRST), ("extra_glyph_last", EXTRA_LAST), ("flag_total", max(1, len(flags))), ("save_slot_total", SAVE_FIXED + max(1, len(flags)))):
+    decl.append("make %s a global number" % nm); sets.append("set %s to %d" % (nm, v))
+for nm, v in world_consts + [("bag_slots", worldlib.BAG_SLOTS)]:
     decl.append("make %s a global number" % nm); sets.append("set %s to %d" % (nm, v))
 # portraits are looked up per speaker: speaker n uses the portrait list below
 portrait_ids = [sprite_names.index(speakers[s][1]) for s in speaker_order]
@@ -297,6 +306,8 @@ result = result.replace("@@GLYPH_TABLE@@", "\n".join(glyph_section))
 result = result.replace("@@ART_ROWS@@", "\n".join(art_section))
 result = result.replace("@@PIECES@@", "\n".join(piece_section))
 result = result.replace("@@STORY_TABLES@@", "\n".join(story_section))
+result = result.replace("@@WORLD_TABLES@@", "\n".join(world_lines)).replace("@@BAG_SLOTS@@", str(worldlib.BAG_SLOTS))
+result = result.replace("@@WORLD_ENGINE@@", open(os.path.join(HERE, "world.template.zmy"), encoding="utf-8").read())
 if "--check" in sys.argv:
     same = os.path.exists(OUT) and open(OUT, encoding="utf-8").read() == result
     print("up to date" if same else "OUT OF DATE: run python3 engine/build.py"); sys.exit(0 if same else 1)

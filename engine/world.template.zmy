@@ -1,0 +1,535 @@
+(------------------------------------------------------------- the world: money, the bag, maps, chests, shops, wild things)
+(Money is kept in penny_amount. Twelve penny_amount make a shilling.)
+define money_text with penny_amount:
+    Let numbers be called shilling_part and penny_part
+    set shilling_part to floor of (penny_amount / 12)
+    set penny_part to penny_amount - (shilling_part * 12)
+    if shilling_part is above 0 and penny_part is above 0:
+        give back "{shilling_part}s {penny_part}d"
+    if shilling_part is above 0:
+        give back "{shilling_part}s"
+    give back "{penny_part}d"
+
+define put_money with penny_amount:
+    call put_text with money_text(penny_amount)
+    give back 0
+
+(Bag slot 0 is the cordial, which the battle code keeps in cordial_count.)
+define bag_count with item_number:
+    if item_number is 0:
+        give back cordial_count
+    give back item item_number of bag_list
+
+define bag_change with item_number and amount:
+    if item_number is 0:
+        set cordial_count to cordial_count + amount
+    else:
+        set item item_number of bag_list to (item item_number of bag_list) + amount
+    give back 0
+
+define stone_is_whole:
+    if grains is at least 8:
+        give back 1
+    give back 0
+
+(A fresh draw from the dice that is exactly uniform: a draw above two thousand million is thrown back, so a draw modulo a thousand million lands on each value equally often. Used for the Grain of Creation, whose chance nothing may change.)
+define uniform_below_a_billion:
+    Let a number be called drawn_number
+    set drawn_number to next_random_number()
+    while drawn_number is at least 2000000000:
+        set drawn_number to next_random_number()
+    give back drawn_number mod 1000000000
+
+(Every living creature that falls has one chance in a thousand million of leaving a Grain of Creation. The Great Tally cannot touch it.)
+routine roll_for_a_grain:
+    if grains is below 8 and uniform_below_a_billion() is 0:
+        add 1 to grains
+        if grains is 8:
+            set roam_message to "Eight Grains of Creation fuse in your hand. Everything in you is infinite."
+        else:
+            set roam_message to "A Grain of Creation, small as a seed of sand, is in the creature's ash."
+
+(------------------------------------------------------------- the map and what is on it)
+define tile_at with column and row:
+    if column is below 0 or column is at least (item map_id of map_width_list) or row is below 0 or row is at least (item map_id of map_height_list):
+        give back 35
+    give back item ((item map_id of map_offset_list) + (row * (item map_id of map_width_list)) + column) of map_tile_list
+
+(What a tile looks like once chests that have been opened are taken out.)
+define seen_tile_at with column and row:
+    Let a number be called tile_value
+    set tile_value to tile_at(column, row)
+    if tile_value mod 256 is 63:
+        if (item (chest_flag_first + (floor of (tile_value / 256)) - 1) of story_flag_list) is above 0:
+            give back 46
+    give back tile_value mod 256
+
+define tile_is_blocked with tile_code:
+    if tile_code is 35 or tile_code is 94 or tile_code is 126 or tile_code is 72 or tile_code is 37:
+        give back 1
+    give back 0
+
+(Draw one tile, two cells wide.)
+define draw_tile with tile_code and screen_column and screen_row:
+    Let numbers be called left_glyph, right_glyph and tile_colour
+    set left_glyph to 0
+    set right_glyph to 0
+    set tile_colour to 2
+    if tile_code is 46:
+        set left_glyph to 14
+    else if tile_code is 44:
+        set left_glyph to 2
+        set right_glyph to 7
+    else if tile_code is 34:
+        set left_glyph to 92
+        set right_glyph to 92
+        set tile_colour to 3
+    else if tile_code is 35:
+        set left_glyph to glyph_dark_shade
+        set right_glyph to glyph_dark_shade
+        set tile_colour to 1
+    else if tile_code is 94:
+        set left_glyph to 15
+        set right_glyph to 60
+    else if tile_code is 126:
+        set left_glyph to 94
+        set right_glyph to 94
+        set tile_colour to 4
+    else if tile_code is 61:
+        set left_glyph to glyph_dot
+        set tile_colour to 3
+    else if tile_code is 72:
+        set left_glyph to glyph_medium_shade
+        set right_glyph to glyph_medium_shade
+        set tile_colour to 3
+    else if tile_code is 43:
+        set left_glyph to 59
+        set right_glyph to 61
+        set tile_colour to 9
+    else if tile_code is 37:
+        set left_glyph to glyph_medium_shade
+        set right_glyph to glyph_light_shade
+        set tile_colour to 1
+    else if tile_code is 58:
+        set left_glyph to 26
+        set right_glyph to 26
+        set tile_colour to 1
+    else if tile_code is 63:
+        set left_glyph to 31
+        set right_glyph to 31
+        set tile_colour to 9
+    else if tile_code is at least 48 and tile_code is at most 57:
+        set left_glyph to 28
+        set right_glyph to 30
+        set tile_colour to 7
+    else if tile_code is at least 97 and tile_code is at most 104:
+        set left_glyph to 6
+        set right_glyph to 1
+        set tile_colour to 8
+    else if tile_code is at least 65 and tile_code is at most 70:
+        set left_glyph to 4
+        set right_glyph to tile_code - 32
+        set tile_colour to 9
+    call plot_cell with screen_column and screen_row and left_glyph and tile_colour
+    call plot_cell with screen_column + 1 and screen_row and right_glyph and tile_colour
+    give back 0
+
+(Draw the map around the hero, with a header line and three lines at the foot.)
+routine draw_the_world:
+    Let numbers be called tiles_across, tiles_down, view_left, view_top, map_column, map_row, tile_code, map_wide and map_high
+    run clear_the_canvas
+    set map_wide to item map_id of map_width_list
+    set map_high to item map_id of map_height_list
+    set tiles_across to floor of (canvas_width / 2)
+    set tiles_down to canvas_height - 4
+    if map_wide is at most tiles_across:
+        set view_left to 0 - (floor of ((tiles_across - map_wide) / 2))
+    else:
+        set view_left to hero_x - (floor of (tiles_across / 2))
+        if view_left is below 0:
+            set view_left to 0
+        if view_left is above map_wide - tiles_across:
+            set view_left to map_wide - tiles_across
+    if map_high is at most tiles_down:
+        set view_top to 0 - (floor of ((tiles_down - map_high) / 2))
+    else:
+        set view_top to hero_y - (floor of (tiles_down / 2))
+        if view_top is below 0:
+            set view_top to 0
+        if view_top is above map_high - tiles_down:
+            set view_top to map_high - tiles_down
+    for map_row from 0 to tiles_down - 1:
+        for map_column from 0 to tiles_across - 1:
+            if view_left + map_column is at least 0 and view_left + map_column is below map_wide and view_top + map_row is at least 0 and view_top + map_row is below map_high:
+                set tile_code to seen_tile_at(view_left + map_column, view_top + map_row)
+                call draw_tile with tile_code and map_column * 2 and map_row + 1
+    call plot_cell with (hero_x - view_left) * 2 and (hero_y - view_top) + 1 and 32 and 9
+    call plot_cell with ((hero_x - view_left) * 2) + 1 and (hero_y - view_top) + 1 and 32 and 9
+    call text_at with 1 and 0 and 9
+    call put_piece with item map_id of map_name_piece_list
+    call text_at with canvas_width - 34 and 0 and 5
+    call put_text with "HP "
+    call put_number with hero_health
+    call put_text with "/"
+    call put_number with hero_health_maximum
+    call put_text with "   "
+    call put_money with hero_gold
+    call text_at with 1 and canvas_height - 3 and 6
+    call put_text with roam_message
+    call text_at with 1 and canvas_height - 1 and 1
+    call put_text with "WASD walk (WWDD = 4 steps)  I bag  C sheet  M map  Q quit (saved)"
+
+(------------------------------------------------------------- chests and ruins)
+define open_a_chest with chest_number:
+    Let numbers be called loot_tier, coin_found, roll, second_roll, found_item and curio_pick
+    Let a text be called found_name
+    set loot_tier to item map_id of map_loot_list
+    set item (chest_flag_first + chest_number - 1) of story_flag_list to 1
+    set coin_found to (4 * loot_tier) + random_below(8 * loot_tier)
+    set roll to random_below(100)
+    if (item flag_has_great_tally of story_flag_list) is above 0:
+        set second_roll to random_below(100)
+        if second_roll is above roll:
+            set roll to second_roll
+        set coin_found to coin_found + random_below(4 * loot_tier)
+    set hero_gold to hero_gold + coin_found
+    if roll is below 35:
+        set found_item to 1 + random_below(3)
+        call bag_change with found_item and 1
+    else if roll is below 55:
+        set found_item to 0
+        call bag_change with 0 and 1
+    else if roll is below 85:
+        set curio_pick to random_below(3) + loot_tier - 1
+        if curio_pick is above 3:
+            set curio_pick to 3
+        set found_item to 10 + curio_pick
+        call bag_change with found_item and 1
+    else:
+        set found_item to 4 + random_below((2 * loot_tier) + 1)
+        if found_item is above 9:
+            set found_item to 9
+        set found_name to item (item found_item of item_name_piece_list) of piece_list
+        if (item found_item of item_kind_list) is 2 and (item found_item of item_power_list) is above weapon_power:
+            set weapon_power to item found_item of item_power_list
+            call bag_change with found_item and 1
+        else if (item found_item of item_kind_list) is 3 and (item found_item of item_power_list) is above coat_power:
+            set coat_power to item found_item of item_power_list
+            call bag_change with found_item and 1
+        else:
+            set hero_gold to hero_gold + floor of ((item found_item of item_price_list) / 2)
+            set roam_message to "A spare {found_name}: you sell it on the spot, and find {money_text(coin_found)} besides."
+            give back 0
+    set found_name to item (item found_item of item_name_piece_list) of piece_list
+    set roam_message to "You open the chest: {found_name}, and {money_text(coin_found)}."
+    if (item found_item of item_kind_list) is at least 2 and (item found_item of item_kind_list) is at most 3:
+        set roam_message to "You open the chest: a {found_name} (used at once), and {money_text(coin_found)}."
+    give back 0
+
+(------------------------------------------------------------- the bag)
+routine show_the_bag:
+    Let numbers be called item_number, shown_row, key_code and picked_item
+    Let a flag be called leaving
+    set leaving to no
+    while not leaving and not the_game_is_over:
+        run clear_the_canvas
+        call text_at with 3 and 1 and 9
+        call put_text with "THE BAG"
+        call text_at with 3 and 3 and 5
+        call put_text with "Pennies  "
+        call put_money with hero_gold
+        call text_at with 3 and 4 and 5
+        call put_text with "Weapon   +{weapon_power} attack     Coat   +{coat_power} defense"
+        set shown_row to 6
+        for item_number from 0 to item_total - 1:
+            if bag_count(item_number) is above 0:
+                call text_at with 3 and shown_row and 5
+                call put_text with "[{item_number}] "
+                call put_piece with item item_number of item_name_piece_list
+                call put_text with " x{bag_count(item_number)}"
+                if (item item_number of item_kind_list) is 0:
+                    call put_text with "   heals {item item_number of item_power_list}"
+                else if (item item_number of item_kind_list) is 1:
+                    call put_text with "   breath +{item item_number of item_power_list}"
+                else if (item item_number of item_kind_list) is 4:
+                    call put_text with "   sells for {money_text(item item_number of item_price_list)}"
+                add 1 to shown_row
+        if shown_row is 6:
+            call text_at with 3 and 6 and 1
+            call put_text with "Nothing but lint."
+        if grains is above 0:
+            call text_at with 3 and canvas_height - 5 and 8
+            if stone_is_whole() is 1:
+                call put_text with "STONE OF CREATION (gray): infinite everything."
+            else:
+                call put_text with "Grains of Creation: {grains} of 8"
+        call text_at with 3 and canvas_height - 3 and 1
+        call put_text with "Type a number to use that item.   Enter: back."
+        run show_the_canvas
+        set key_code to wait_for_a_key()
+        if key_code is 10 or key_code is 113:
+            set leaving to yes
+            if key_code is 113:
+                set the_game_is_over to yes
+        else if key_code is at least 48 and key_code is at most 57:
+            set picked_item to key_code - 48
+            if picked_item is below item_total and bag_count(picked_item) is above 0:
+                if (item picked_item of item_kind_list) is 0:
+                    call bag_change with picked_item and 0 - 1
+                    set hero_health to hero_health + item picked_item of item_power_list
+                    if hero_health is above hero_health_maximum:
+                        set hero_health to hero_health_maximum
+                else if (item picked_item of item_kind_list) is 1:
+                    call bag_change with picked_item and 0 - 1
+                    set hero_breath to hero_breath + item picked_item of item_power_list
+                    if hero_breath is above hero_breath_maximum:
+                        set hero_breath to hero_breath_maximum
+
+(------------------------------------------------------------- shops)
+define run_the_shop with shop_number:
+    Let numbers be called slot_number, stocked_item, key_code, chosen_slot, sale_total and item_number
+    Let a flag be called leaving
+    Let a text be called shop_message
+    set leaving to no
+    set shop_message to "Welcome. Mind the step."
+    while not leaving and not the_game_is_over:
+        run clear_the_canvas
+        call text_at with 3 and 1 and 9
+        call put_piece with item shop_number of shop_name_piece_list
+        call text_at with 3 and 2 and 5
+        call put_text with "You have "
+        call put_money with hero_gold
+        for slot_number from 0 to 5:
+            set stocked_item to item ((shop_number * 6) + slot_number) of shop_stock_list
+            if stocked_item is at least 0:
+                call text_at with 3 and 4 + slot_number and 5
+                call put_text with "[{slot_number + 1}] "
+                call put_piece with item stocked_item of item_name_piece_list
+                call text_at with 30 and 4 + slot_number and 9
+                call put_money with item stocked_item of item_price_list
+                call text_at with 42 and 4 + slot_number and 1
+                if (item stocked_item of item_kind_list) is 2:
+                    call put_text with "+{item stocked_item of item_power_list} attack"
+                else if (item stocked_item of item_kind_list) is 3:
+                    call put_text with "+{item stocked_item of item_power_list} defense"
+                else if (item stocked_item of item_kind_list) is 0:
+                    call put_text with "heals {item stocked_item of item_power_list}  (you have {bag_count(stocked_item)})"
+                else:
+                    call put_text with "breath +{item stocked_item of item_power_list}  (you have {bag_count(stocked_item)})"
+        call text_at with 3 and 11 and 6
+        call put_text with shop_message
+        call text_at with 3 and canvas_height - 3 and 1
+        call put_text with "Type a number to buy.   S: sell every curio in your bag.   Enter: leave."
+        run show_the_canvas
+        set key_code to wait_for_a_key()
+        if key_code is 10:
+            set leaving to yes
+        else if key_code is 113:
+            set the_game_is_over to yes
+        else if key_code is 115:
+            set sale_total to 0
+            for item_number from 0 to item_total - 1:
+                if (item item_number of item_kind_list) is 4:
+                    set sale_total to sale_total + ((bag_count(item_number)) * (item item_number of item_price_list))
+                    call bag_change with item_number and 0 - (bag_count(item_number))
+            if sale_total is 0:
+                set shop_message to "You have no curios to sell. (Chests and ruins hold them.)"
+            else:
+                set hero_gold to hero_gold + sale_total
+                set shop_message to "Sold for {money_text(sale_total)}. Pleasure."
+        else if key_code is at least 49 and key_code is at most 54:
+            set chosen_slot to key_code - 49
+            set stocked_item to item ((shop_number * 6) + chosen_slot) of shop_stock_list
+            if stocked_item is below 0:
+                set shop_message to "There is nothing there."
+            else if hero_gold is below item stocked_item of item_price_list:
+                set shop_message to "Not enough pennies."
+            else if (item stocked_item of item_kind_list) is 2 and (item stocked_item of item_power_list) is at most weapon_power:
+                set shop_message to "Your own is as good or better."
+            else if (item stocked_item of item_kind_list) is 3 and (item stocked_item of item_power_list) is at most coat_power:
+                set shop_message to "What you wear is as good or better."
+            else:
+                set hero_gold to hero_gold - (item stocked_item of item_price_list)
+                if (item stocked_item of item_kind_list) is 2:
+                    set weapon_power to item stocked_item of item_power_list
+                    set shop_message to "Bought. You take up the new blade."
+                else if (item stocked_item of item_kind_list) is 3:
+                    set coat_power to item stocked_item of item_power_list
+                    set shop_message to "Bought. You put it on."
+                else:
+                    call bag_change with stocked_item and 1
+                    set shop_message to "Bought."
+
+    give back 0
+
+(------------------------------------------------------------- the world map)
+routine show_the_world_map:
+    Let numbers be called map_index, portal_digit, target_map, step_number, step_count, line_x, line_y, from_x, from_y, to_x, to_y and key_code
+    run clear_the_canvas
+    call text_at with 3 and 0 and 9
+    call put_text with "THE HUNDRED OF PANNAGE"
+    for map_index from 0 to map_total - 1:
+        if (item (item map_index of map_seen_flag_list) of story_flag_list) is above 0:
+            set from_x to 4 + ((item map_index of map_world_x_list) * 2)
+            set from_y to 2 + (item map_index of map_world_y_list)
+            for portal_digit from 0 to 9:
+                set target_map to item ((map_index * 10) + portal_digit) of portal_map_list
+                if target_map is above 0 or (target_map is 0 and (item ((map_index * 10) + portal_digit) of portal_x_list) is above 0):
+                    if target_map is below 99 and (item (item target_map of map_seen_flag_list) of story_flag_list) is above 0:
+                        set to_x to 4 + ((item target_map of map_world_x_list) * 2)
+                        set to_y to 2 + (item target_map of map_world_y_list)
+                        set step_count to to_x - from_x
+                        if from_x is above to_x:
+                            set step_count to from_x - to_x
+                        if (to_y - from_y) is above step_count:
+                            set step_count to to_y - from_y
+                        if (from_y - to_y) is above step_count:
+                            set step_count to from_y - to_y
+                        if step_count is above 0:
+                            for step_number from 1 to step_count - 1:
+                                call plot_cell with from_x + floor of (((to_x - from_x) * step_number) / step_count) and from_y + floor of (((to_y - from_y) * step_number) / step_count) and glyph_dot and 3
+    for map_index from 0 to map_total - 1:
+        call text_at with 4 + ((item map_index of map_world_x_list) * 2) and 2 + (item map_index of map_world_y_list) and 5
+        if (item (item map_index of map_seen_flag_list) of story_flag_list) is above 0:
+            if map_index is map_id:
+                set text_colour to 9
+                call put_text with "@ "
+            else:
+                call put_text with "o "
+            call put_piece with item map_index of map_name_piece_list
+        else:
+            call put_text with "? ???"
+    call text_at with 3 and canvas_height - 3 and 1
+    call put_text with "@ is where you stand.   Places you have not been are not on the map.   Enter: back."
+    run show_the_canvas
+    set key_code to wait_for_a_key()
+    if key_code is 113:
+        set the_game_is_over to yes
+
+(------------------------------------------------------------- walking)
+(What happens after a fight in the wild. Returns 1 if the hero fell.)
+define after_a_wild_fight with fight_outcome and mob_enemy:
+    Let a number be called pennies_lost
+    Let a text be called enemy_name
+    set enemy_name to item (enemy_name_piece_first + mob_enemy) of piece_list
+    if fight_outcome is 1:
+        run roll_for_a_grain
+        if (length of roam_message) is 0:
+            set roam_message to "You beat the {enemy_name}."
+    else if fight_outcome is 2:
+        set pennies_lost to floor of (hero_gold / 2)
+        set hero_gold to hero_gold - pennies_lost
+        set hero_health to hero_health_maximum
+        set hero_breath to hero_breath_maximum
+        set hero_x to item map_id of map_start_x_list
+        set hero_y to item map_id of map_start_y_list
+        set roam_message to "You come to at the edge of the map, lighter by {money_text(pennies_lost)}, and healed."
+        give back 1
+    else:
+        set roam_message to "You get away."
+    give back 0
+
+(Meet something in the wild. Returns 1 if the hero fell.)
+define meet_a_wild_thing:
+    Let numbers be called mob_count, mob_pick, mob_enemy and fight_outcome
+    set mob_count to item (map_id * 5) of map_mob_list
+    set mob_pick to random_below(mob_count)
+    set mob_enemy to item ((map_id * 5) + 1 + mob_pick) of map_mob_list
+    set fight_is_scripted to 0
+    set fight_outcome to fight_with(mob_enemy)
+    give back after_a_wild_fight(fight_outcome, mob_enemy)
+
+(Take one step. Returns 1 when the rest of a typed line of steps should be dropped.)
+define take_a_step with step_across and step_down:
+    Let numbers be called next_x, next_y, tile_value, tile_code, encounter_rate and target_map
+    set next_x to hero_x + step_across
+    set next_y to hero_y + step_down
+    set tile_value to tile_at(next_x, next_y)
+    set tile_code to seen_tile_at(next_x, next_y)
+    if tile_is_blocked(tile_code) is 1:
+        give back 1
+    if tile_code is 63:
+        call open_a_chest with floor of (tile_value / 256)
+        give back 1
+    if tile_code is at least 65 and tile_code is at most 70:
+        call run_the_shop with item ((map_id * 6) + (tile_code - 65)) of map_shop_list
+        give back 1
+    if tile_code is at least 97 and tile_code is at most 104:
+        set story_counter to item ((map_id * 8) + (tile_code - 97)) of event_step_list
+        set roam_done to yes
+        give back 1
+    if tile_code is at least 48 and tile_code is at most 57:
+        set target_map to item ((map_id * 10) + (tile_code - 48)) of portal_map_list
+        if target_map is 99:
+            set story_counter to item ((map_id * 10) + (tile_code - 48)) of portal_x_list
+            set roam_done to yes
+        else:
+            set hero_x to item ((map_id * 10) + (tile_code - 48)) of portal_x_list
+            set hero_y to item ((map_id * 10) + (tile_code - 48)) of portal_y_list
+            set map_id to target_map
+            set item (item map_id of map_seen_flag_list) of story_flag_list to 1
+            set roam_message to "You come to {item (item map_id of map_name_piece_list) of piece_list}."
+        give back 1
+    set hero_x to next_x
+    set hero_y to next_y
+    add 1 to steps_taken
+    if steps_taken mod 8 is 0 and hero_health is below hero_health_maximum:
+        add 1 to hero_health
+    set encounter_rate to item map_id of map_mob_rate_list
+    if encounter_rate is above 0 and tile_code is not 61 and tile_code is not 58 and tile_code is not 43:
+        if tile_code is not 44:
+            set encounter_rate to encounter_rate * 4
+        if random_below(encounter_rate) is 0:
+            if meet_a_wild_thing() is 1:
+                give back 1
+            give back 1
+    give back 0
+
+(One turn of wandering: show the map, read a line of keys, act on it. story_counter points at the roam step, so a saved game comes back here; when an event or a way out is reached, story_counter is moved to it and roaming_now is cleared.)
+routine roam_one_turn:
+    Let a text be called typed_line
+    Let numbers be called key_code, step_result and resumed_outcome
+    Let a flag be called line_done
+    set roam_done to no
+    if in_battle is 1:
+        set fight_is_scripted to 0
+        set resumed_outcome to fight_with(battle_enemy_number)
+        set step_result to after_a_wild_fight(resumed_outcome, battle_enemy_number)
+    run draw_the_world
+    run show_the_canvas
+    set roam_message to ""
+    set typed_line to ""
+    read line into typed_line
+    if input_ok is 0:
+        set the_game_is_over to yes
+    set line_done to no
+    for each letter in typed_line:
+        if not line_done and not roam_done and not the_game_is_over:
+            set key_code to character code of letter
+            if key_code is at least 65 and key_code is at most 90:
+                set key_code to key_code + 32
+            set step_result to 0
+            if key_code is 119:
+                set step_result to take_a_step(0, 0 - 1)
+            else if key_code is 115:
+                set step_result to take_a_step(0, 1)
+            else if key_code is 97:
+                set step_result to take_a_step(0 - 1, 0)
+            else if key_code is 100:
+                set step_result to take_a_step(1, 0)
+            else if key_code is 105:
+                run show_the_bag
+                set step_result to 1
+            else if key_code is 99:
+                run show_the_sheet
+                set step_result to 1
+            else if key_code is 109:
+                run show_the_world_map
+                set step_result to 1
+            else if key_code is 113:
+                run save_the_game
+                set the_game_is_over to yes
+            if step_result is 1:
+                set line_done to yes
+    if roam_done:
+        set roaming_now to 0
